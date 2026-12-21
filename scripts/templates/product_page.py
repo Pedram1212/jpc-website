@@ -162,33 +162,29 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     # Build FAQs
     faqs = build_product_faqs(product)
 
-    # JSON-LD Product + FAQPage nodes (NO incomplete Offer block per GSC rules!)
-    additional_props = [
-        {"@type": "PropertyValue", "name": s["label"], "value": str(s["value"])}
-        for s in product.get("specs", [])
-    ]
-    product_ld = {
-        "@type": "Product",
-        "@id": f"{canonical_url}#product",
-        "name": product["titleFa"],
-        "alternateName": [product["titleEn"], model_code, sku],
-        "sku": sku,
-        "mpn": model_code,
-        "model": model_code,
+    # JSON-LD TechArticle + FAQPage + BreadcrumbList (NO Product/ProductGroup/Offer/Review per strict rules)
+    tech_article_ld = {
+        "@type": "TechArticle",
+        "@id": f"{canonical_url}#tech-article",
+        "headline": product["titleFa"],
+        "alternativeHeadline": product["titleEn"],
         "description": product["descriptionFa"],
-        "brand": {
-            "@type": "Brand",
-            "name": brand_disp,
-        },
-        "manufacturer": {
+        "inLanguage": "fa-IR",
+        "mainEntityOfPage": canonical_url,
+        "author": {
             "@type": "Organization",
-            "name": product["manufacturerAttribution"],
+            "@id": f"{SITE_DOMAIN}/#organization",
+            "name": "شرکت جلالی پنوماتیک (JPC)",
         },
-        "url": canonical_url,
-        "additionalProperty": additional_props,
+        "publisher": {"@id": f"{SITE_DOMAIN}/#organization"},
+        "proficiencyLevel": "Expert",
+        "about": {
+            "@type": "Thing",
+            "name": f"{brand_disp} {model_code}",
+            "identifier": sku,
+            "description": f"{product['titleEn']} — SKU: {sku}, MPN: {model_code}",
+        },
     }
-    if article_no:
-        product_ld["identifier"] = article_no
 
     faq_ld = {
         "@type": "FAQPage",
@@ -206,7 +202,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     jsonld_str = build_base_jsonld_graph(
         canonical_url=canonical_url,
         breadcrumbs=breadcrumbs,
-        extra_nodes=[product_ld, faq_ld],
+        extra_nodes=[tech_article_ld, faq_ld],
     )
 
     # Section C Gallery HTML
@@ -346,7 +342,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
         if target_prod:
             t_slug = get_product_slug(target_prod)
             target_link_html = f"""
-              <a href="{base_prefix}product/{esc(t_slug)}/index.html" class="btn btn-outline-tech btn-xs" style="margin-top: 0.55rem;">
+              <a href="/product/{esc(t_slug)}/" class="btn btn-outline-tech btn-xs" style="margin-top: 0.55rem;">
                 مشاهده صفحه فنی {esc(target_prod['modelCode'])} ←
               </a>"""
         xref_cards_html += f"""
@@ -374,7 +370,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
                 else (v_ta.get("valveFunction") or v_ta.get("portSize") or vp["subCategory"])
             )
             v_rows.append(f"""
-              <a href="{base_prefix}product/{esc(v_slug)}/index.html" style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; text-decoration: none; color: #10243A;">
+              <a href="/product/{esc(v_slug)}/" style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; text-decoration: none; color: #10243A;">
                 <div>
                   <span class="mono" dir="ltr" style="font-weight: 800; color: #087F8C;">{esc(vp['modelCode'])}</span>
                   <span style="font-size: 0.8rem; color: #475569; margin-right: 0.5rem;">{esc(vp['titleFa'])}</span>
@@ -394,7 +390,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     else:
         variants_html = f"""
           <p style="font-size: 0.85rem; color: #64748B;">
-            سایر سایزها و واریانت‌های سری <span dir="ltr" class="mono">{esc(product['family'])}</span> را در <a href="{base_prefix}series/{esc(family_id)}/index.html" style="color: #087F8C; font-weight: 700;">صفحه خانواده سری {esc(product['family'])}</a> مشاهده فرمایید.
+            سایر سایزها و واریانت‌های سری <span dir="ltr" class="mono">{esc(product['family'])}</span> را در <a href="/series/{esc(family_id)}/" style="color: #087F8C; font-weight: 700;">صفحه خانواده سری {esc(product['family'])}</a> مشاهده فرمایید.
           </p>"""
 
     # Section J FAQs HTML
@@ -411,13 +407,13 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     <!-- SECTION A — BREADCRUMB NAVIGATION -->
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}products/index.html" style="color: #087F8C; font-weight: 700;">محصولات</a>
+        <a href="/products/" style="color: #087F8C; font-weight: 700;">محصولات</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}products/{esc(cat_dir_slug)}/index.html" style="color: #087F8C; font-weight: 700;">{esc(cat_short_fa)}</a>
+        <a href="/products/{esc(cat_dir_slug)}/" style="color: #087F8C; font-weight: 700;">{esc(cat_short_fa)}</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}series/{esc(family_id)}/index.html" style="color: #087F8C; font-weight: 700;">سری <span dir="ltr" class="mono">{esc(product['family'])}</span></a>
+        <a href="/series/{esc(family_id)}/" style="color: #087F8C; font-weight: 700;">سری <span dir="ltr" class="mono">{esc(product['family'])}</span></a>
         <span aria-hidden="true">←</span>
         <strong class="mono" dir="ltr" style="color: #10243A;">{esc(model_code)}</strong>
       </div>
@@ -473,13 +469,13 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
             <!-- SECTION B — PRODUCT IDENTITY -->
             <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: 1.5rem;">
               <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.65rem;">
-                <a href="{base_prefix}brands/{esc(brand_slug)}/index.html" style="font-size: 0.76rem; font-weight: 800; color: #087F8C; background: #E6F4F6; padding: 0.25rem 0.65rem; border-radius: 6px; text-decoration: none;">
+                <a href="/brands/{esc(brand_slug)}/" style="font-size: 0.76rem; font-weight: 800; color: #087F8C; background: #E6F4F6; padding: 0.25rem 0.65rem; border-radius: 6px; text-decoration: none;">
                   برند: {esc(brand_disp)}
                 </a>
-                <a href="{base_prefix}series/{esc(family_id)}/index.html" style="font-size: 0.76rem; font-weight: 800; color: #10243A; background: #F1F5F9; padding: 0.25rem 0.65rem; border-radius: 6px; text-decoration: none;">
+                <a href="/series/{esc(family_id)}/" style="font-size: 0.76rem; font-weight: 800; color: #10243A; background: #F1F5F9; padding: 0.25rem 0.65rem; border-radius: 6px; text-decoration: none;">
                   خانواده: <span dir="ltr" class="mono">{esc(product['family'])}</span>
                 </a>
-                <a href="{base_prefix}products/{esc(cat_dir_slug)}/index.html" style="font-size: 0.76rem; font-weight: 700; color: #475569; background: #F8FAFC; border: 1px solid #E1E7EE; padding: 0.22rem 0.6rem; border-radius: 6px; text-decoration: none;">
+                <a href="/products/{esc(cat_dir_slug)}/" style="font-size: 0.76rem; font-weight: 700; color: #475569; background: #F8FAFC; border: 1px solid #E1E7EE; padding: 0.22rem 0.6rem; border-radius: 6px; text-decoration: none;">
                   {esc(product['subCategory'])}
                 </a>
               </div>
@@ -723,7 +719,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
                   واریانت‌ها و سایزهای مرتبط در این خانواده
                 </h2>
               </div>
-              <a href="{base_prefix}series/{esc(family_id)}/index.html" class="btn btn-outline-tech btn-xs">
+              <a href="/series/{esc(family_id)}/" class="btn btn-outline-tech btn-xs">
                 مشاهده کل سری ({esc(family_obj.get('skuCount', len(same_family_all) + 1))} کد) ←
               </a>
             </div>
@@ -757,27 +753,27 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
             راهنماهای مهندسی مرتبط با {esc(cat_short_fa)}
           </h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem;">
-            <a href="{base_prefix}index.html#calculator" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/#calculator" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚙️ محاسبه‌گر نیروی جک پنوماتیک</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">محاسبه نیروی تئوری و واقعی (۸۰٪) رفت و برگشت سیلندر بر حسب نیوتن و کیلوگرم‌نیرو</p>
             </a>
-            <a href="{base_prefix}compare/index.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/compare/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚖️ مرکز معادل‌یابی و مقایسه فنی</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">مقایسه خط‌به‌خط Festo DSBC، MFH، VUVG، MS و Rexroth HF03-LG با JPC</p>
             </a>
-            <a href="{base_prefix}pneumatic-cylinder-buying-guide.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">📘 راهنمای انتخاب جک پنوماتیک ISO 15552</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">بررسی قطر پیستون، کورس، ضربه‌گیر PPV/PPS و مقاومت کمانش شفت</p>
             </a>
-            <a href="{base_prefix}solenoid-valve-guide.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/solenoid-valve-guide.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚡ راهنمای تخصصی شیر برقی ۵/۲ و ۵/۳</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">تفاوت تک‌بوبین و دوبوبین، مرکز بسته/باز و انتخاب ولتاژ بوبین</p>
             </a>
-            <a href="{base_prefix}guides/frl-air-preparation-guide/index.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/guides/frl-air-preparation-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">🌬️ مرکز انتخاب واحد مراقبت هوا (FRL)</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">استاندارد خلوص ISO 8573-1، فیلتر ۵/۴۰ میکرون، رگلاتور و تخلیه اتوماتیک</p>
             </a>
-            <a href="{base_prefix}guides/pneumatic-troubleshooting-guide/index.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+            <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">🛠️ مرکز عیبیابی مدارهای پنوماتیک</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">رفع نشتی اگزوز، سوختن بوبین، تشخیص رزوه G/R و پلاک‌خوان هوشمند</p>
             </a>

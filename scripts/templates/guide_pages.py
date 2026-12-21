@@ -77,14 +77,14 @@ GUIDE_PAGES_SPEC = [
             },
         ],
         "relatedLinks": [
-            ("مقایسه فنی واحد مراقبت Festo MS با سری JPC AC4010", "compare/festo-ms-vs-jpc-frl-air-preparation/index.html"),
-            ("صفحه تخصصی واحد مراقبت سه‌تکه JPC-AC4010-04-D", "product/jpc-ac4010-04-d/index.html"),
-            ("صفحه تخصصی واحد مراقبت Norgren BL72-201GA (G1/4)", "product/norgren-bl72-201ga/index.html"),
-            ("صفحه تخصصی واحد مراقبت Norgren BL74-401G (G1/2)", "product/norgren-bl74-401g/index.html"),
-            ("کاتالوگ واحدهای مراقبت و آماده‌سازی هوا (FRL)", "products/air-preparation/index.html"),
-            ("کاتالوگ رگلاتورهای فشار پنوماتیک", "products/pressure-regulators/index.html"),
-            ("راهنمای عیبیابی مدارهای پنوماتیک", "guides/pneumatic-troubleshooting-guide/index.html"),
-            ("جدول جامع معادل‌یابی JPC و فستو", "festo-cross-reference.html"),
+            ("مقایسه فنی واحد مراقبت Festo MS با سری JPC AC4010", "/compare/festo-ms-vs-jpc-frl-air-preparation/"),
+            ("صفحه تخصصی واحد مراقبت سه‌تکه JPC-AC4010-04-D", "/product/jpc-ac4010-04-d/"),
+            ("صفحه تخصصی واحد مراقبت Norgren BL72-201GA (G1/4)", "/product/norgren-bl72-201ga/"),
+            ("صفحه تخصصی واحد مراقبت Norgren BL74-401G (G1/2)", "/product/norgren-bl74-401g/"),
+            ("کاتالوگ واحدهای مراقبت و آماده‌سازی هوا (FRL)", "/products/air-preparation/"),
+            ("کاتالوگ رگلاتورهای فشار پنوماتیک", "/products/pressure-regulators/"),
+            ("راهنمای عیبیابی مدارهای پنوماتیک", "/guides/pneumatic-troubleshooting-guide/"),
+            ("جدول جامع معادل‌یابی JPC و فستو", "/festo-cross-reference.html"),
         ],
         "faqs": [
             (
@@ -161,13 +161,13 @@ GUIDE_PAGES_SPEC = [
         ],
         "relatedLinks": [
             ("دستیار هوشمند تشخیص پلاک قطعات پنوماتیک (AI)", "https://ai.jpciran.com"),
-            ("مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک", "compare/index.html"),
-            ("مقایسه جک Festo DSBC با استاندارد ISO 15552 (JPC DNC)", "compare/festo-dsbc-vs-iso-15552-cylinders/index.html"),
-            ("مقایسه شیر برقی Festo MFH با سری JPC 4V", "compare/festo-mfh-vs-jpc-4v-solenoid-valves/index.html"),
-            ("مقایسه شیر کامپکت Festo VUVG با شیرهای منیفولدی", "compare/festo-vuvg-vs-compact-manifold-valves/index.html"),
-            ("راهنمای جایگزینی Rexroth / AVENTICS HF03-LG (0820055051)", "compare/rexroth-aventics-hf03-lg-0820055051-replacement/index.html"),
-            ("مرکز جامع انتخاب واحد مراقبت هوای فشرده (FRL)", "guides/frl-air-preparation-guide/index.html"),
-            ("کاتالوگ صداخفه‌کن و سایلنسر برنزی (سری T40)", "products/silencers-exhaust/index.html"),
+            ("مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک", "/compare/"),
+            ("مقایسه جک Festo DSBC با استاندارد ISO 15552 (JPC DNC)", "/compare/festo-dsbc-vs-iso-15552-cylinders/"),
+            ("مقایسه شیر برقی Festo MFH با سری JPC 4V", "/compare/festo-mfh-vs-jpc-4v-solenoid-valves/"),
+            ("مقایسه شیر کامپکت Festo VUVG با شیرهای منیفولدی", "/compare/festo-vuvg-vs-compact-manifold-valves/"),
+            ("راهنمای جایگزینی Rexroth / AVENTICS HF03-LG (0820055051)", "/compare/rexroth-aventics-hf03-lg-0820055051-replacement/"),
+            ("مرکز جامع انتخاب واحد مراقبت هوای فشرده (FRL)", "/guides/frl-air-preparation-guide/"),
+            ("کاتالوگ صداخفه‌کن و سایلنسر برنزی (سری T40)", "/products/silencers-exhaust/"),
         ],
         "faqs": [
             (
@@ -289,7 +289,7 @@ def render_guide_page(spec: dict) -> str:
     sections_html = "\n".join(_render_section_block(sec) for sec in spec["sections"])
 
     related_links_html = "\n".join(
-        f"""            <a href="{esc(href) if href.startswith('http') else base_prefix + esc(href)}" {'target="_blank" rel="noopener noreferrer"' if href.startswith('http') else ''} style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.9rem; background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 700;">
+        f"""            <a href="{esc(href)}" {'target="_blank" rel="noopener noreferrer"' if href.startswith('http') else ''} style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.9rem; background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 700;">
               <span>{esc(label)}</span>
               <span style="color: #087F8C;">←</span>
             </a>"""
@@ -307,9 +307,9 @@ def render_guide_page(spec: dict) -> str:
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}what-is-pneumatics-jpc.html" style="color: #087F8C; font-weight: 700;">مقالات و راهنماهای تخصصی</a>
+        <a href="/what-is-pneumatics-jpc.html" style="color: #087F8C; font-weight: 700;">مقالات و راهنماهای تخصصی</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">{esc(spec['h1Fa'])}</strong>
       </div>
@@ -328,8 +328,8 @@ def render_guide_page(spec: dict) -> str:
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
           <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="btn btn-ai-scan btn-sm">✦ دستیار هوشمند تشخیص پلاک (AI)</a>
-          <a href="{base_prefix}compare/index.html" class="btn btn-amber btn-sm">مرکز معادل‌یابی و مقایسه فنی ←</a>
-          <a href="{base_prefix}products/index.html" class="btn btn-outline-light btn-sm">بانک ۵۰۰ کد فنی کاتالوگ</a>
+          <a href="/compare/" class="btn btn-amber btn-sm">مرکز معادل‌یابی و مقایسه فنی ←</a>
+          <a href="/products/" class="btn btn-outline-light btn-sm">بانک ۵۰۰ کد فنی کاتالوگ</a>
         </div>
       </div>
     </section>

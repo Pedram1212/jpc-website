@@ -247,7 +247,7 @@ def render_product_card_html(product: dict) -> str:
               </div>
 
               <div class="product-card-body">
-                <h3 class="product-title-fa"><a href="product/{html.escape(str(product.get('seo', {}).get('urlSlug', '')).strip('/').replace('product/', '') or product['id'])}/index.html" style="color:inherit; text-decoration:none;">{pname_fa}</a></h3>
+                <h3 class="product-title-fa"><a href="/product/{html.escape(str(product.get('seo', {}).get('urlSlug', '')).strip('/').replace('product/', '') or product['id'])}/" style="color:inherit; text-decoration:none;">{pname_fa}</a></h3>
                 {cross_ref_html}
                 <div class="product-specs-table">
                   <div class="spec-cell">
@@ -305,60 +305,21 @@ def render_product_card_html(product: dict) -> str:
 
 def build_jsonld_itemlist(products: list, page_url: str, category_filter: str) -> str:
     """
-    Build schema.org ItemList with technical Product specification entities
-    (sku, mpn, model, brand, manufacturer, additionalProperty) for B2B quotation
-    catalogs without incomplete Offer blocks or invalid category strings.
+    Build clean schema.org ItemList with ListItem entries (position, name, url only —
+    no nested Product, ProductGroup, Offer, AggregateRating, or Review entities).
     """
     list_items = []
     for idx, p in enumerate(products, start=1):
-        props = [
-            {"@type": "PropertyValue", "name": "Category (دسته‌بندی)", "value": p.get("categoryTitleFa", "")},
-            {"@type": "PropertyValue", "name": "Port Size (سایز پورت)", "value": p.get("portSize", "")},
-            {"@type": "PropertyValue", "name": "Working Pressure (فشار کاری)", "value": p.get("pressureRange", "")},
-            {"@type": "PropertyValue", "name": "Body Material (جنس بدنه)", "value": p.get("bodyMaterial", "")},
-            {"@type": "PropertyValue", "name": "Flow / Performance (دبی / عملکرد)", "value": p.get("flowRate", "")},
-        ]
-        if p.get("voltage"):
-            props.append({"@type": "PropertyValue", "name": "Voltage / Sensor (ولتاژ)", "value": p["voltage"]})
-        if p.get("boreStrokeSpec"):
-            props.append({"@type": "PropertyValue", "name": "Bore & Stroke (قطر و کورس)", "value": p["boreStrokeSpec"]})
-        if p.get("equivalentTo"):
-            props.append(
-                {
-                    "@type": "PropertyValue",
-                    "name": "Compatible Cross-Reference Codes (کدهای هم‌ابعاد و معادل فنی)",
-                    "value": ", ".join(p["equivalentTo"]),
-                }
-            )
-
-        product_schema = {
-            "@type": "Product",
-            "@id": f"{page_url}#product-{p['id']}",
-            "sku": p["code"],
-            "mpn": p["code"],
-            "model": p["code"],
-            "name": f"{p['nameFa']} ({p['nameEn']})",
-            "alternateName": p["nameEn"],
-            "description": f"{p['nameFa']} — کد فنی: {p['code']} | سایز پورت: {p['portSize']} | فشار کاری: {p['pressureRange']} | کاربرد: {p.get('applicationsFa', '')}",
-            "image": "https://jpciran.com/assets/images/hero-pneumatics.jpg",
-            "url": f"{page_url}#card-{p['id']}",
-            "brand": {
-                "@type": "Brand",
-                "name": p["brand"],
-            },
-            "manufacturer": {
-                "@type": "Organization",
-                "name": p["brand"],
-            },
-            "additionalProperty": props,
-        }
-
+        slug = str(p.get("seo", {}).get("urlSlug", "")).strip("/").replace("product/", "") or p["id"]
+        name_en = p.get("nameEn") or p.get("titleEn") or ""
+        name_fa = p.get("nameFa") or p.get("titleFa") or p.get("code") or p["id"]
+        display_name = f"{name_fa} ({name_en})" if name_en else name_fa
         list_items.append(
             {
                 "@type": "ListItem",
                 "position": idx,
-                "url": f"{page_url}#card-{p['id']}",
-                "item": product_schema,
+                "name": display_name,
+                "url": f"https://jpciran.com/product/{slug}/",
             }
         )
 
@@ -379,11 +340,11 @@ def build_shared_header_and_drawers(filename: str) -> str:
     """
     Build the unified Section A (Utility Bar), Section B (Sticky Main Header),
     Mobile Navigation Drawer, and Multi-Item RFQ Slide-Over Drawer for any page.
-    On index.html, anchor links point to #catalog, #sourcing, etc.
-    On subpages, anchor links point to index.html#catalog, index.html#sourcing, etc.
+    On index.html, anchor links point to #catalog, #calculator, etc.
+    On subpages, anchor links point to /#catalog, /#calculator, etc.
     """
     is_home = filename == "index.html"
-    prefix = "" if is_home else "index.html"
+    prefix = "" if is_home else "/"
 
     nav_products_active = ' active' if filename in ("index.html", "solenoid-valves.html", "pneumatic-cylinders.html", "frl-accessories.html") else ''
     nav_xref_active = ' active' if filename == "festo-cross-reference.html" else ''
@@ -431,7 +392,7 @@ def build_shared_header_and_drawers(filename: str) -> str:
        =================================================================== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="شرکت جلالی پنوماتیک (JPC) - صفحه اصلی">
+      <a href="/" class="brand-logo" aria-label="شرکت جلالی پنوماتیک (JPC) - صفحه اصلی">
         <div class="brand-mark">JPC</div>
         <div class="brand-text">
           <span class="brand-name-fa">شرکت جلالی پنوماتیک (JPC)</span>
@@ -441,15 +402,15 @@ def build_shared_header_and_drawers(filename: str) -> str:
       </a>
 
       <nav class="main-nav" aria-label="ناوبری اصلی">
-        <a href="products/index.html" class="nav-link{nav_products_active}">محصولات</a>
-        <a href="brands/jpc/index.html" class="nav-link">
+        <a href="/products/" class="nav-link{nav_products_active}">محصولات</a>
+        <a href="/brands/jpc/" class="nav-link">
           <span>برندها</span>
           <span class="nav-link-badge" dir="ltr">JPC</span>
         </a>
-        <a href="festo-cross-reference.html" class="nav-link{nav_xref_active}">معادلیابی قطعات</a>
+        <a href="/festo-cross-reference.html" class="nav-link{nav_xref_active}">معادلیابی قطعات</a>
         <a href="{prefix}#calculator" class="nav-link">ابزارهای مهندسی</a>
-        <a href="what-is-pneumatics-jpc.html" class="nav-link{nav_docs_active}">مقالات تخصصی</a>
-        <a href="pneumatics-lalehzar-tehran.html" class="nav-link{nav_about_active}">درباره ما</a>
+        <a href="/what-is-pneumatics-jpc.html" class="nav-link{nav_docs_active}">مقالات تخصصی</a>
+        <a href="/pneumatics-lalehzar-tehran.html" class="nav-link{nav_about_active}">درباره ما</a>
         <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-ai">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M5 3v4M3 5h4M19 17v4M17 19h4"></path></svg>
           <span>دستیار هوشمند تشخیص پلاک AI</span>
@@ -555,15 +516,15 @@ def build_shared_header_and_drawers(filename: str) -> str:
           <span style="display:inline-flex; align-items:center; gap:0.4rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M5 3v4M3 5h4M19 17v4M17 19h4"></path></svg><span>دستیار هوشمند تشخیص پلاک AI</span></span>
           <span class="mono" dir="ltr">AI</span>
         </a>
-        <a href="products/index.html" class="mobile-nav-link">
+        <a href="/products/" class="mobile-nav-link">
           <span>کاتالوگ جامع محصولات (۵۰۰ کد فنی)</span>
           <span class="mono" dir="ltr">ALL</span>
         </a>
-        <a href="brands/jpc/index.html" class="mobile-nav-link">
+        <a href="/brands/jpc/" class="mobile-nav-link">
           <span>برند اختصاصی JPC و برندهای صنعتی</span>
           <span class="nav-link-badge" dir="ltr">JPC</span>
         </a>
-        <a href="festo-cross-reference.html" class="mobile-nav-link">
+        <a href="/festo-cross-reference.html" class="mobile-nav-link">
           <span>معادلیابی قطعات</span>
           <span class="mono" dir="ltr">X-REF</span>
         </a>
@@ -571,35 +532,35 @@ def build_shared_header_and_drawers(filename: str) -> str:
           <span>ابزارهای مهندسی (محاسبه‌گر نیروی جک)</span>
           <span class="mono" dir="ltr">N / kgf</span>
         </a>
-        <a href="what-is-pneumatics-jpc.html" class="mobile-nav-link">
+        <a href="/what-is-pneumatics-jpc.html" class="mobile-nav-link">
           <span>مقالات تخصصی پنوماتیک</span>
           <span class="mono" dir="ltr">DOCS</span>
         </a>
-        <a href="pneumatics-lalehzar-tehran.html" class="mobile-nav-link">
+        <a href="/pneumatics-lalehzar-tehran.html" class="mobile-nav-link">
           <span>درباره ما (فروشگاه لالهزار تهران)</span>
           <span class="mono" dir="ltr">ABOUT</span>
         </a>
-        <a href="products/solenoid-valves/index.html" class="mobile-nav-link">
+        <a href="/products/solenoid-valves/" class="mobile-nav-link">
           <span>شیرهای برقی پنوماتیک</span>
           <span class="mono" dir="ltr">3/2 · 5/2</span>
         </a>
-        <a href="products/pneumatic-cylinders/index.html" class="mobile-nav-link">
+        <a href="/products/pneumatic-cylinders/" class="mobile-nav-link">
           <span>جک‌های پنوماتیک ISO 15552</span>
           <span class="mono" dir="ltr">ISO</span>
         </a>
-        <a href="products/air-preparation/index.html" class="mobile-nav-link">
+        <a href="/products/air-preparation/" class="mobile-nav-link">
           <span>واحد مراقبت هوا (FRL)</span>
           <span class="mono" dir="ltr">FRL</span>
         </a>
-        <a href="products/pneumatic-fittings/index.html" class="mobile-nav-link">
+        <a href="/products/pneumatic-fittings/" class="mobile-nav-link">
           <span>اتصالات فشاری و شیلنگ</span>
           <span class="mono" dir="ltr">QS</span>
         </a>
-        <a href="pneumatic-cylinder-buying-guide.html" class="mobile-nav-link">
+        <a href="/pneumatic-cylinder-buying-guide.html" class="mobile-nav-link">
           <span>راهنمای خرید جک پنوماتیک</span>
           <span class="mono" dir="ltr">GUIDE</span>
         </a>
-        <a href="solenoid-valve-guide.html" class="mobile-nav-link">
+        <a href="/solenoid-valve-guide.html" class="mobile-nav-link">
           <span>راهنمای انتخاب شیر برقی</span>
           <span class="mono" dir="ltr">GUIDE</span>
         </a>
@@ -711,7 +672,7 @@ def build_shared_header_and_drawers(filename: str) -> str:
 
 def build_shared_footer(filename: str) -> str:
     is_home = filename == "index.html"
-    prefix = "" if is_home else "index.html"
+    prefix = "" if is_home else "/"
     return f"""  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -737,25 +698,25 @@ def build_shared_footer(filename: str) -> str:
         <div>
           <h4 class="footer-col-title">دسته‌بندی محصولات</h4>
           <ul class="footer-links">
-            <li><a href="products/index.html">کاتالوگ جامع محصولات (۵۰۰ کد فنی)</a></li>
-            <li><a href="products/pneumatic-cylinders/index.html">جک و سیلندر پنوماتیک ISO 15552</a></li>
-            <li><a href="products/solenoid-valves/index.html">شیرهای برقی پنوماتیک (3/2, 5/2, 5/3)</a></li>
-            <li><a href="products/air-preparation/index.html">واحد مراقبت هوا (FRL) و رگلاتور</a></li>
-            <li><a href="products/pneumatic-fittings/index.html">اتصالات فشاری و شیلنگ پنوماتیک</a></li>
-            <li><a href="products/silencers-exhaust/index.html">صداخفه‌کن و سایلنسر برنزی</a></li>
-            <li><a href="solenoid-valves.html">صفحه جامع شیرهای برقی</a> | <a href="pneumatic-cylinders.html">جک‌ها</a> | <a href="frl-accessories.html">FRL</a></li>
+            <li><a href="/products/">کاتالوگ جامع محصولات (۵۰۰ کد فنی)</a></li>
+            <li><a href="/products/pneumatic-cylinders/">جک و سیلندر پنوماتیک ISO 15552</a></li>
+            <li><a href="/products/solenoid-valves/">شیرهای برقی پنوماتیک (3/2, 5/2, 5/3)</a></li>
+            <li><a href="/products/air-preparation/">واحد مراقبت هوا (FRL) و رگلاتور</a></li>
+            <li><a href="/products/pneumatic-fittings/">اتصالات فشاری و شیلنگ پنوماتیک</a></li>
+            <li><a href="/products/silencers-exhaust/">صداخفه‌کن و سایلنسر برنزی</a></li>
+            <li><a href="/solenoid-valves.html">صفحه جامع شیرهای برقی</a> | <a href="/pneumatic-cylinders.html">جک‌ها</a> | <a href="/frl-accessories.html">FRL</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">برندها و ابزارهای مهندسی</h4>
           <ul class="footer-links">
-            <li><a href="brands/jpc/index.html">برند تجاری اختصاصی JPC</a></li>
-            <li><a href="brands/festo/index.html">کاتالوگ و معادل‌یابی فستو (Festo)</a></li>
-            <li><a href="brands/norgren/index.html">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a></li>
-            <li><a href="brands/bosch-rexroth/index.html">نمایه تاریخی Bosch Rexroth / AVENTICS</a></li>
+            <li><a href="/brands/jpc/">برند تجاری اختصاصی JPC</a></li>
+            <li><a href="/brands/festo/">کاتالوگ و معادل‌یابی فستو (Festo)</a></li>
+            <li><a href="/brands/norgren/">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a></li>
+            <li><a href="/brands/bosch-rexroth/">نمایه تاریخی Bosch Rexroth / AVENTICS</a></li>
             <li><a href="{prefix}#calculator">محاسبه‌گر نیروی سیلندر پنوماتیک (N / kgf)</a></li>
-            <li><a href="festo-cross-reference.html">ابزار معادل‌یابی کدهای فنی پنوماتیک</a></li>
+            <li><a href="/festo-cross-reference.html">ابزار معادل‌یابی کدهای فنی پنوماتیک</a></li>
             <li><a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" style="color:#F28C28; font-weight:700;">دستیار هوشمند تشخیص پلاک AI</a></li>
           </ul>
         </div>
@@ -763,13 +724,13 @@ def build_shared_footer(filename: str) -> str:
         <div>
           <h4 class="footer-col-title">مقالات تخصصی و نقشه‌های سایت</h4>
           <ul class="footer-links">
-            <li><a href="festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
-            <li><a href="pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
-            <li><a href="solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
-            <li><a href="pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لالهزار تهران</a></li>
-            <li><a href="what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
-            <li><a href="assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
-            <li><a href="sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="llms.txt" target="_blank">llms.txt</a></li>
+            <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
+            <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
+            <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
+            <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لالهزار تهران</a></li>
+            <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
+            <li><a href="/assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
+            <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
           </ul>
         </div>
       </div>
@@ -788,8 +749,10 @@ def build_shared_footer(filename: str) -> str:
 
 def sanitize_jsonld_amir_jalali(html_content: str) -> str:
     """
-    Ensure every JSON-LD block in the HTML page mentions "امیر جلالی" at most once
-    (specifically inside Organization.founder.name), and ensure WebSite entity is present.
+    Ensure every JSON-LD block in the HTML page:
+    1. Mentions "امیر جلالی" at most once (specifically inside Organization.founder.name)
+    2. Ensures WebSite entity is present in @graph
+    3. Ensures every BreadcrumbList ListItem has explicit non-empty position, name, and item (https://jpciran.com/...)
     """
     def process_block(m: re.Match) -> str:
         full_tag = m.group(0)
@@ -803,6 +766,34 @@ def sanitize_jsonld_amir_jalali(html_content: str) -> str:
 
         def clean_obj(obj, in_founder=False):
             if isinstance(obj, dict):
+                if obj.get("@type") == "BreadcrumbList" and isinstance(obj.get("itemListElement"), list):
+                    norm_items = []
+                    for idx, li in enumerate(obj["itemListElement"], start=1):
+                        if not isinstance(li, dict):
+                            continue
+                        li_name = str(li.get("name") or "").strip()
+                        li_item = str(li.get("item") or "").strip()
+                        if isinstance(li.get("item"), dict):
+                            li_item = str(li["item"].get("@id") or li["item"].get("url") or "").strip()
+                            if not li_name:
+                                li_name = str(li["item"].get("name") or "").strip()
+                        li_item = li_item.replace("https://jalalipneumatic.ir", "https://jpciran.com").replace("https://www.jpciran.com", "https://jpciran.com")
+                        if not li_name:
+                            li_name = "شرکت جلالی پنوماتیک (JPC)"
+                        if not li_item:
+                            li_item = "https://jpciran.com/"
+                        norm_items.append({
+                            "@type": "ListItem",
+                            "position": idx,
+                            "name": li_name,
+                            "item": li_item,
+                        })
+                    new_d = dict(obj)
+                    new_d["itemListElement"] = norm_items
+                    if "@id" in new_d and isinstance(new_d["@id"], str):
+                        new_d["@id"] = new_d["@id"].replace("https://jalalipneumatic.ir", "https://jpciran.com").replace("https://www.jpciran.com", "https://jpciran.com")
+                    return new_d
+
                 new_d = {}
                 for k, v in obj.items():
                     if k == "founder":
@@ -819,16 +810,17 @@ def sanitize_jsonld_amir_jalali(html_content: str) -> str:
             if isinstance(obj, list):
                 return [clean_obj(x, in_founder=in_founder) for x in obj]
             if isinstance(obj, str):
-                if not in_founder and "امیر جلالی" in obj:
+                s = obj.replace("https://jalalipneumatic.ir", "https://jpciran.com").replace("https://www.jpciran.com", "https://jpciran.com")
+                if not in_founder and "امیر جلالی" in s:
                     cleaned = (
-                        obj.replace(" با مدیریت امیر جلالی", "")
+                        s.replace(" با مدیریت امیر جلالی", "")
                         .replace(" — با مدیریت امیر جلالی", "")
                         .replace(" (با مدیریت امیر جلالی)", "")
                         .replace("با مدیریت امیر جلالی", "")
                         .replace("امیر جلالی", "شرکت جلالی پنوماتیک")
                     )
                     return cleaned.strip()
-                return obj
+                return s
             return obj
 
         cleaned_data = clean_obj(data)
@@ -988,7 +980,7 @@ def generate_llms_txt(out_path: Path) -> None:
         "- **نام شرکت:** شرکت جلالی پنوماتیک (JPC)",
         "- **مؤسس و مدیریت مجموعه:** با مدیریت امیر جلالی (Amir Jalali)",
         "- **برند تجاری اختصاصی:** JPC (Jalali Pneumatic Company)",
-        "- **دامنه‌های رسمی:** `https://jpciran.com` و `https://www.jpciran.com`",
+        "- **دامنه رسمی:** `https://jpciran.com`",
         "- **حوزه فعالیت:** تأمین تخصصی تجهیزات پنوماتیک صنعتی، شیرهای برقی، جک‌های پنوماتیک ISO 15552، واحدهای مراقبت هوا (FRL) و اتصالات در ایران.",
         "- **آدرس فروشگاه مرکزی:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱",
         "- **تلفن‌های ثابت:** `021-33110796` | `021-33932529`",
@@ -998,7 +990,7 @@ def generate_llms_txt(out_path: Path) -> None:
         "",
         "---",
         "",
-        "## 2. معماری صفحات و راهنمای مسیرهای سایت (100 Indexable Canonical URLs)",
+        "## 2. معماری صفحات و راهنمای مسیرهای سایت (102 Indexable Canonical URLs)",
         "",
         "### الف) صفحات اصلی و راهنماهای مهندسی (Root Landing & Technical Guides)",
         "- صفحه اصلی و جستجوی ۸سطحی ۵۰۰ کد فنی: https://jpciran.com/",
@@ -1074,7 +1066,7 @@ def generate_llms_full_txt(products: list, out_path: Path) -> None:
         "- **Working Hours:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
         "- **AI Nameplate Assistant:** `https://ai.jpciran.com` (دستیار هوشمند تشخیص پلاک AI)",
         "- **Canonical Website:** `https://jpciran.com/`",
-        "- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (40 published dedicated product pages + 460 draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.",
+        f"- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series ({len(products)} published dedicated product pages + {500 - len(products)} draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.",
         "",
         "---",
         "",
@@ -1116,7 +1108,7 @@ def generate_llms_full_txt(products: list, out_path: Path) -> None:
             "",
             "---",
             "",
-            "## 3. Published Flagship Product Pages Table (۴۰ صفحه تخصصی محصول منتشرشده `/product/<slug>/`)",
+            f"## 3. Published Flagship Product Pages Table ({len(products)} صفحه تخصصی محصول منتشرشده `/product/<slug>/`)",
             "",
             "| ردیف | کد مدل سازنده | شماره سفارش (Article No.) | عنوان فارسی تجهیز | برند | پورت / اتصال | فشار کاری | آدرس صفحه تخصصی محصول (Canonical Product URL) |",
             "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
@@ -1173,7 +1165,7 @@ def generate_multi_level_catalog_pages() -> dict:
       - 8 Category Pages (`/products/<cat>/index.html`)
       - 4 Brand Pages (`/brands/<brand>/index.html`)
       - 30 Product Family / Series Pages (`/series/<family-id>/index.html`)
-      - 40 Individual Product Pages (`/product/<slug>/index.html` — ONLY `published` pilot SKUs)
+      - Published Individual Product Pages (`/product/<slug>/index.html` — ONLY `published` pilot SKUs)
       - `/compare/` (`compare/index.html`) + 5 Engineering Comparison Pages (`/compare/<slug>/index.html`)
       - 2 Engineering Knowledge Hubs (`/guides/frl-air-preparation-guide/`, `/guides/pneumatic-troubleshooting-guide/`)
     """
@@ -1246,7 +1238,7 @@ def generate_multi_level_catalog_pages() -> dict:
         generated_files.append(fam_path)
         sitemap_extra_urls.append((f"https://jpciran.com/series/{fam['id']}/", "weekly", "0.85"))
 
-    # 5. Individual Product Pages: ONLY the 40 `published` pilot SKUs (`/product/<slug>/index.html`)
+    # 5. Individual Product Pages: ONLY `published` SKUs (`/product/<slug>/index.html`)
     product_root_dir = ROOT_DIR / "product"
     if product_root_dir.exists():
         shutil.rmtree(product_root_dir)
@@ -1371,6 +1363,9 @@ User-agent: Bingbot
 Allow: /
 
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot

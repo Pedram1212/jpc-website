@@ -512,7 +512,7 @@
       const subject = encodeURIComponent(
         `درخواست پیش‌فاکتور تجهیزات پنوماتیک (BOM) - ${state.rfqCompany || "خریدار صنعتی"}`
       );
-      emailBtn.href = `mailto:sales@jalalipneumatic.ir?subject=${subject}&body=${encodeURIComponent(msg)}`;
+      emailBtn.href = `mailto:sales@jpciran.com?subject=${subject}&body=${encodeURIComponent(msg)}`;
     }
   }
 
@@ -632,7 +632,7 @@
           <button type="button" class="btn btn-outline-tech btn-xs" id="rfq-copy-summary-btn" style="flex:1;">
             کپی متن کامل لیست استعلام
           </button>
-          <a href="mailto:sales@jalalipneumatic.ir" class="btn btn-outline-tech btn-xs" id="rfq-email-summary-btn" style="flex:1; justify-content:center;">
+          <a href="mailto:sales@jpciran.com" class="btn btn-outline-tech btn-xs" id="rfq-email-summary-btn" style="flex:1; justify-content:center;">
             ارسال با ایمیل
           </a>
         </div>
@@ -740,8 +740,8 @@
     const bomBanner = document.getElementById("rfq-bom-form-banner");
 
     if (!inquirySection) {
-      // If on a category page without #inquiry form, redirect to index.html#inquiry
-      window.location.href = "index.html#inquiry";
+      // If on a category page without #inquiry form, redirect to /#inquiry
+      window.location.href = "/#inquiry";
       return;
     }
 
@@ -1268,17 +1268,11 @@
               <div class="product-card-body">
                 <h3 class="product-title-fa">${
                   product.publicationStatus === "published"
-                    ? `<a href="${
-                        window.location.pathname.includes("/products/") && !window.location.pathname.endsWith("/products/") && !window.location.pathname.endsWith("/products/index.html")
-                          ? "../../"
-                          : window.location.pathname.includes("/products")
-                          ? "../"
-                          : ""
-                      }product/${
+                    ? `<a href="/product/${
                         (product.seo && product.seo.urlSlug
                           ? product.seo.urlSlug.replace(/^\/+|\/+$/g, "").replace(/^product\//, "")
                           : product.id)
-                      }/index.html" style="color:inherit; text-decoration:none;">${product.nameFa}</a>`
+                      }/" style="color:inherit; text-decoration:none;">${product.nameFa}</a>`
                     : product.nameFa
                 }</h3>
 

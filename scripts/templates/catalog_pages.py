@@ -150,7 +150,7 @@ def render_product_summary_card(p: dict, base_prefix: str) -> str:
     is_jpc = p["brand"] == "JPC"
     is_pub = p["publicationStatus"] == "published"
     p_slug = get_product_slug(p)
-    pdp_href = f"{base_prefix}product/{esc(p_slug)}/index.html" if is_pub else ""
+    pdp_href = f"/product/{esc(p_slug)}/" if is_pub else ""
     svg_markup = get_schematic_svg(p.get("schematicType", "cylinder-iso"))
     ta = p.get("technicalAttributes", {})
 
@@ -224,7 +224,7 @@ def render_product_summary_card(p: dict, base_prefix: str) -> str:
               </div>
               <div class="product-sub-links">
                 {detail_action_html}
-                <a href="{base_prefix}series/{esc(p['familyId'])}/index.html" class="product-pdf-link">
+                <a href="/series/{esc(p['familyId'])}/" class="product-pdf-link">
                   سری <span dir="ltr" class="mono">{esc(p['family'])}</span>
                 </a>
               </div>
@@ -268,7 +268,7 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
     )
 
     cat_cards_html = "\n".join(
-        f"""        <a href="{esc(c['slug'])}/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 12px; padding: 1.15rem; text-decoration: none; color: #10243A; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; transition: border-color 0.2s;">
+        f"""        <a href="/products/{esc(c['slug'])}/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 12px; padding: 1.15rem; text-decoration: none; color: #10243A; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; transition: border-color 0.2s;">
           <div>
             <span style="font-size: 0.72rem; font-weight: 800; color: #087F8C; background: #E6F4F6; padding: 0.2rem 0.55rem; border-radius: 999px;">گروه تخصصی</span>
             <h3 style="font-size: 0.98rem; font-weight: 800; color: #10243A; margin: 0.5rem 0 0.35rem;">{esc(c['h1Fa'].split('(')[0].strip())}</h3>
@@ -280,7 +280,7 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
     )
 
     brand_cards_html = "\n".join(
-        f"""        <a href="{base_prefix}brands/{esc(m['id'])}/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 12px; padding: 1.15rem; text-decoration: none; color: #10243A;">
+        f"""        <a href="/brands/{esc(m['id'])}/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 12px; padding: 1.15rem; text-decoration: none; color: #10243A;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
             <strong style="font-size: 1rem; color: #10243A;">{esc(m['nameFa'])}</strong>
             <span class="mono" dir="ltr" style="font-size: 0.76rem; color: #087F8C; font-weight: 800;">{esc(m['code'])}</span>
@@ -291,7 +291,7 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
     )
 
     series_pills_html = "\n".join(
-        f"""        <a href="{base_prefix}series/{esc(f['id'])}/index.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+        f"""        <a href="/series/{esc(f['id'])}/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.55rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
           <span><strong>{esc(f['brand'])}</strong> · سری <span dir="ltr" class="mono" style="color:#087F8C; font-weight:800;">{esc(f['code'])}</span></span>
           <span class="mono" dir="ltr" style="font-size: 0.74rem; background: #E2E8F0; padding: 0.12rem 0.45rem; border-radius: 999px;">{f['skuCount']} SKU</span>
         </a>"""
@@ -303,7 +303,7 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">کاتالوگ جامع محصولات پنوماتیک (۵۰۰ کد فنی)</strong>
       </div>
@@ -312,7 +312,7 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
     <section class="section" style="background: linear-gradient(135deg, #10243A 0%, #19344F 100%); color: #FFFFFF; padding: 2.5rem 0;">
       <div class="container">
         <span style="display: inline-block; background: rgba(8,127,140,0.28); color: #38BDF8; font-size: 0.78rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem;">
-          بانک اطلاعات فنی ۵۰۰ تجهیز پنوماتیک صنعتی · ۴۰ مدل منتخب + ۴۶۰ ردیف جستجوی فنی
+          بانک اطلاعات فنی ۵۰۰ تجهیز پنوماتیک صنعتی · {len(published_products)} مدل منتخب + {len(all_products) - len(published_products)} ردیف جستجوی فنی
         </span>
         <h1 style="font-size: clamp(1.45rem, 3.5vw, 2.15rem); font-weight: 900; color: #FFFFFF; margin-bottom: 0.65rem;">
           کاتالوگ جامع محصولات و کدهای فنی شرکت جلالی پنوماتیک (JPC)
@@ -393,14 +393,14 @@ def render_main_catalog_hub(all_products: list, families: list, manufacturers: l
               <span class="section-eyebrow">مرجع مهندسی معادل‌یابی و مقایسه فنی (GEO / B2B)</span>
               <h2 style="font-size: 1.12rem; font-weight: 800; color: #10243A; margin: 0.2rem 0 0;">راهنماهای تخصصی مقایسه و جایگزینی قطعات اروپایی با JPC</h2>
             </div>
-            <a href="{base_prefix}compare/index.html" class="btn btn-outline-tech btn-sm">مشاهده مرکز معادل‌یابی و مقایسه فنی ←</a>
+            <a href="/compare/" class="btn btn-outline-tech btn-sm">مشاهده مرکز معادل‌یابی و مقایسه فنی ←</a>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.65rem;">
-            <a href="{base_prefix}compare/festo-dsbc-vs-iso-15552-cylinders/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه جک Festo DSBC با استاندارد ISO 15552 (JPC DNC) ←</a>
-            <a href="{base_prefix}compare/festo-mfh-vs-jpc-4v-solenoid-valves/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه شیر برقی Festo MFH با سری JPC 4V210 / 4V220 ←</a>
-            <a href="{base_prefix}compare/festo-vuvg-vs-compact-manifold-valves/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه شیر کامپکت Festo VUVG با شیرهای منیفولدی ←</a>
-            <a href="{base_prefix}compare/festo-ms-vs-jpc-frl-air-preparation/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه واحد مراقبت Festo MS با سری JPC AC4010 ←</a>
-            <a href="{base_prefix}compare/rexroth-aventics-hf03-lg-0820055051-replacement/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">راهنمای جایگزینی Rexroth / AVENTICS HF03-LG (0820055051) ←</a>
+            <a href="/compare/festo-dsbc-vs-iso-15552-cylinders/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه جک Festo DSBC با استاندارد ISO 15552 (JPC DNC) ←</a>
+            <a href="/compare/festo-mfh-vs-jpc-4v-solenoid-valves/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه شیر برقی Festo MFH با سری JPC 4V210 / 4V220 ←</a>
+            <a href="/compare/festo-vuvg-vs-compact-manifold-valves/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه شیر کامپکت Festo VUVG با شیرهای منیفولدی ←</a>
+            <a href="/compare/festo-ms-vs-jpc-frl-air-preparation/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">مقایسه واحد مراقبت Festo MS با سری JPC AC4010 ←</a>
+            <a href="/compare/rexroth-aventics-hf03-lg-0820055051-replacement/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.65rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">راهنمای جایگزینی Rexroth / AVENTICS HF03-LG (0820055051) ←</a>
           </div>
         </div>
       </div>
@@ -538,7 +538,7 @@ def render_category_directory_page(cat_spec: dict, all_products: list, families:
     )
 
     family_links_html = "\n".join(
-        f"""        <a href="{base_prefix}series/{esc(f['id'])}/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.9rem 1rem; text-decoration: none; color: #10243A; display: flex; justify-content: space-between; align-items: center;">
+        f"""        <a href="/series/{esc(f['id'])}/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.9rem 1rem; text-decoration: none; color: #10243A; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <strong style="font-size: 0.9rem; color: #10243A;">سری <span dir="ltr" class="mono" style="color: #087F8C;">{esc(f['code'])}</span> ({esc(f['brand'])})</strong>
             <div style="font-size: 0.76rem; color: #64748B; margin-top: 0.15rem;">{esc(f['titleFa'])}</div>
@@ -559,7 +559,7 @@ def render_category_directory_page(cat_spec: dict, all_products: list, families:
     )
 
     other_cats_html = "\n".join(
-        f'<a href="{base_prefix}products/{esc(c["slug"])}/index.html" class="btn btn-outline-tech btn-xs">{esc(c["h1Fa"].split("(")[0].strip())}</a>'
+        f'<a href="/products/{esc(c["slug"])}/" class="btn btn-outline-tech btn-xs">{esc(c["h1Fa"].split("(")[0].strip())}</a>'
         for c in CATEGORY_PAGES_SPEC
         if c["slug"] != slug
     )
@@ -567,9 +567,9 @@ def render_category_directory_page(cat_spec: dict, all_products: list, families:
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}products/index.html" style="color: #087F8C; font-weight: 700;">محصولات</a>
+        <a href="/products/" style="color: #087F8C; font-weight: 700;">محصولات</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">{esc(cat_spec['h1Fa'].split('(')[0].strip())}</strong>
       </div>
@@ -613,7 +613,7 @@ def render_category_directory_page(cat_spec: dict, all_products: list, families:
               فهرست محصولات منتخب این گروه کالایی
             </h2>
           </div>
-          <a href="{base_prefix}products/index.html" class="btn btn-outline-tech btn-sm">
+          <a href="/products/" class="btn btn-outline-tech btn-sm">
             جستجو در کل ۵۰۰ کد فنی کاتالوگ ←
           </a>
         </div>
@@ -707,7 +707,7 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
         </div>"""
 
     families_html = "\n".join(
-        f"""        <a href="{base_prefix}series/{esc(f['id'])}/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A; display: flex; justify-content: space-between; align-items: center;">
+        f"""        <a href="/series/{esc(f['id'])}/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A; display: flex; justify-content: space-between; align-items: center;">
           <div>
             <strong style="font-size: 0.95rem; color: #10243A;">سری <span dir="ltr" class="mono" style="color: #087F8C;">{esc(f['code'])}</span></strong>
             <div style="font-size: 0.78rem; color: #64748B; margin-top: 0.2rem;">{esc(f['titleFa'])}</div>
@@ -724,9 +724,9 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}products/index.html" style="color: #087F8C; font-weight: 700;">محصولات</a>
+        <a href="/products/" style="color: #087F8C; font-weight: 700;">محصولات</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">برند {esc(brand_meta['nameFa'])}</strong>
       </div>
@@ -773,7 +773,7 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
               مدل‌های شاخص {esc(brand_meta['nameFa'])} ({len(brand_published)} مدل منتخب از {len(brand_products)} کد)
             </h2>
           </div>
-          <a href="{base_prefix}products/index.html" class="btn btn-outline-tech btn-sm">
+          <a href="/products/" class="btn btn-outline-tech btn-sm">
             جستجوی تمام {len(brand_products)} کد {esc(brand_meta['code'])} در کاتالوگ ←
           </a>
         </div>
@@ -851,8 +851,9 @@ def build_series_engineering_faqs(family: dict, fam_products: list) -> list:
 def render_series_page(family: dict, all_products: list) -> str:
     """
     Generate `/series/<family-id>/index.html` (`depth=2`, `base_prefix="../../"`).
-    Includes Schema.org `ProductGroup` JSON-LD, `FAQPage` JSON-LD, scannable
-    variant comparison matrix table, and engineering selection Q&As.
+    Includes Schema.org `CollectionPage` + `ItemList` (clean `ListItem` entries without
+    nested `Product` or `ProductGroup`), scannable variant comparison matrix table, and
+    engineering selection Q&As.
     """
     base_prefix = "../../"
     fam_id = family["id"]
@@ -868,72 +869,7 @@ def render_series_page(family: dict, all_products: list) -> str:
         (f"سری {family['code']}", canonical_url),
     ]
 
-    # Build Schema.org ProductGroup (NO fake prices, offers, or ratings)
-    axis_label_map = {
-        "boreMm": "https://schema.org/size",
-        "strokeMm": "کورس حرکتی (Stroke mm)",
-        "portSize": "سایز پورت / رزوه (Port Thread)",
-        "tubeOdMm": "قطر خارجی شیلنگ (Tube OD mm)",
-        "valveFunction": "آرایش شیر (Valve Function)",
-        "cushioning": "نوع ضربه‌گیر (Cushioning)",
-    }
-    varies_by = [axis_label_map[ax] for ax in family.get("variantAxes", []) if ax in axis_label_map]
-    if not varies_by:
-        varies_by = ["کد مدل سازنده (Manufacturer Model)"]
-
-    variant_source = fam_published if fam_published else fam_products[:8]
-    has_variant = []
-    for vp in variant_source:
-        v_is_pub = vp["publicationStatus"] == "published"
-        v_url = f"{SITE_DOMAIN}/product/{get_product_slug(vp)}/" if v_is_pub else canonical_url
-        v_ta = vp.get("technicalAttributes", {})
-        v_props = [
-            {"@type": "PropertyValue", "name": "Port Size", "value": str(vp["portSize"])},
-            {"@type": "PropertyValue", "name": "Operating Pressure", "value": str(vp["pressureRange"])},
-        ]
-        if v_ta.get("boreMm") is not None:
-            v_props.append({"@type": "PropertyValue", "name": "Bore Diameter (mm)", "value": str(v_ta["boreMm"])})
-        if v_ta.get("strokeMm") is not None:
-            v_props.append({"@type": "PropertyValue", "name": "Stroke Length (mm)", "value": str(v_ta["strokeMm"])})
-        if v_ta.get("valveFunction"):
-            v_props.append({"@type": "PropertyValue", "name": "Valve Function", "value": str(v_ta["valveFunction"])})
-
-        has_variant.append({
-            "@type": "Product",
-            "name": vp["titleFa"],
-            "sku": vp["sku"],
-            "mpn": vp["modelCode"],
-            "url": v_url,
-            "additionalProperty": v_props,
-        })
-
-    product_group_ld = {
-        "@type": "ProductGroup",
-        "@id": f"{canonical_url}#product-group",
-        "name": family["titleFa"],
-        "productGroupID": family["code"],
-        "url": canonical_url,
-        "brand": {
-            "@type": "Brand",
-            "name": family["brand"],
-        },
-        "variesBy": varies_by,
-        "hasVariant": has_variant,
-    }
-
     series_faqs = build_series_engineering_faqs(family, fam_products)
-    faq_ld = {
-        "@type": "FAQPage",
-        "@id": f"{canonical_url}#faq",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": q,
-                "acceptedAnswer": {"@type": "Answer", "text": a},
-            }
-            for q, a in series_faqs
-        ],
-    }
 
     item_list_ld = {
         "@type": "ItemList",
@@ -955,10 +891,22 @@ def render_series_page(family: dict, all_products: list) -> str:
         ],
     }
 
+    collection_page_ld = {
+        "@type": "CollectionPage",
+        "@id": f"{canonical_url}#collection",
+        "name": family["titleFa"],
+        "url": canonical_url,
+        "inLanguage": "fa-IR",
+        "description": f"ماتریس مقایسه، راهنمای محاسبه و انتخاب، و استعلام قیمت {family['skuCount']} مدل از {family['titleFa']} در شرکت جلالی پنوماتیک.",
+        "isPartOf": {"@id": f"{SITE_DOMAIN}/#website"},
+        "about": {"@type": "Thing", "name": f"{family['brand']} {family['code']}"},
+        "mainEntity": {"@id": f"{canonical_url}#series-list"},
+    }
+
     jsonld_str = build_base_jsonld_graph(
         canonical_url=canonical_url,
         breadcrumbs=breadcrumbs,
-        extra_nodes=[product_group_ld, item_list_ld, faq_ld],
+        extra_nodes=[collection_page_ld, item_list_ld],
     )
 
     # Summarize variant ranges in this series
@@ -1008,13 +956,13 @@ def render_series_page(family: dict, all_products: list) -> str:
         )
 
         model_cell = (
-            f'<a href="{base_prefix}product/{esc(p_slug)}/index.html" class="mono" dir="ltr" style="font-weight: 800; color: #087F8C;">{esc(p["modelCode"])}</a>'
+            f'<a href="/product/{esc(p_slug)}/" class="mono" dir="ltr" style="font-weight: 800; color: #087F8C;">{esc(p["modelCode"])}</a>'
             if is_pub
             else f'<span class="mono" dir="ltr" style="font-weight: 700; color: #10243A;">{esc(p["modelCode"])}</span>'
         )
         action_cell = (
             f'<div style="display:flex; gap:0.4rem; flex-wrap:wrap;">'
-            f'<a href="{base_prefix}product/{esc(p_slug)}/index.html" class="btn btn-outline-tech btn-xs">صفحه محصول</a>'
+            f'<a href="/product/{esc(p_slug)}/" class="btn btn-outline-tech btn-xs">صفحه محصول</a>'
             f'<button type="button" class="btn btn-rfq-add btn-xs js-add-rfq-btn" data-id="{esc(p["id"])}">+ استعلام</button>'
             f'</div>'
             if is_pub
@@ -1045,11 +993,11 @@ def render_series_page(family: dict, all_products: list) -> str:
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}products/index.html" style="color: #087F8C; font-weight: 700;">محصولات</a>
+        <a href="/products/" style="color: #087F8C; font-weight: 700;">محصولات</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}brands/{esc(family['manufacturerId'])}/index.html" style="color: #087F8C; font-weight: 700;">برند {esc(family['brand'])}</a>
+        <a href="/brands/{esc(family['manufacturerId'])}/" style="color: #087F8C; font-weight: 700;">برند {esc(family['brand'])}</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">سری <span dir="ltr" class="mono">{esc(family['code'])}</span></strong>
       </div>
@@ -1073,16 +1021,16 @@ def render_series_page(family: dict, all_products: list) -> str:
           <a href="{esc(family['sourceUrl'])}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-tech btn-sm">
             📄 مشاهده مستند مرجع سازنده برای سری {esc(family['code'])} ↗
           </a>
-          <a href="{base_prefix}compare/index.html" class="btn btn-outline-tech btn-sm">
+          <a href="/compare/" class="btn btn-outline-tech btn-sm">
             ⚖️ مرکز مقایسه فنی و معادل‌یابی
           </a>
-          <a href="{base_prefix}compare/{'rexroth-aventics-hf03-lg-0820055051-replacement' if family['id'] == 'rexroth-hf03-lg' else ('festo-dsbc-vs-iso-15552-cylinders' if family['uiCategory'] == 'cylinders' else ('festo-mfh-vs-jpc-4v-solenoid-valves' if family['uiCategory'] == 'valves' else 'festo-ms-vs-jpc-frl-air-preparation'))}/index.html" class="btn btn-outline-tech btn-sm">
+          <a href="/compare/{'rexroth-aventics-hf03-lg-0820055051-replacement' if family['id'] == 'rexroth-hf03-lg' else ('festo-dsbc-vs-iso-15552-cylinders' if family['uiCategory'] == 'cylinders' else ('festo-mfh-vs-jpc-4v-solenoid-valves' if family['uiCategory'] == 'valves' else 'festo-ms-vs-jpc-frl-air-preparation'))}/" class="btn btn-outline-tech btn-sm">
             🔄 راهنمای مقایسه فنی سری {esc(family['code'])} با معادل‌ها
           </a>
-          <a href="{base_prefix}festo-cross-reference.html" class="btn btn-outline-tech btn-sm">
+          <a href="/festo-cross-reference.html" class="btn btn-outline-tech btn-sm">
             📋 جدول جامع معادل‌یابی JPC
           </a>
-          <a href="{base_prefix}index.html#calculator" class="btn btn-outline-tech btn-sm">
+          <a href="/#calculator" class="btn btn-outline-tech btn-sm">
             ⚙️ محاسبه‌گر نیروی جک پنوماتیک
           </a>
         </div>
@@ -1136,10 +1084,10 @@ def render_series_page(family: dict, all_products: list) -> str:
             راهنماهای مهندسی مرتبط
           </h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem;">
-            <a href="{base_prefix}pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای انتخاب جک پنوماتیک (ISO 15552 و SC) ←</a>
-            <a href="{base_prefix}solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲، ۳/۲ و ۵/۳ ←</a>
-            <a href="{base_prefix}guides/frl-air-preparation-guide/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
-            <a href="{base_prefix}guides/pneumatic-troubleshooting-guide/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
+            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای انتخاب جک پنوماتیک (ISO 15552 و SC) ←</a>
+            <a href="/solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲، ۳/۲ و ۵/۳ ←</a>
+            <a href="/guides/frl-air-preparation-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
+            <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
           </div>
         </div>
       </div>

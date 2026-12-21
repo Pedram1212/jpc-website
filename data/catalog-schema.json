@@ -41,7 +41,7 @@
         },
         "whatsapp": { "type": "string", "const": "09121305167" },
         "workingHoursFa": { "type": "string", "const": "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰" },
-        "website": { "type": "string", "const": "https://www.jpciran.com/" },
+        "website": { "type": "string", "const": "https://jpciran.com/" },
         "aiAssistantUrl": { "type": "string", "const": "https://ai.jpciran.com" }
       }
     },
