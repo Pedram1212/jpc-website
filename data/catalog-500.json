@@ -13,7 +13,7 @@
     ],
     "whatsapp": "09121305167",
     "workingHoursFa": "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
-    "website": "https://www.jpciran.com/",
+    "website": "https://jpciran.com/",
     "aiAssistantUrl": "https://ai.jpciran.com"
   },
   "governanceRules": {
@@ -75,7 +75,7 @@
       "isLegacy": false,
       "disclaimerFa": "برند تجاری اختصاصی شرکت جلالی پنوماتیک؛ عرضه مستقیم از دفتر مرکزی لاله‌زار تهران با استعلام قیمت و موجودی روز.",
       "officialSources": [
-        "https://www.jpciran.com/"
+        "https://jpciran.com/"
       ]
     },
     {
@@ -130,7 +130,7 @@
       "slug": "pneumatic-cylinders.html",
       "defaultSchematicType": "cylinder-iso",
       "skuCount": 304,
-      "publishedCount": 16,
+      "publishedCount": 17,
       "subcategories": [
         {
           "id": "pneumatic-cylinders-iso-15552",
@@ -172,7 +172,7 @@
       "slug": "solenoid-valves.html",
       "defaultSchematicType": "valve-5-2",
       "skuCount": 48,
-      "publishedCount": 11,
+      "publishedCount": 12,
       "subcategories": [
         {
           "id": "directional-control-valves",
@@ -401,7 +401,7 @@
         "portSize"
       ],
       "skuCount": 228,
-      "publishedCount": 10,
+      "publishedCount": 11,
       "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf"
     },
     {
@@ -462,7 +462,7 @@
         "valveFunction"
       ],
       "skuCount": 18,
-      "publishedCount": 3,
+      "publishedCount": 4,
       "sourceUrl": "https://cdn.norgren.com/pdf/en_5_3_100_V60_V63.pdf"
     },
     {
@@ -800,7 +800,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-4v210",
@@ -821,7 +821,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-4v220",
@@ -842,7 +842,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-4v330c",
@@ -863,7 +863,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-ac4010",
@@ -883,7 +883,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-advu",
@@ -906,7 +906,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-dnc",
@@ -930,7 +930,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-hvff",
@@ -950,7 +950,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-mal",
@@ -972,7 +972,7 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     },
     {
       "id": "jpc-sc",
@@ -994,13 +994,13 @@
       ],
       "skuCount": 1,
       "publishedCount": 1,
-      "sourceUrl": "https://www.jpciran.com/"
+      "sourceUrl": "https://jpciran.com/"
     }
   ],
   "summary": {
     "totalSkus": 500,
-    "publishedSkus": 40,
-    "draftSkus": 460,
+    "publishedSkus": 42,
+    "draftSkus": 458,
     "productFamiliesCount": 30,
     "categoriesCount": 7,
     "byBrand": {
@@ -1010,8 +1010,8 @@
       "JPC": 10
     },
     "byPublicationStatus": {
-      "published": 40,
-      "draft": 460
+      "published": 42,
+      "draft": 458
     },
     "byImageResolution": {
       "svg_schematic_fallback": 500
@@ -10627,7 +10627,7 @@
         "seoTitle": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 50 mm (PPVA) | DSBC-40-50-PPVA-N3 | JPC Iran",
         "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 40 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
         "urlSlug": "/product/festo-dsbc-40-50-ppva-n3/",
-        "indexable": false
+        "indexable": true
       },
       "commercial": {
         "quotationState": "استعلام قیمت",
@@ -10646,7 +10646,7 @@
       },
       "schematicType": "cylinder-iso",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
-      "publicationStatus": "draft",
+      "publicationStatus": "published",
       "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
       "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
       "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
@@ -85760,7 +85760,7 @@
         "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B513A-A213JH | V61B513A-A213JH | JPC Iran",
         "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
         "urlSlug": "/product/norgren-v61b513a-a213jh/",
-        "indexable": false
+        "indexable": true
       },
       "commercial": {
         "quotationState": "استعلام قیمت",
@@ -85779,7 +85779,7 @@
       },
       "schematicType": "valve-5-2",
       "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
-      "publicationStatus": "draft",
+      "publicationStatus": "published",
       "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
       "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
       "sourceUrl": "https://cdn.norgren.com/pdf/en_5_3_100_V60_V63.pdf",
@@ -100211,7 +100211,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -100424,7 +100424,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -100633,7 +100633,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -100838,7 +100838,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -101065,7 +101065,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -101260,7 +101260,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -101467,7 +101467,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -101672,7 +101672,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -101891,7 +101891,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     },
@@ -102086,7 +102086,7 @@
       "publicationStatus": "published",
       "verificationStatus": "jpc_catalog_pending_independent_datasheet",
       "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
-      "sourceUrl": "https://www.jpciran.com/",
+      "sourceUrl": "https://jpciran.com/",
       "caveatsFa": "این مدل کیت چندقلمی است نه قطعه منفرد؛ محتویات کیت باید ثبت شوند. مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
       "reviewedOn": "2026-11-22"
     }

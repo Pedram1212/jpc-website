@@ -7,7 +7,7 @@ import html
 import json
 
 ASSET_VERSION = "20261122"
-SITE_DOMAIN = "https://www.jpciran.com"
+SITE_DOMAIN = "https://jpciran.com"
 
 
 def esc(val) -> str:
@@ -111,12 +111,12 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
     using depth-aware relative links (`base_prefix` = `""`, `"../"`, or `"../../"`).
     Contains 1 visible mention of «امیر جلالی» (in the Utility Bar).
     """
-    root_home = f"{base_prefix}index.html" if base_prefix else "index.html"
-    products_dir = f"{base_prefix}products/index.html"
-    cat_cyl = f"{base_prefix}products/pneumatic-cylinders/index.html"
-    cat_val = f"{base_prefix}products/solenoid-valves/index.html"
-    cat_frl = f"{base_prefix}products/air-preparation/index.html"
-    cat_fit = f"{base_prefix}products/pneumatic-fittings/index.html"
+    root_home = "/"
+    products_dir = "/products/"
+    cat_cyl = "/products/pneumatic-cylinders/"
+    cat_val = "/products/solenoid-valves/"
+    cat_frl = "/products/air-preparation/"
+    cat_fit = "/products/pneumatic-fittings/"
 
     return f"""  <!-- SECTION A — TOP INDUSTRIAL UTILITY BAR -->
   <div class="top-tech-bar" role="region" aria-label="اطلاعات تماس، ساعات کاری و دسترسی سریع">
@@ -172,10 +172,10 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         <a href="{cat_cyl}" class="nav-link {'active' if active_section == 'cylinders' else ''}">جک و سیلندر</a>
         <a href="{cat_frl}" class="nav-link {'active' if active_section == 'frl' else ''}">واحد مراقبت</a>
         <a href="{cat_fit}" class="nav-link {'active' if active_section == 'fittings' else ''}">اتصالات و شیلنگ</a>
-        <a href="{base_prefix}brands/jpc/index.html" class="nav-link nav-link-jpc {'active' if active_section == 'brands' else ''}">برندها</a>
-        <a href="{base_prefix}festo-cross-reference.html" class="nav-link">معادل‌یابی فنی</a>
-        <a href="{root_home}#calculator" class="nav-link">ابزارهای مهندسی</a>
-        <a href="{base_prefix}pneumatics-lalehzar-tehran.html" class="nav-link">تماس و آدرس</a>
+        <a href="/brands/jpc/" class="nav-link nav-link-jpc {'active' if active_section == 'brands' else ''}">برندها</a>
+        <a href="/festo-cross-reference.html" class="nav-link">معادل‌یابی فنی</a>
+        <a href="/#calculator" class="nav-link">ابزارهای مهندسی</a>
+        <a href="/pneumatics-lalehzar-tehran.html" class="nav-link">تماس و آدرس</a>
       </nav>
 
       <div class="header-actions">
@@ -222,7 +222,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         </a>
 
         <a
-          href="{root_home}#rfq"
+          href="/#rfq"
           class="btn btn-amber btn-sm header-rfq-cta"
         >
           <span>ثبت درخواست استعلام</span>
@@ -273,18 +273,18 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <a href="{cat_cyl}" class="mobile-nav-link">جک و سیلندر پنوماتیک (ISO 15552 / کامپکت)</a>
       <a href="{cat_frl}" class="mobile-nav-link">واحد مراقبت و آماده‌سازی هوا (FRL)</a>
       <a href="{cat_fit}" class="mobile-nav-link">اتصالات فشاری و رابط‌های پنوماتیک</a>
-      <a href="{base_prefix}products/pneumatic-tubing/index.html" class="mobile-nav-link">شیلنگ و لوله‌های پنوماتیک</a>
-      <a href="{base_prefix}products/flow-control-valves/index.html" class="mobile-nav-link">شیرهای کنترل جریان و سرعت</a>
-      <a href="{base_prefix}products/pressure-regulators/index.html" class="mobile-nav-link">رگلاتورهای فشار و فیلتر رگلاتور</a>
-      <a href="{base_prefix}products/silencers-exhaust/index.html" class="mobile-nav-link">صداخفه‌کن و اگزوز پنوماتیک</a>
-      <a href="{base_prefix}brands/jpc/index.html" class="mobile-nav-link" style="color: var(--amber-cta); font-weight: 800;">برند اختصاصی JPC</a>
-      <a href="{base_prefix}brands/festo/index.html" class="mobile-nav-link">کاتالوگ و معادل‌یابی فستو (Festo)</a>
-      <a href="{base_prefix}brands/norgren/index.html" class="mobile-nav-link">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a>
-      <a href="{base_prefix}brands/bosch-rexroth/index.html" class="mobile-nav-link">نمایه کدهای تاریخی Bosch Rexroth / AVENTICS</a>
+      <a href="/products/pneumatic-tubing/" class="mobile-nav-link">شیلنگ و لوله‌های پنوماتیک</a>
+      <a href="/products/flow-control-valves/" class="mobile-nav-link">شیرهای کنترل جریان و سرعت</a>
+      <a href="/products/pressure-regulators/" class="mobile-nav-link">رگلاتورهای فشار و فیلتر رگلاتور</a>
+      <a href="/products/silencers-exhaust/" class="mobile-nav-link">صداخفه‌کن و اگزوز پنوماتیک</a>
+      <a href="/brands/jpc/" class="mobile-nav-link" style="color: var(--amber-cta); font-weight: 800;">برند اختصاصی JPC</a>
+      <a href="/brands/festo/" class="mobile-nav-link">کاتالوگ و معادل‌یابی فستو (Festo)</a>
+      <a href="/brands/norgren/" class="mobile-nav-link">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a>
+      <a href="/brands/bosch-rexroth/" class="mobile-nav-link">نمایه کدهای تاریخی Bosch Rexroth / AVENTICS</a>
       <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" style="color: #087F8C; font-weight: 800;">✦ دستیار هوشمند تشخیص پلاک (AI)</a>
-      <a href="{base_prefix}festo-cross-reference.html" class="mobile-nav-link">جدول معادل‌یابی فستو، نورگرن و رکسروت</a>
-      <a href="{root_home}#calculator" class="mobile-nav-link">محاسبه‌گر مهندسی نیروی جک پنوماتیک</a>
-      <a href="{base_prefix}pneumatics-lalehzar-tehran.html" class="mobile-nav-link">آدرس فروشگاه لاله‌زار، نقشه و تماس</a>
+      <a href="/festo-cross-reference.html" class="mobile-nav-link">جدول معادل‌یابی فستو، نورگرن و رکسروت</a>
+      <a href="/#calculator" class="mobile-nav-link">محاسبه‌گر مهندسی نیروی جک پنوماتیک</a>
+      <a href="/pneumatics-lalehzar-tehran.html" class="mobile-nav-link">آدرس فروشگاه لاله‌زار، نقشه و تماس</a>
     </nav>
 
     <div class="mobile-drawer-contact-box">
@@ -430,7 +430,7 @@ def build_supplier_support_block(base_prefix: str = "") -> str:
             <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="btn btn-ai-scan btn-sm">
               ✦ دستیار هوشمند تشخیص پلاک (AI)
             </a>
-            <a href="{base_prefix}pneumatics-lalehzar-tehran.html" class="btn btn-outline-tech btn-sm">
+            <a href="/pneumatics-lalehzar-tehran.html" class="btn btn-outline-tech btn-sm">
               مشاهده نقشه و راهنمای مراجعه حضوری
             </a>
           </div>
@@ -459,7 +459,6 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
     Build Quick Quote Modal, Technical Detail / Zoom Inspection Modal, and Section M Footer.
     Contains the 3rd (and final) visible mention of «امیر جلالی» (in the Footer copyright line).
     """
-    root_home = f"{base_prefix}index.html" if base_prefix else "index.html"
     return f"""  <!-- QUICK QUOTE MODAL -->
   <div class="modal-backdrop" id="quick-quote-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="quick-quote-modal-title">
     <div class="modal-dialog modal-card">
@@ -571,27 +570,27 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
         <div>
           <h4 class="footer-col-title">دسته‌بندی محصولات</h4>
           <ul class="footer-links">
-            <li><a href="{base_prefix}products/index.html">کاتالوگ جامع محصولات (۵۰۰ کد فنی)</a></li>
-            <li><a href="{base_prefix}products/pneumatic-cylinders/index.html">جک و سیلندر پنوماتیک ISO 15552</a></li>
-            <li><a href="{base_prefix}products/solenoid-valves/index.html">شیرهای برقی و کنترل جهت پنوماتیک</a></li>
-            <li><a href="{base_prefix}products/air-preparation/index.html">واحد مراقبت و آماده‌سازی هوا (FRL)</a></li>
-            <li><a href="{base_prefix}products/pneumatic-fittings/index.html">اتصالات و رابط‌های پنوماتیک</a></li>
-            <li><a href="{base_prefix}products/pneumatic-tubing/index.html">شیلنگ و لوله‌های پنوماتیک</a></li>
-            <li><a href="{base_prefix}products/flow-control-valves/index.html">شیرهای کنترل جریان و سرعت</a></li>
-            <li><a href="{base_prefix}products/pressure-regulators/index.html">رگلاتورهای فشار و فیلتر رگلاتور</a></li>
-            <li><a href="{base_prefix}products/silencers-exhaust/index.html">صداخفه‌کن و اگزوز پنوماتیک</a></li>
+            <li><a href="/products/">کاتالوگ جامع محصولات (۵۰۰ کد فنی)</a></li>
+            <li><a href="/products/pneumatic-cylinders/">جک و سیلندر پنوماتیک ISO 15552</a></li>
+            <li><a href="/products/solenoid-valves/">شیرهای برقی و کنترل جهت پنوماتیک</a></li>
+            <li><a href="/products/air-preparation/">واحد مراقبت و آماده‌سازی هوا (FRL)</a></li>
+            <li><a href="/products/pneumatic-fittings/">اتصالات و رابط‌های پنوماتیک</a></li>
+            <li><a href="/products/pneumatic-tubing/">شیلنگ و لوله‌های پنوماتیک</a></li>
+            <li><a href="/products/flow-control-valves/">شیرهای کنترل جریان و سرعت</a></li>
+            <li><a href="/products/pressure-regulators/">رگلاتورهای فشار و فیلتر رگلاتور</a></li>
+            <li><a href="/products/silencers-exhaust/">صداخفه‌کن و اگزوز پنوماتیک</a></li>
           </ul>
         </div>
 
         <div>
           <h4 class="footer-col-title">برندها و ابزارهای مهندسی</h4>
           <ul class="footer-links">
-            <li><a href="{base_prefix}brands/jpc/index.html">برند تجاری اختصاصی JPC</a></li>
-            <li><a href="{base_prefix}brands/festo/index.html">تأمین و معادل‌یابی فستو (Festo)</a></li>
-            <li><a href="{base_prefix}brands/norgren/index.html">تأمین و معادل‌یابی نورگرن (Norgren)</a></li>
-            <li><a href="{base_prefix}brands/bosch-rexroth/index.html">نمایه تاریخی Bosch Rexroth / AVENTICS</a></li>
-            <li><a href="{root_home}#calculator">محاسبه‌گر نیروی سیلندر پنوماتیک (N / kgf)</a></li>
-            <li><a href="{base_prefix}festo-cross-reference.html">ابزار معادل‌یابی کدهای فنی پنوماتیک</a></li>
+            <li><a href="/brands/jpc/">برند تجاری اختصاصی JPC</a></li>
+            <li><a href="/brands/festo/">تأمین و معادل‌یابی فستو (Festo)</a></li>
+            <li><a href="/brands/norgren/">تأمین و معادل‌یابی نورگرن (Norgren)</a></li>
+            <li><a href="/brands/bosch-rexroth/">نمایه تاریخی Bosch Rexroth / AVENTICS</a></li>
+            <li><a href="/#calculator">محاسبه‌گر نیروی سیلندر پنوماتیک (N / kgf)</a></li>
+            <li><a href="/festo-cross-reference.html">ابزار معادل‌یابی کدهای فنی پنوماتیک</a></li>
             <li><a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" style="color:#F28C28; font-weight:700;">دستیار هوشمند تشخیص پلاک AI</a></li>
           </ul>
         </div>
@@ -599,13 +598,13 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
         <div>
           <h4 class="footer-col-title">مقالات تخصصی و نقشه‌های سایت</h4>
           <ul class="footer-links">
-            <li><a href="{base_prefix}festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
-            <li><a href="{base_prefix}pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
-            <li><a href="{base_prefix}solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
-            <li><a href="{base_prefix}pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لاله‌زار تهران</a></li>
-            <li><a href="{base_prefix}what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
+            <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
+            <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
+            <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
+            <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لالهزار تهران</a></li>
+            <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
             <li><a href="{base_prefix}assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
-            <li><a href="{base_prefix}sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="{base_prefix}llms.txt" target="_blank">llms.txt</a></li>
+            <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
           </ul>
         </div>
       </div>
@@ -625,14 +624,14 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
 def build_base_jsonld_graph(canonical_url: str, breadcrumbs: list, extra_nodes: list = None) -> str:
     """
     Build valid JSON-LD @graph with Organization (containing the single founder=امیر جلالی node),
-    WebSite, BreadcrumbList, and any page-specific nodes (Product, ItemList, FAQPage, CollectionPage).
+    WebSite, BreadcrumbList, and any page-specific nodes (TechArticle, CollectionPage, ItemList, FAQPage).
     """
     org_node = {
         "@type": ["Organization", "LocalBusiness"],
-        "@id": "https://jpciran.com/#organization",
+        "@id": f"{SITE_DOMAIN}/#organization",
         "name": "شرکت جلالی پنوماتیک (JPC)",
         "alternateName": ["Jalali Pneumatic Company", "JPC", "جلالی پنوماتیک", "jpciran.com"],
-        "url": "https://www.jpciran.com/",
+        "url": f"{SITE_DOMAIN}/",
         "telephone": ["+98-21-33110796", "+98-21-33932529", "+98-912-130-5167"],
         "founder": {
             "@type": "Person",
@@ -658,30 +657,37 @@ def build_base_jsonld_graph(canonical_url: str, breadcrumbs: list, extra_nodes: 
 
     website_node = {
         "@type": "WebSite",
-        "@id": "https://jpciran.com/#website",
-        "url": "https://www.jpciran.com/",
+        "@id": f"{SITE_DOMAIN}/#website",
+        "url": f"{SITE_DOMAIN}/",
         "name": "شرکت جلالی پنوماتیک (JPC)",
         "inLanguage": "fa-IR",
-        "publisher": {"@id": "https://jpciran.com/#organization"},
+        "publisher": {"@id": f"{SITE_DOMAIN}/#organization"},
         "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://www.jpciran.com/?q={search_term_string}",
+            "target": f"{SITE_DOMAIN}/?q={{search_term_string}}",
             "query-input": "required name=search_term_string",
         },
     }
 
-    breadcrumb_node = {
-        "@type": "BreadcrumbList",
-        "@id": f"{canonical_url}#breadcrumb",
-        "itemListElement": [
+    breadcrumb_items = []
+    for idx, (name, url) in enumerate(breadcrumbs):
+        clean_name = str(name or "").strip()
+        clean_url = str(url or "").strip()
+        if not clean_name or not clean_url:
+            raise ValueError(f"Invalid BreadcrumbList item at pos {idx + 1} for {canonical_url}: name={name!r}, item={url!r}")
+        breadcrumb_items.append(
             {
                 "@type": "ListItem",
                 "position": idx + 1,
-                "name": name,
-                "item": url,
+                "name": clean_name,
+                "item": clean_url,
             }
-            for idx, (name, url) in enumerate(breadcrumbs)
-        ],
+        )
+
+    breadcrumb_node = {
+        "@type": "BreadcrumbList",
+        "@id": f"{canonical_url}#breadcrumb",
+        "itemListElement": breadcrumb_items,
     }
 
     graph = [org_node, website_node, breadcrumb_node]

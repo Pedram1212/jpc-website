@@ -27,7 +27,7 @@ const SITE_CONFIG = {
     brandCode: "JPC",
     founderFa: "امیر جلالی",
     founderEn: "Amir Jalali",
-    domains: ["jpciran.com", "jalalipneumatic.ir"],
+    domains: ["jpciran.com"],
     taglineFa: "واردکننده، تأمین‌کننده و توزیع‌کننده تجهیزات پنوماتیک صنعتی و اتوماسیون هوای فشرده",
     descriptionFa:
       "شرکت جلالی پنوماتیک (JPC)؛ تأمین تخصصی شیرهای برقی، جک‌های پنوماتیک، واحدهای مراقبت هوا و اتصالات صنعتی از برندهای معتبر اروپایی (Festo, Norgren, Bosch Rexroth)، خطوط تأمین منتخب آسیایی و برند اختصاصی JPC.",
@@ -55,15 +55,15 @@ const SITE_CONFIG = {
     salesMobileDisplay: "0912 130 5167",
     salesMobileDisplayFa: "۰۹۱۲ ۱۳۰ ۵۱۶۷",
     salesMobileRaw: "00989121305167",
-    email: "info@jalalipneumatic.ir",
-    salesEmail: "sales@jalalipneumatic.ir",
+    email: "info@jpciran.com",
+    salesEmail: "sales@jpciran.com",
     addressFa: "تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱ (ارسال فوری به سراسر کشور)",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=تهران+لاله+زار+جنوبی+روبروی+کوچه+علیپور+پاساژ+رزاق+منش+پلاک+۱",
     workingHoursFa: "شنبه تا پنجشنبه: ۹:۰۰ تا ۱۸:۰۰"
   },
 
   endpoints: {
-    inquirySubmitUrl: "https://api.jalalipneumatic.ir/v1/b2b-inquiry",
+    inquirySubmitUrl: "https://api.jpciran.com/v1/b2b-inquiry",
     enableMockSubmission: true,
     maxUploadSizeMB: 15,
     allowedFileTypes: [".pdf"]
@@ -77,7 +77,7 @@ const SITE_CONFIG = {
   },
 
   pages: {
-    home: "index.html",
+    home: "/",
     valves: "solenoid-valves.html",
     cylinders: "pneumatic-cylinders.html",
     frlAccessories: "frl-accessories.html"

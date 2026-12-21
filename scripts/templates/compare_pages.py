@@ -47,14 +47,14 @@ COMPARE_PAGES_SPEC = [
             ("بررسی فشار استارت و دمای محیط:", "فشار شروع حرکت در DSBC از 0.6 بار و در DNC از 1.0 بار است؛ در مدارهای فشار بسیار پایین (< 1 bar) یا دمای بالای ۸۰ درجه سانتی‌گراد (پکینگ وایتون پسوند A3)، کد اصلی اولویت دارد."),
         ],
         "relatedLinks": [
-            ("صفحه محصول JPC-DNC-63-200-PPV-A", "product/jpc-dnc-63-200-ppv-a/index.html"),
-            ("صفحه محصول Festo DSBC-63-200-PPVA-N3", "product/festo-dsbc-63-200-ppva-n3/index.html"),
-            ("صفحه محصول Festo DSBC-32-100-PPVA-N3 (1376426)", "product/festo-dsbc-32-100-ppva-n3/index.html"),
-            ("ماتریس ۲۲۸ کد فنی سری Festo DSBC", "series/festo-dsbc/index.html"),
-            ("ماتریس ۷۲ کد فنی سری Festo DSBC-D3", "series/festo-dsbc-d3/index.html"),
-            ("خانواده جک استاندارد JPC DNC", "series/jpc-dnc/index.html"),
-            ("کاتالوگ جک و سیلندر پنوماتیک", "products/pneumatic-cylinders/index.html"),
-            ("صفحه برند فستو (Festo)", "brands/festo/index.html"),
+            ("صفحه محصول JPC-DNC-63-200-PPV-A", "/product/jpc-dnc-63-200-ppv-a/"),
+            ("صفحه محصول Festo DSBC-63-200-PPVA-N3", "/product/festo-dsbc-63-200-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-32-100-PPVA-N3 (1376426)", "/product/festo-dsbc-32-100-ppva-n3/"),
+            ("ماتریس ۲۲۸ کد فنی سری Festo DSBC", "/series/festo-dsbc/"),
+            ("ماتریس ۷۲ کد فنی سری Festo DSBC-D3", "/series/festo-dsbc-d3/"),
+            ("خانواده جک استاندارد JPC DNC", "/series/jpc-dnc/"),
+            ("کاتالوگ جک و سیلندر پنوماتیک", "/products/pneumatic-cylinders/"),
+            ("صفحه برند فستو (Festo)", "/brands/festo/"),
         ],
         "oemWaQuery": "سلام، درخواست استعلام قیمت و موجودی جک اصلی فستو سری Festo DSBC (ISO 15552) را دارم.",
         "jpcWaQuery": "سلام، درخواست استعلام قیمت جک جایگزین هم‌ابعاد ISO 15552 برند JPC سری DNC به جای Festo DSBC را دارم.",
@@ -100,14 +100,14 @@ COMPARE_PAGES_SPEC = [
             ("تأیید ولتاژ بوبین (24V DC در برابر 220V AC):", "پیش از ثبت سفارش، ولتاژ حک‌شده روی بوبین فعلی (24V DC یا 220V AC) را به واحد فروش اعلام فرمایید."),
         ],
         "relatedLinks": [
-            ("صفحه محصول شیر ۵/۲ تک‌بوبین JPC-4V210-08-24DC", "product/jpc-4v210-08-24dc/index.html"),
-            ("صفحه محصول شیر ۵/۲ دوبوبین JPC-4V220-08-220AC", "product/jpc-4v220-08-220ac/index.html"),
-            ("صفحه محصول شیر ۵/۳ مرکز بسته JPC-4V330C-10-24DC", "product/jpc-4v330c-10-24dc/index.html"),
-            ("صفحه محصول شیر ۳/۲ JPC-3V210-06-24DC", "product/jpc-3v210-06-24dc/index.html"),
-            ("صفحه سری JPC 4V210", "series/jpc-4v210/index.html"),
-            ("صفحه سری Norgren V61 (G1/4)", "series/norgren-v61/index.html"),
-            ("کاتالوگ شیرهای برقی و کنترل جهت", "products/solenoid-valves/index.html"),
-            ("راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳", "solenoid-valve-guide.html"),
+            ("صفحه محصول شیر ۵/۲ تک‌بوبین JPC-4V210-08-24DC", "/product/jpc-4v210-08-24dc/"),
+            ("صفحه محصول شیر ۵/۲ دوبوبین JPC-4V220-08-220AC", "/product/jpc-4v220-08-220ac/"),
+            ("صفحه محصول شیر ۵/۳ مرکز بسته JPC-4V330C-10-24DC", "/product/jpc-4v330c-10-24dc/"),
+            ("صفحه محصول شیر ۳/۲ JPC-3V210-06-24DC", "/product/jpc-3v210-06-24dc/"),
+            ("صفحه سری JPC 4V210", "/series/jpc-4v210/"),
+            ("صفحه سری Norgren V61 (G1/4)", "/series/norgren-v61/"),
+            ("کاتالوگ شیرهای برقی و کنترل جهت", "/products/solenoid-valves/"),
+            ("راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳", "/solenoid-valve-guide.html"),
         ],
         "oemWaQuery": "سلام، درخواست استعلام قیمت و موجودی شیر برقی اصلی فستو مدل Festo MFH-5-1/4-B را دارم.",
         "jpcWaQuery": "سلام، درخواست استعلام قیمت شیر برقی جایگزین JPC-4V210-08-24DC (پورت G1/4) به جای Festo MFH را دارم.",
@@ -152,14 +152,14 @@ COMPARE_PAGES_SPEC = [
             ("فضای نصب و نوع سوکت:", "ارتفاع سوکت DIN 43650 در شیرهای صنعتی بیشتر از کانکتور تخت E-Box فستو است؛ عمق تابلو پنوماتیک را پیش از تغییر تیپ شیر اندازه بگیرید."),
         ],
         "relatedLinks": [
-            ("صفحه محصول Norgren V60A513A-A213JB (5/2 G1/8)", "product/norgren-v60a513a-a213jb/index.html"),
-            ("صفحه محصول Norgren V61B513A-A213JB (5/2 G1/4 - 1300 L/min)", "product/norgren-v61b513a-a213jb/index.html"),
-            ("صفحه محصول Norgren V61B611A-A213JB (5/3 APB G1/4)", "product/norgren-v61b611a-a213jb/index.html"),
-            ("صفحه محصول JPC-4V210-08-24DC (5/2 G1/4)", "product/jpc-4v210-08-24dc/index.html"),
-            ("ماتریس ۱۵ کد فنی سری Norgren V60", "series/norgren-v60/index.html"),
-            ("ماتریس ۱۸ کد فنی سری Norgren V61", "series/norgren-v61/index.html"),
-            ("کاتالوگ شیرهای برقی و کنترل جهت", "products/solenoid-valves/index.html"),
-            ("صفحه برند نورگرن (Norgren)", "brands/norgren/index.html"),
+            ("صفحه محصول Norgren V60A513A-A213JB (5/2 G1/8)", "/product/norgren-v60a513a-a213jb/"),
+            ("صفحه محصول Norgren V61B513A-A213JB (5/2 G1/4 - 1300 L/min)", "/product/norgren-v61b513a-a213jb/"),
+            ("صفحه محصول Norgren V61B611A-A213JB (5/3 APB G1/4)", "/product/norgren-v61b611a-a213jb/"),
+            ("صفحه محصول JPC-4V210-08-24DC (5/2 G1/4)", "/product/jpc-4v210-08-24dc/"),
+            ("ماتریس ۱۵ کد فنی سری Norgren V60", "/series/norgren-v60/"),
+            ("ماتریس ۱۸ کد فنی سری Norgren V61", "/series/norgren-v61/"),
+            ("کاتالوگ شیرهای برقی و کنترل جهت", "/products/solenoid-valves/"),
+            ("صفحه برند نورگرن (Norgren)", "/brands/norgren/"),
         ],
         "oemWaQuery": "سلام، درخواست استعلام قیمت و بررسی فنی شیر کامپکت فستو سری Festo VUVG را دارم.",
         "jpcWaQuery": "سلام، درخواست مشاوره و استعلام قیمت شیر جایگزین خطی/منیفولدی (Norgren V60/V61 یا JPC 4V) به جای Festo VUVG را دارم.",
@@ -201,15 +201,15 @@ COMPARE_PAGES_SPEC = [
             ("انتخاب تخلیه اتوماتیک (Auto-Drain):", "اگر واحد مراقبت در ارتفاع یا داخل کابین بسته نصب می‌شود، حتماً کد دارای تخلیه اتوماتیک (مانند JPC-AC4010-04-D یا Norgren BL72-201GA) را انتخاب نمایید."),
         ],
         "relatedLinks": [
-            ("صفحه محصول واحد مراقبت JPC-AC4010-04-D (G1/2 اتوماتیک)", "product/jpc-ac4010-04-d/index.html"),
-            ("صفحه محصول Norgren BL72-201GA (G1/4 اتوماتیک)", "product/norgren-bl72-201ga/index.html"),
-            ("صفحه محصول Norgren BL74-401G (G1/2)", "product/norgren-bl74-401g/index.html"),
-            ("صفحه سری JPC AC4010", "series/jpc-ac4010/index.html"),
-            ("صفحه سری Norgren BL72 (G1/4)", "series/norgren-bl72/index.html"),
-            ("صفحه سری Norgren BL73 (G3/8)", "series/norgren-bl73/index.html"),
-            ("صفحه سری Norgren BL74 (G1/2)", "series/norgren-bl74/index.html"),
-            ("کاتالوگ واحد مراقبت و آماده‌سازی هوا", "products/air-preparation/index.html"),
-            ("کاتالوگ رگلاتورهای فشار", "products/pressure-regulators/index.html"),
+            ("صفحه محصول واحد مراقبت JPC-AC4010-04-D (G1/2 اتوماتیک)", "/product/jpc-ac4010-04-d/"),
+            ("صفحه محصول Norgren BL72-201GA (G1/4 اتوماتیک)", "/product/norgren-bl72-201ga/"),
+            ("صفحه محصول Norgren BL74-401G (G1/2)", "/product/norgren-bl74-401g/"),
+            ("صفحه سری JPC AC4010", "/series/jpc-ac4010/"),
+            ("صفحه سری Norgren BL72 (G1/4)", "/series/norgren-bl72/"),
+            ("صفحه سری Norgren BL73 (G3/8)", "/series/norgren-bl73/"),
+            ("صفحه سری Norgren BL74 (G1/2)", "/series/norgren-bl74/"),
+            ("کاتالوگ واحد مراقبت و آماده‌سازی هوا", "/products/air-preparation/"),
+            ("کاتالوگ رگلاتورهای فشار", "/products/pressure-regulators/"),
         ],
         "oemWaQuery": "سلام، درخواست استعلام قیمت واحد مراقبت هوای فشرده فستو سری Festo MS6-LFR را دارم.",
         "jpcWaQuery": "سلام، درخواست استعلام قیمت واحد مراقبت جایگزین (JPC-AC4010-04-D یا Norgren Excelon BL72/BL74) به جای Festo MS را دارم.",
@@ -250,14 +250,14 @@ COMPARE_PAGES_SPEC = [
             ("استفاده از دستیار هوش مصنوعی پلاک‌خوان JPC:", "برای شناسایی دقیق کدهای ۱۰ رقمی که با 0820 یا R412 شروع می‌شوند، تصویر پلاک را در ai.jpciran.com بارگذاری하거나 به واتساپ فنی ارسال فرمایید."),
         ],
         "relatedLinks": [
-            ("صفحه مرجع کد Bosch Rexroth / AVENTICS 0820055051", "product/bosch-rexroth-aventics-0820055051/index.html"),
-            ("صفحه مرجع کد Bosch Rexroth / AVENTICS 0820055201", "product/bosch-rexroth-aventics-0820055201/index.html"),
-            ("صفحه مرجع قطعه منیفولد R412003484", "product/bosch-rexroth-aventics-r412003484/index.html"),
-            ("صفحه مرجع رابط پنوماتیک 2123208000", "product/bosch-rexroth-aventics-2123208000/index.html"),
-            ("ماتریس کامل ۳۵ کد فنی سری HF03-LG", "series/rexroth-hf03-lg/index.html"),
-            ("صفحه برند Bosch Rexroth / AVENTICS", "brands/bosch-rexroth/index.html"),
-            ("صفحه شیر جایگزین خطی JPC-4V210-08-24DC", "product/jpc-4v210-08-24dc/index.html"),
-            ("صفحه شیر Norgren V61B513A-A213JB", "product/norgren-v61b513a-a213jb/index.html"),
+            ("صفحه مرجع کد Bosch Rexroth / AVENTICS 0820055051", "/product/bosch-rexroth-aventics-0820055051/"),
+            ("صفحه مرجع کد Bosch Rexroth / AVENTICS 0820055201", "/product/bosch-rexroth-aventics-0820055201/"),
+            ("صفحه مرجع قطعه منیفولد R412003484", "/product/bosch-rexroth-aventics-r412003484/"),
+            ("صفحه مرجع رابط پنوماتیک 2123208000", "/product/bosch-rexroth-aventics-2123208000/"),
+            ("ماتریس کامل ۳۵ کد فنی سری HF03-LG", "/series/rexroth-hf03-lg/"),
+            ("صفحه برند Bosch Rexroth / AVENTICS", "/brands/bosch-rexroth/"),
+            ("صفحه شیر جایگزین خطی JPC-4V210-08-24DC", "/product/jpc-4v210-08-24dc/"),
+            ("صفحه شیر Norgren V61B513A-A213JB", "/product/norgren-v61b513a-a213jb/"),
         ],
         "oemWaQuery": "سلام، درخواست بررسی تامین یا استعلام قطعه Bosch Rexroth / AVENTICS سری HF03-LG با کد 0820055051 را دارم.",
         "jpcWaQuery": "سلام، درخواست مشاوره مهندسی جهت جایگزینی عملکردی یا نوسازی منیفولد Bosch Rexroth HF03-LG (0820055051) با شیرهای JPC / Norgren را دارم.",
@@ -344,14 +344,14 @@ def render_compare_hub_page() -> str:
               <span class="mono" dir="ltr" style="font-size: 0.74rem; color: #64748B;">{esc(c['oemLabel'].split('(')[0].strip())}</span>
             </div>
             <h2 style="font-size: 1.08rem; font-weight: 800; color: #10243A; line-height: 1.5; margin-bottom: 0.55rem;">
-              <a href="{esc(c['slug'])}/index.html" style="color: inherit; text-decoration: none;">{esc(c['h1Fa'])}</a>
+              <a href="/compare/{esc(c['slug'])}/" style="color: inherit; text-decoration: none;">{esc(c['h1Fa'])}</a>
             </h2>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.8; margin: 0;">
               {esc(c['metaDesc'])}
             </p>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid #E1E7EE;">
-            <a href="{esc(c['slug'])}/index.html" class="btn btn-amber btn-sm">
+            <a href="/compare/{esc(c['slug'])}/" class="btn btn-amber btn-sm">
               مشاهده جدول مقایسه و چک‌لیست جایگزینی ←
             </a>
             <span class="mono" dir="ltr" style="font-size: 0.75rem; color: #087F8C; font-weight: 700;">4-Step Engineering Check</span>
@@ -371,7 +371,7 @@ def render_compare_hub_page() -> str:
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک</strong>
       </div>
@@ -389,8 +389,8 @@ def render_compare_hub_page() -> str:
           در این مرکز، مقایسه‌های فنی خط‌به‌خط میان سری‌های پرکاربرد اروپایی (<span dir="ltr" class="mono">Festo DSBC, MFH, VUVG, MS6</span> و کدهای تاریخی <span dir="ltr" class="mono">Bosch Rexroth / AVENTICS HF03-LG</span>) با سری‌های صنعتی <strong dir="ltr" class="mono">JPC</strong> و <strong dir="ltr" class="mono">Norgren</strong> به همراه چک‌لیست‌های الزامی پیش از جایگزینی تدوین شده است.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-          <a href="{base_prefix}products/index.html" class="btn btn-amber btn-sm">جستجو در بانک ۵۰۰ کد فنی کاتالوگ ←</a>
-          <a href="{base_prefix}festo-cross-reference.html" class="btn btn-outline-light btn-sm">جدول جامع معادل‌یابی کدها</a>
+          <a href="/products/" class="btn btn-amber btn-sm">جستجو در بانک ۵۰۰ کد فنی کاتالوگ ←</a>
+          <a href="/festo-cross-reference.html" class="btn btn-outline-light btn-sm">جدول جامع معادل‌یابی کدها</a>
           <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="btn btn-ai-scan btn-sm">✦ دستیار هوشمند تشخیص پلاک (AI)</a>
         </div>
       </div>
@@ -501,7 +501,7 @@ def render_compare_detail_page(spec: dict) -> str:
     )
 
     related_links_html = "\n".join(
-        f"""            <a href="{base_prefix}{esc(rel_path)}" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.8rem 1rem; text-decoration: none; color: #10243A; font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
+        f"""            <a href="{esc(rel_path)}" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.8rem 1rem; text-decoration: none; color: #10243A; font-size: 0.85rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
               <span>{esc(lbl)}</span>
               <span style="color: #087F8C; font-weight: 800;">←</span>
             </a>"""
@@ -509,7 +509,7 @@ def render_compare_detail_page(spec: dict) -> str:
     )
 
     other_compares_html = "\n".join(
-        f"""            <a href="{base_prefix}compare/{esc(c['slug'])}/index.html" class="btn btn-outline-tech btn-xs">{esc(c['h1Fa'][:55])}...</a>"""
+        f"""            <a href="/compare/{esc(c['slug'])}/" class="btn btn-outline-tech btn-xs">{esc(c['h1Fa'][:55])}...</a>"""
         for c in COMPARE_PAGES_SPEC
         if c["slug"] != slug
     )
@@ -529,9 +529,9 @@ def render_compare_detail_page(spec: dict) -> str:
     <!-- A. BREADCRUMB NAVIGATION -->
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
-        <a href="{base_prefix}index.html" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
+        <a href="/" style="color: #087F8C; font-weight: 700;">صفحه اصلی</a>
         <span aria-hidden="true">←</span>
-        <a href="{base_prefix}compare/index.html" style="color: #087F8C; font-weight: 700;">مرکز معادل‌یابی و مقایسه فنی</a>
+        <a href="/compare/" style="color: #087F8C; font-weight: 700;">مرکز معادل‌یابی و مقایسه فنی</a>
         <span aria-hidden="true">←</span>
         <strong style="color: #10243A;">{esc(spec['h1Fa'])}</strong>
       </div>
@@ -683,10 +683,10 @@ def render_compare_detail_page(spec: dict) -> str:
             راهنماهای مهندسی مرتبط
           </h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem;">
-            <a href="{base_prefix}pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای انتخاب جک پنوماتیک (ISO 15552 و SC) ←</a>
-            <a href="{base_prefix}solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲، ۳/۲ و ۵/۳ ←</a>
-            <a href="{base_prefix}guides/frl-air-preparation-guide/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
-            <a href="{base_prefix}guides/pneumatic-troubleshooting-guide/index.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
+            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای انتخاب جک پنوماتیک (ISO 15552 و SC) ←</a>
+            <a href="/solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲، ۳/۲ و ۵/۳ ←</a>
+            <a href="/guides/frl-air-preparation-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
+            <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
           </div>
         </div>
       </div>

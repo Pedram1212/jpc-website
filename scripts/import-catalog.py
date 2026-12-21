@@ -44,12 +44,12 @@ PRODUCTS_IMG_DIR = os.path.join(ROOT_DIR, "assets", "products")
 PILOT_PUBLISHED_ROW_IDS = {
     # JPC Proprietary (10)
     491, 492, 493, 494, 495, 496, 497, 498, 499, 500,
-    # Festo DSBC & DSBC-D3 Cylinders (12)
-    1, 17, 18, 53, 59, 99, 133, 169, 189, 213, 245, 281,
+    # Festo DSBC & DSBC-D3 Cylinders (13)
+    1, 17, 18, 45, 53, 59, 99, 133, 169, 189, 213, 245, 281,
     # Festo QS Fittings (6)
     301, 305, 315, 324, 342, 395,
-    # Norgren Valves, FRLs & Silencer (8)
-    401, 406, 412, 416, 432, 436, 444, 449,
+    # Norgren Valves, FRLs & Silencer (9)
+    401, 406, 412, 413, 416, 432, 436, 444, 449,
     # Bosch Rexroth / AVENTICS HF03-LG Reference Models (4)
     456, 461, 465, 488,
 }
@@ -294,7 +294,7 @@ MANUFACTURERS_REGISTRY = [
         "sourcingRole": "proprietary_brand",
         "isLegacy": False,
         "disclaimerFa": "برند تجاری اختصاصی شرکت جلالی پنوماتیک؛ عرضه مستقیم از دفتر مرکزی لاله‌زار تهران با استعلام قیمت و موجودی روز.",
-        "officialSources": ["https://www.jpciran.com/"],
+        "officialSources": ["https://jpciran.com/"],
     },
     {
         "id": "festo",
@@ -1267,7 +1267,7 @@ def main():
             "phones": ["021-33110796", "021-33932529"],
             "whatsapp": "09121305167",
             "workingHoursFa": "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
-            "website": "https://www.jpciran.com/",
+            "website": "https://jpciran.com/",
             "aiAssistantUrl": "https://ai.jpciran.com",
         },
         "governanceRules": {
