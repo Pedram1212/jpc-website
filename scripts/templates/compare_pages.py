@@ -50,6 +50,7 @@ COMPARE_PAGES_SPEC = [
             ("صفحه محصول JPC-DNC-63-200-PPV-A", "/product/jpc-dnc-63-200-ppv-a/"),
             ("صفحه محصول Festo DSBC-63-200-PPVA-N3", "/product/festo-dsbc-63-200-ppva-n3/"),
             ("صفحه محصول Festo DSBC-32-100-PPVA-N3 (1376426)", "/product/festo-dsbc-32-100-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-32-50-PPVA-N3 (1376424)", "/product/festo-dsbc-32-50-ppva-n3/"),
             ("ماتریس ۲۲۸ کد فنی سری Festo DSBC", "/series/festo-dsbc/"),
             ("ماتریس ۷۲ کد فنی سری Festo DSBC-D3", "/series/festo-dsbc-d3/"),
             ("خانواده جک استاندارد JPC DNC", "/series/jpc-dnc/"),
@@ -247,7 +248,7 @@ COMPARE_PAGES_SPEC = [
             ("تأیید خانواده صحیح روی پلاک (HF03-LG در برابر CD07):", "کد 0820055051 در مستندات رسمی رکسروت/آونتیکس متعلق به سیستم جزیره‌ای HF03-LG است؛ پیش از هر اقدامی عکس واضح از پلاک شیر و بلوک زیرین آن تهیه کنید."),
             ("تصمیم‌گیری بین «تأمین تک‌اسلایس» یا «ایزوله‌سازی / نوسازی منیفولد»:", "در خطوط تولیدی که قطعات یدکی جزیره قدیمی HF03-LG کمیاب یا دارای زمان تحویل طولانی هستند، مهندسان نت می‌توانند خروجی شیلنگ همان ایستگاه را به یک شیر برقی خطی ۲۴ ولت استاندارد (مانند JPC-4V210-08-24DC) منتقل کنند یا کل منیفولد را با یک بلوک منیفولد جدید جایگزین نمایند."),
             ("بررسی ولتاژ و قطبیت تحریک بوبین:", "در سیستم‌های جزیره‌ای رکسروت، مشترک برق (Common) روی برد منیفولد ممکن است PNP (مثبت مشترک یا منفی مشترک) باشد؛ هنگام انشعاب سیم فرمان به شیر جایگزین، ولتاژ 24V DC را با مولتی‌متر کنترل کنید."),
-            ("استفاده از دستیار هوش مصنوعی پلاک‌خوان JPC:", "برای شناسایی دقیق کدهای ۱۰ رقمی که با 0820 یا R412 شروع می‌شوند، تصویر پلاک را در ai.jpciran.com بارگذاری하거나 به واتساپ فنی ارسال فرمایید."),
+            ("استفاده از دستیار هوش مصنوعی پلاک‌خوان JPC:", "برای شناسایی دقیق کدهای ۱۰ رقمی که با 0820 یا R412 شروع می‌شوند، تصویر پلاک را در ai.jpciran.com بارگذاری کرده یا به واتساپ فنی ارسال فرمایید."),
         ],
         "relatedLinks": [
             ("صفحه مرجع کد Bosch Rexroth / AVENTICS 0820055051", "/product/bosch-rexroth-aventics-0820055051/"),
@@ -396,7 +397,71 @@ def render_compare_hub_page() -> str:
       </div>
     </section>
 
-    <section class="section" style="padding: 2.25rem 0 1.25rem;">
+    <section class="section" style="padding: 1.5rem 0 0;">
+      <div class="container">
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-right: 4px solid #087F8C; border-radius: 12px; padding: 1.15rem 1.35rem;">
+          <span style="font-size: 0.8rem; font-weight: 800; color: #087F8C; display: block; margin-bottom: 0.35rem;">⚡ پاسخ سریع مهندسی (Quick Engineering Answer)</span>
+          <p style="font-size: 0.89rem; color: #1E293B; line-height: 1.85; margin: 0;">
+            در معادل‌یابی تجهیزات پنوماتیک، جایگزینی مستقیم (Drop-in) تنها پس از کنترل ۴ محور مجاز است: ۱) <strong>نیروی مؤثر جک در ۶ بار با راندمان ۸۰٪</strong> و استاندارد ابعادی (ISO 15552 / VDMA 24562)، ۲) <strong>دبی عبوری (Qn بر حسب L/min و Cv ≈ Qn/1000)</strong> جهت حفظ افت فشار ≤ 0.5 bar، ۳) <strong>نوع رزوه پورت</strong> (موازی BSPP سری G با آب‌بندی واشر/اورینگ در برابر مخروطی BSPT سری R با نوار تفلون)، و ۴) <strong>مشخصات الکتریکی بوبین</strong> (24V DC در برابر 220V AC، توان و سوکت DIN 43650).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 1.5rem 0 0.5rem;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.1rem, 2.5vw, 1.65rem);">
+          <span class="section-eyebrow">نمای سریع مقایسه سری‌ها</span>
+          <h2 style="font-size: 1.12rem; font-weight: 800; color: #10243A; margin: 0.2rem 0 0.85rem;">جدول خلاصه تطبیق فنی برندهای اروپایی با JPC و Norgren</h2>
+          <div class="table-responsive">
+            <table class="tech-comparison-table" aria-label="جدول خلاصه معادل‌یابی تجهیزات پنوماتیک">
+              <thead>
+                <tr>
+                  <th scope="col">سری مرجع اروپایی (OEM)</th>
+                  <th scope="col">معادل / جایگزین پیشنهادی</th>
+                  <th scope="col">شاخص کلیدی محاسبه / تطبیق</th>
+                  <th scope="col">پرونده مقایسه</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mono" dir="ltr">Festo DSBC / DSBC-D3</span></td>
+                  <td><span class="mono" dir="ltr">JPC DNC</span> (ISO 15552)</td>
+                  <td>نیروی ۶ بار × ۸۰٪، رزوه BSPP G، شیار سنسور T-Slot</td>
+                  <td><a href="/compare/festo-dsbc-vs-iso-15552-cylinders/" style="color:#087F8C; font-weight:700;">مشاهده مقایسه ←</a></td>
+                </tr>
+                <tr>
+                  <td><span class="mono" dir="ltr">Festo MFH / JMFH</span></td>
+                  <td><span class="mono" dir="ltr">JPC 4V210 / 4V220</span></td>
+                  <td>دبی Qn/Cv، پورت G1/4 در برابر R، بوبین 24V DC / 220V AC</td>
+                  <td><a href="/compare/festo-mfh-vs-jpc-4v-solenoid-valves/" style="color:#087F8C; font-weight:700;">مشاهده مقایسه ←</a></td>
+                </tr>
+                <tr>
+                  <td><span class="mono" dir="ltr">Festo VUVG</span></td>
+                  <td><span class="mono" dir="ltr">Norgren V60/V61</span> · <span class="mono" dir="ltr">JPC 4V</span></td>
+                  <td>عرض بدنه، زیرشیری Sub-base، توان بوبین 24V DC، دبی Qn</td>
+                  <td><a href="/compare/festo-vuvg-vs-compact-manifold-valves/" style="color:#087F8C; font-weight:700;">مشاهده مقایسه ←</a></td>
+                </tr>
+                <tr>
+                  <td><span class="mono" dir="ltr">Festo MS4 / MS6-LFR</span></td>
+                  <td><span class="mono" dir="ltr">JPC AC4010</span> · <span class="mono" dir="ltr">Norgren BL72–74</span></td>
+                  <td>دقت فیلتر ۵/۴۰ میکرون، دبی Qn، رزوه BSPP G، تخلیه اتوماتیک</td>
+                  <td><a href="/compare/festo-ms-vs-jpc-frl-air-preparation/" style="color:#087F8C; font-weight:700;">مشاهده مقایسه ←</a></td>
+                </tr>
+                <tr>
+                  <td><span class="mono" dir="ltr">Rexroth / AVENTICS HF03-LG</span></td>
+                  <td>تأمین کد مرجع / نوسازی منیفولد <span class="mono" dir="ltr">4V / V61</span></td>
+                  <td>کد تاریخی 0820055051، پروفیل منیفولد، 24V DC</td>
+                  <td><a href="/compare/rexroth-aventics-hf03-lg-0820055051-replacement/" style="color:#087F8C; font-weight:700;">مشاهده مقایسه ←</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 2rem 0 1.25rem;">
       <div class="container">
         <div class="section-header" style="margin-bottom: 1.25rem;">
           <span class="section-eyebrow">۵ پرونده تخصصی مقایسه و جایگزینی مهندسی</span>

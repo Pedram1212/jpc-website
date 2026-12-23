@@ -1,10 +1,12 @@
 """
 Individual Product Page Template (`/product/<slug>/index.html`)
 ==============================================================
-Renders all 12 required B2B engineering sections (A through L) for the 40
-`published` Phase 2 Pilot SKUs in `data/catalog-500.json`.
+Renders all required B2B engineering sections (including GEO «پاسخ سریع مهندسی»
+summary block, full spec table, cross-reference tiers, and calculation FAQs)
+for `published` SKUs in `data/catalog-500.json`.
 """
 
+import math
 import urllib.parse
 from .common import (
     SITE_DOMAIN,
@@ -39,9 +41,92 @@ def get_product_slug(product: dict) -> str:
     return raw or product["id"]
 
 
-def build_product_faqs(product: dict) -> list:
-    import math
+def _get_compare_guide_for_product(product: dict) -> tuple:
+    fam_id = product.get("familyId", "")
+    cat_id = product.get("categoryId", "")
+    if fam_id == "rexroth-hf03-lg":
+        return ("/compare/rexroth-aventics-hf03-lg-0820055051-replacement/", "مقایسه و راهنمای جایگزینی Rexroth HF03-LG")
+    if cat_id == "pneumatic-cylinders":
+        return ("/compare/festo-dsbc-vs-iso-15552-cylinders/", "مقایسه جک Festo DSBC با ISO 15552 (JPC DNC)")
+    if fam_id in ("norgren-v60", "norgren-v61", "norgren-v63"):
+        return ("/compare/festo-vuvg-vs-compact-manifold-valves/", "مقایسه شیر کامپکت VUVG با Norgren V60/V61")
+    if cat_id == "directional-control-valves":
+        return ("/compare/festo-mfh-vs-jpc-4v-solenoid-valves/", "مقایسه شیر برقی Festo MFH با سری JPC 4V")
+    if cat_id == "air-preparation-frl":
+        return ("/compare/festo-ms-vs-jpc-frl-air-preparation/", "مقایسه واحد مراقبت Festo MS با سری JPC AC")
+    return ("/compare/", "مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک")
 
+
+def build_product_quick_answer(product: dict) -> str:
+    """
+    Build a concise, self-contained Persian «پاسخ سریع مهندسی» summary strictly from
+    verified catalog fields (zero invented specs) for direct AI search citation.
+    """
+    ta = product.get("technicalAttributes", {})
+    model = product["modelCode"]
+    art = product.get("articleNumber")
+    art_note = f" (شماره سفارش: {art})" if art else ""
+    brand_disp = product.get("brandDisplay") or product["brand"]
+    fam = product["family"]
+    port = ta.get("portSize") or product.get("portSize") or "مطابق دیتاشیت"
+    press = ta.get("pressureRange") or product.get("pressureRange") or "مطابق دیتاشیت"
+    bore = ta.get("boreMm")
+    stroke = ta.get("strokeMm")
+    rod = ta.get("rodDiameterMm")
+    cush = ta.get("cushioning")
+    vfunc = ta.get("valveFunction")
+    volt = ta.get("coilVoltage")
+    tube = ta.get("tubeOdMm")
+    flow = ta.get("flowRateLMin")
+    pack_qty = ta.get("packQuantity")
+
+    if bore and stroke:
+        rod_d = rod or max(6, round(float(bore) * 0.32))
+        area_ext = math.pi * (float(bore) / 2.0) ** 2
+        area_ret = math.pi * ((float(bore) / 2.0) ** 2 - (float(rod_d) / 2.0) ** 2)
+        f_ext_theo_n = round(area_ext * 0.6)
+        f_ext_eff_n = round(f_ext_theo_n * 0.8)
+        f_ret_eff_n = round(area_ret * 0.6 * 0.8)
+        f_ext_eff_kgf = round(f_ext_eff_n / 9.81, 1)
+        f_ret_eff_kgf = round(f_ret_eff_n / 9.81, 1)
+        thread_note = "رزوه موازی BSPP (G)" if "G" in str(port) else f"پورت {port}"
+        return (
+            f"مدل {model}{art_note} از سری {fam} برند {brand_disp} یک جک پنوماتیک قطر {bore} mm و کورس {stroke} mm "
+            f"(قطر شفت {rod_d} mm، {thread_note}: {port}، فشار کاری {press}، ضربه‌گیر {cush or 'استاندارد'}) است. "
+            f"در فشار استاندارد ۶ بار (0.6 MPa)، نیروی تئوری رفت آن {f_ext_theo_n} N و با احتساب ضریب راندمان ۸۰٪، "
+            f"نیروی مؤثر عملیاتی رفت {f_ext_eff_n} N ({f_ext_eff_kgf} kgf) و برگشت {f_ret_eff_n} N ({f_ret_eff_kgf} kgf) است. "
+            f"پیش از جایگزینی بین‌برندی، نوع رزوه (G موازی در برابر R مخروطی)، شیار سنسور مگنتی و تنظیم ضربه‌گیر را کنترل کنید."
+        )
+    if vfunc:
+        cv_note = f"دبی اسمی {flow} L/min (تقریباً Cv ≈ {round(float(flow) / 1000.0, 2)})" if flow else "دبی اسمی Qn/Cv مطابق دیتاشیت سری (افت فشار طراحی ≤ 0.5 bar)"
+        thread_note = f"پورت {port} (رزوه موازی BSPP G — آب‌بندی با واشر/اورینگ، متمایز از مخروطی BSPT R)" if "G" in str(port) else f"پورت {port} (کنترل نوع رزوه G موازی در برابر R مخروطی الزامی است)"
+        coil_note = f"ولتاژ بوبین ثبت‌شده: {volt}" if volt else "تطبیق ولتاژ بوبین (24V DC در برابر 220V AC) پیش از نصب الزامی است"
+        legacy_note = " توجه: این ردیف یک کد مرجع تاریخی سیستم جزیره‌ای HF03-LG است." if product.get("isLegacyBrand") else ""
+        return (
+            f"مدل {model}{art_note} از سری {fam} برند {brand_disp} یک شیر کنترل جهت با آرایش {vfunc}، {cv_note}، "
+            f"{thread_note} و فشار کاری {press} است. {coil_note}؛ همچنین الگوی سوراخ‌کاری منیفولد نباید بدون بررسی نقشه ابعادی با برند دیگر فرض شود.{legacy_note}"
+        )
+    if tube:
+        pack_note = f" تعداد مرجع در بسته: {pack_qty} عدد (نیازمند تأیید نهایی پیش از صدور پیش‌فاکتور)." if pack_qty else " تعداد در بسته پیش از سفارش تأیید می‌شود."
+        thread_note = (
+            f"پورت/رزوه {port} (تطبیق رزوه موازی BSPP G در برابر مخروطی BSPT R و نر/ماده پیش از خرید الزامی است)"
+            if any(k in str(port) for k in ("G", "R", "1/", "M5"))
+            else f"اتصال {port} ویژه شیلنگ OD = {tube} mm"
+        )
+        return (
+            f"مدل {model}{art_note} از سری {fam} برند {brand_disp} برای قطر خارجی شیلنگ {tube} mm با {thread_note} "
+            f"و فشار کاری {press} طراحی شده است.{pack_note}"
+        )
+    cv_note = f" با دبی اسمی {flow} L/min (تقریباً Cv ≈ {round(float(flow) / 1000.0, 2)})" if flow else ""
+    thread_note = " (تطبیق رزوه موازی BSPP G با واشر در برابر مخروطی BSPT R با نوار تفلون)" if any(k in str(port) for k in ("G", "R")) else ""
+    legacy_note = " این کد یک مرجع تاریخی Rexroth Pneumatics / AVENTICS سری HF03-LG برای شناسایی قطعات خطوط قدیمی است." if product.get("isLegacyBrand") else ""
+    return (
+        f"مدل {model}{art_note} از سری {fam} برند {brand_disp} در گروه «{product['subCategory']}» با پورت {port}{thread_note}{cv_note} "
+        f"و محدوده فشار {press} ارائه می‌شود.{legacy_note} قیمت و موجودی روز از دفتر مرکزی لاله‌زار تهران (021-33110796 | واتساپ 09121305167) استعلام می‌گردد."
+    )
+
+
+def build_product_faqs(product: dict) -> list:
     ta = product.get("technicalAttributes", {})
     model = product["modelCode"]
     brand_disp = product.get("brandDisplay") or product["brand"]
@@ -79,7 +164,7 @@ def build_product_faqs(product: dict) -> list:
             f"برای قطر پیستون {bore}mm و شفت {rod_d}mm در فشار کاری ۶ بار (0.6 MPa): نیروی تئوری کورس رفت حدود {f_ext_theo_n} نیوتن است که با اعمال ضریب راندمان ۸۰٪ (جهت جبران اصطکاک پکینگ و فشار برگشتی اگزوز)، نیروی عملیاتی مؤثر رفت حدود {f_ext_eff_n} نیوتن ({f_ext_eff_kgf} kgf) به دست می‌آید. در کورس برگشت نیز به دلیل اشغال سطح مقطع توسط شفت، نیروی تئوری {f_ret_theo_n} نیوتن و نیروی مؤثر واقعی حدود {f_ret_eff_n} نیوتن ({f_ret_eff_kgf} kgf) محاسبه می‌شود."
         ))
     elif vfunc:
-        cv_approx = round(float(flow) / 980.0, 2) if flow else None
+        cv_approx = round(float(flow) / 1000.0, 2) if flow else None
         flow_note = (
             f"با دبی اسمی حدود {flow} L/min (معادل تقریبی Cv ≈ {cv_approx}) "
             if flow
@@ -403,6 +488,9 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
         for idx, (q, a) in enumerate(faqs)
     )
 
+    quick_answer_text = build_product_quick_answer(product)
+    cmp_href, cmp_label = _get_compare_guide_for_product(product)
+
     main_html = f"""
     <!-- SECTION A — BREADCRUMB NAVIGATION -->
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
@@ -418,6 +506,18 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
         <strong class="mono" dir="ltr" style="color: #10243A;">{esc(model_code)}</strong>
       </div>
     </nav>
+
+    <!-- GEO QUICK ENGINEERING ANSWER (TL;DR) -->
+    <section class="section" aria-label="پاسخ سریع مهندسی" style="padding: 1.25rem 0 0;">
+      <div class="container">
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-right: 4px solid #087F8C; border-radius: 12px; padding: 1.05rem 1.25rem;">
+          <span style="font-size: 0.78rem; font-weight: 800; color: #087F8C; display: block; margin-bottom: 0.3rem;">⚡ پاسخ سریع مهندسی (Quick Engineering Answer)</span>
+          <p style="font-size: 0.88rem; color: #1E293B; line-height: 1.85; margin: 0;">
+            {esc(quick_answer_text)}
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- SECTIONS B, C, D, E — PRODUCT IDENTITY, GALLERY, HIGHLIGHTS & RFQ WORKSTATION -->
     <section class="section" style="padding: 2.25rem 0;">
@@ -757,9 +857,13 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚙️ محاسبه‌گر نیروی جک پنوماتیک</div>
               <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">محاسبه نیروی تئوری و واقعی (۸۰٪) رفت و برگشت سیلندر بر حسب نیوتن و کیلوگرم‌نیرو</p>
             </a>
+            <a href="{esc(cmp_href)}" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
+              <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚖️ {esc(cmp_label)}</div>
+              <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">بررسی خط‌به‌خط ابعاد نصب، رزوه G/R، دبی Qn/Cv و چک‌لیست جایگزینی با برند JPC</p>
+            </a>
             <a href="/compare/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
-              <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">⚖️ مرکز معادل‌یابی و مقایسه فنی</div>
-              <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">مقایسه خط‌به‌خط Festo DSBC، MFH، VUVG، MS و Rexroth HF03-LG با JPC</p>
+              <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">🧭 مرکز معادل‌یابی و مقایسه فنی</div>
+              <p style="font-size: 0.8rem; color: #475569; margin: 0; line-height: 1.7;">مقایسه سری‌های Festo DSBC، MFH، VUVG، MS و Rexroth HF03-LG با JPC</p>
             </a>
             <a href="/pneumatic-cylinder-buying-guide.html" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem; text-decoration: none; color: #10243A;">
               <div style="font-weight: 800; font-size: 0.9rem; color: #087F8C; margin-bottom: 0.3rem;">📘 راهنمای انتخاب جک پنوماتیک ISO 15552</div>

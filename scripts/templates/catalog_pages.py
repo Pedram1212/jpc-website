@@ -24,7 +24,7 @@ CATEGORY_PAGES_SPEC = [
         "uiCategory": "cylinders",
         "h1Fa": "جک و سیلندر پنوماتیک صنعتی (استاندارد ISO 15552، چهارمیل، کامپکت و قلمی)",
         "titleSeo": "جک و سیلندر پنوماتیک صنعتی (ISO 15552، کامپکت و قلمی) | استعلام قیمت JPC و فستو",
-        "metaDesc": "کاتالوگ فنی و استعلام قیمت جک و سیلندر پنوماتیک استاندارد ISO 15552، سری DNC، SC، ADVU و MAL برند JPC و ۳۰0 مدل جک فستو سری DSBC و DSBC-D3 در لاله‌زار تهران.",
+        "metaDesc": "کاتالوگ فنی و استعلام قیمت جک و سیلندر پنوماتیک استاندارد ISO 15552، سری DNC، SC، ADVU و MAL برند JPC و ۳۰۰ مدل جک فستو سری DSBC و DSBC-D3 در لاله‌زار تهران.",
         "introFa": "عملگرها و سیلندرهای پنوماتیک قلب حرکتی خطوط تولید، ماشین‌آلات بسته‌بندی و سیستم‌های اتوماسیون صنعتی هستند. در این بخش، مشخصات فنی ۳۰۴ کد جک پنوماتیک شامل خانواده استاندارد ISO 15552 (سری‌های JPC DNC و Festo DSBC / DSBC-D3)، جک‌های چهارمیل مهارشده (JPC SC)، جک‌های کامپکت کورس کوتاه (JPC ADVU) و جک‌های قلمی استوانه‌ای (JPC MAL) با امکان فیلتر بر اساس قطر پیستون (۲۵ تا ۱۲۵ میلی‌متر)، کورس حرکتی و نوع ضربه‌گیر (PPV / PPS) گردآوری شده است.",
         "matchCategoryIds": ["pneumatic-cylinders"],
         "matchFamilies": ["jpc-dnc", "jpc-sc", "jpc-advu", "jpc-mal", "festo-dsbc", "festo-dsbc-d3"],
@@ -43,7 +43,7 @@ CATEGORY_PAGES_SPEC = [
         "introFa": "شیرهای برقی و کنترل جهت پنوماتیک وظیفه هدایت هوای فشرده به پورت‌های رفت و برگشت سیلندرها و عملگرها را بر عهده دارند. این گروه شامل ۴۸ کد شیر کنترل جهت از جمله شیرهای ۵/۲ تک‌بوبین و دوبوبین و ۵/۳ مرکز بسته برند اختصاصی JPC (سری‌های 4V210، 4V220، 4V330C و 3V210)، شیرهای اسپول و پایلوتی Norgren سری‌های V60، V61 و V63 و کدهای مرجع سیستم جزیره‌ای Bosch Rexroth / AVENTICS سری HF03-LG است.",
         "matchCategoryIds": ["directional-control-valves", "valve-manifold-accessories"],
         "matchFamilies": ["jpc-4v210", "jpc-4v220", "jpc-4v330c", "jpc-3v210", "norgren-v60", "norgren-v61", "norgren-v63", "rexroth-hf03-lg"],
-        "subcategoriesFa": ["شیر برقی ۵/۲ تک‌بروبین و دوبوبین", "شیر برقی ۵/۳ مرکز بسته و APB", "شیر برقی ۳/۲ نرمال بسته", "شیر کنترل جهت و قطعات سیستم جزیره‌ای HF03-LG"],
+        "subcategoriesFa": ["شیر برقی ۵/۲ تک‌بوبین و دوبوبین", "شیر برقی ۵/۳ مرکز بسته و APB", "شیر برقی ۳/۲ نرمال بسته", "شیر کنترل جهت و قطعات سیستم جزیره‌ای HF03-LG"],
         "faqs": [
             ("تفاوت شیر برقی ۵/۲ تک‌بوبین (4V210) با دوبوبین (4V220) چیست؟", "شیر ۵/۲ تک‌بوبین دارای برگشت فنری است و با قطع برق بوبین به حالت اولیه بازمی‌گردد؛ اما شیر ۵/۲ دوبوبین حافظه‌دار (Bistable) است و حتی پس از قطع پالس برق، آخرین وضعیت خود را حفظ می‌کند."),
             ("در استعلام شیرهای Norgren سری V60 و V61 چه پارامتری باید حتماً مشخص شود؟", "علاوه بر سایز پورت (G1/8 در V60 و G1/4 در V61) و آرایش شیر (3/2، 5/2 یا 5/3 APB)، ولتاژ دقیق بوبین (24V DC یا 220V AC) و نوع سوکت باید پیش از نهایی‌سازی سفارش تأیید گردد."),
@@ -796,6 +796,70 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
     )
 
 
+def build_series_quick_answer(family: dict, fam_products: list) -> str:
+    """
+    Build a concise, self-contained Persian «پاسخ سریع مهندسی» summary strictly from
+    verified family specs for direct AI search citation on all `/series/` hubs.
+    """
+    import math
+    import re
+
+    fam_code = family["code"]
+    brand = family["brand"]
+    ui_cat = family["uiCategory"]
+    sku_count = family["skuCount"]
+    bores = sorted({p["technicalAttributes"]["boreMm"] for p in fam_products if p["technicalAttributes"]["boreMm"] is not None})
+    strokes = sorted({p["technicalAttributes"]["strokeMm"] for p in fam_products if p["technicalAttributes"]["strokeMm"] is not None})
+    ports = sorted({p["technicalAttributes"]["portSize"] for p in fam_products if p["technicalAttributes"]["portSize"]})
+    raw_tubes = {str(p["technicalAttributes"]["tubeOdMm"]) for p in fam_products if p["technicalAttributes"]["tubeOdMm"]}
+    tubes = sorted(raw_tubes, key=lambda x: [float(n) for n in re.findall(r"\d+(?:\.\d+)?", x)] or [999.0])
+    funcs = sorted({p["technicalAttributes"]["valveFunction"] for p in fam_products if p["technicalAttributes"]["valveFunction"]})
+    pressures = sorted({p["pressureRange"] for p in fam_products if p.get("pressureRange")})
+    press_str = pressures[0] if len(pressures) == 1 else (f"{pressures[0]} تا {pressures[-1]}" if pressures else "مطابق دیتاشیت")
+
+    if ui_cat == "cylinders":
+        sample_bore = bores[0] if bores else 63
+        sample_prod = next((p for p in fam_products if p["technicalAttributes"].get("boreMm") == sample_bore), None)
+        sample_rod = (
+            sample_prod["technicalAttributes"].get("rodDiameterMm")
+            if sample_prod and sample_prod["technicalAttributes"].get("rodDiameterMm")
+            else max(6, round(float(sample_bore) * 0.32))
+        )
+        f_ext_theo = round(math.pi * (float(sample_bore) / 2.0) ** 2 * 0.6)
+        f_ext_eff = round(f_ext_theo * 0.8)
+        f_ret_eff = round(math.pi * ((float(sample_bore) / 2.0) ** 2 - (float(sample_rod) / 2.0) ** 2) * 0.6 * 0.8)
+        bore_txt = f"{bores[0]} تا {bores[-1]} mm" if len(bores) > 1 else (f"{bores[0]} mm" if bores else "استاندارد ISO")
+        stroke_txt = f"{strokes[0]} تا {strokes[-1]} mm" if len(strokes) > 1 else (f"{strokes[0]} mm" if strokes else "استاندارد")
+        port_txt = "، ".join(ports[:4]) if ports else "G1/8 تا G1/2 (BSPP)"
+        return (
+            f"سری {fam_code} برند {brand} شامل {sku_count} کد فنی جک پنوماتیک در قطرهای {bore_txt} و کورس {stroke_txt} "
+            f"(پورت‌های رزوه موازی BSPP G: {port_txt}، فشار کاری {press_str}) است. "
+            f"به‌عنوان نمونه محاسباتی در فشار ۶ بار (0.6 MPa) برای قطر {sample_bore} mm و شفت {sample_rod} mm، نیروی تئوری رفت {f_ext_theo} N "
+            f"و با ضریب راندمان ۸۰٪، نیروی واقعی مؤثر رفت {f_ext_eff} N و برگشت {f_ret_eff} N است. "
+            f"پیش از جایگزینی بین‌برندی، نوع ضربه‌گیر (PPV/PPS)، شیار سنسور مگنتی و رزوه G در برابر R را کنترل کنید."
+        )
+    if ui_cat == "valves":
+        port_txt = "، ".join(ports[:4]) if ports else "مطابق دیتاشیت"
+        func_txt = "، ".join(funcs[:4]) if funcs else "کنترل جهت پنوماتیک"
+        legacy_note = (
+            " توجه: سری HF03-LG از کاتالوگ تاریخی Rexroth Pneumatics / AVENTICS جهت شناسایی قطعات خطوط قدیمی است."
+            if family["manufacturerId"] == "bosch-rexroth"
+            else ""
+        )
+        return (
+            f"سری {fam_code} برند {brand} شامل {sku_count} کد فنی شیر کنترل جهت ({func_txt}) با پورت‌های {port_txt} "
+            f"و محدوده فشار {press_str} است. در سایزینگ شیر باید دبی اسمی (Qn بر حسب L/min و Cv ≈ Qn/1000) طوری انتخاب شود که افت فشار ≤ 0.5 bar بماند "
+            f"و ولتاژ بوبین (24V DC در برابر 220V AC)، نوع رزوه (BSPP G موازی در برابر BSPT R مخروطی) و الگوی سوراخ‌کاری منیفولد پیش از سفارش تأیید گردد.{legacy_note}"
+        )
+    port_txt = "، ".join(ports[:4]) if ports else "متریک / فشاری"
+    tube_txt = f" برای شیلنگ OD = {'، '.join(tubes[:8])} mm" if tubes else ""
+    return (
+        f"سری {fam_code} برند {brand} شامل {sku_count} کد فنی{tube_txt} با پورت‌های {port_txt} و فشار کاری {press_str} است. "
+        f"در انتخاب این سری باید نوع رزوه (موازی BSPP G با آب‌بند واشر/اورینگ در برابر مخروطی BSPT R با نوار تفلون)، "
+        f"دبی Qn/Cv مورد نیاز خط (یا سایز دقیق OD شیلنگ PU/PA) و تعداد در بسته (Pack Quantity در اتصالات فستو) کنترل شود."
+    )
+
+
 def build_series_engineering_faqs(family: dict, fam_products: list) -> list:
     import math
 
@@ -808,13 +872,18 @@ def build_series_engineering_faqs(family: dict, fam_products: list) -> list:
     faqs = []
     if ui_cat == "cylinders":
         sample_bore = bores[0] if bores else 63
-        sample_rod = max(6, round(float(sample_bore) * 0.32))
+        sample_prod = next((p for p in fam_products if p["technicalAttributes"].get("boreMm") == sample_bore), None)
+        sample_rod = (
+            sample_prod["technicalAttributes"].get("rodDiameterMm")
+            if sample_prod and sample_prod["technicalAttributes"].get("rodDiameterMm")
+            else max(6, round(float(sample_bore) * 0.32))
+        )
         f_ext_theo = round(math.pi * (float(sample_bore) / 2.0) ** 2 * 0.6)
         f_ext_eff = round(f_ext_theo * 0.8)
         f_ret_eff = round(math.pi * ((float(sample_bore) / 2.0) ** 2 - (float(sample_rod) / 2.0) ** 2) * 0.6 * 0.8)
         faqs.append((
             f"نحوه محاسبه نیروی تئوری و واقعی سیلندرهای سری {fam_code} ({brand}) در فشار ۶ بار چگونه است؟",
-            f"نیروی تئوری از رابطه F = P × A محاسبه می‌شود (در فشار ۶ بار، P = 0.6 N/mm²). به‌طور نمونه برای قطر پیستون {sample_bore}mm در سری {fam_code}، نیروی تئوری کورس رفت حدود {f_ext_theo} نیوتن است؛ اما در طراحی صنعتی به دلیل اصطکاک پکینگ‌ها و فشار برگشتی اگزوز، ضریب راندمان ۸۰٪ اعمال می‌شود که نیروی مؤثر واقعی رفت را حدود {f_ext_eff} نیوتن و کورس برگشت را حدود {f_ret_eff} نیوتن می‌دهد."
+            f"نیروی تئوری از رابطه F = P × A محاسبه می‌شود (در فشار ۶ بار، P = 0.6 N/mm²). به‌طور نمونه برای قطر پیستون {sample_bore} mm و شفت {sample_rod} mm در سری {fam_code}، نیروی تئوری کورس رفت حدود {f_ext_theo} نیوتن است؛ اما در طراحی صنعتی به دلیل اصطکاک پکینگ‌ها و فشار برگشتی اگزوز، ضریب راندمان ۸۰٪ اعمال می‌شود که نیروی مؤثر واقعی رفت را حدود {f_ext_eff} نیوتن و کورس برگشت را حدود {f_ret_eff} نیوتن می‌دهد."
         ))
         faqs.append((
             f"پیش از جایگزینی جک‌های سری {fam_code} با برندهای هم‌استاندارد چه نکاتی باید کنترل شود؟",
@@ -1009,9 +1078,16 @@ def render_series_page(family: dict, all_products: list) -> str:
         <h1 style="font-size: clamp(1.35rem, 3.2vw, 1.9rem); font-weight: 900; color: #10243A; margin: 0.35rem 0 0.65rem;">
           {esc(family['titleFa'])} — ماتریس مقایسه و جدول {family['skuCount']} کد فنی
         </h1>
-        <p style="font-size: 0.92rem; color: #334155; line-height: 1.9; max-width: 900px; margin-bottom: 1.25rem;">
+        <p style="font-size: 0.92rem; color: #334155; line-height: 1.9; max-width: 900px; margin-bottom: 1rem;">
           خانواده <strong class="mono" dir="ltr">{esc(family['code'])}</strong> از برند <strong>{esc(family['brand'])}</strong> شامل <strong>{family['skuCount']} واریانت و کد فنی</strong> در کاتالوگ شرکت جلالی پنوماتیک (JPC) است. در ماتریس مقایسه زیر می‌توانید کد مدل، شماره سفارش سازنده (Article No.)، قطر/پورت، کورس/ولتاژ و فشار کاری هر واریانت را مقایسه کرده و مستقیماً به سبد استعلام (RFQ) اضافه کنید.
         </p>
+
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-right: 4px solid #087F8C; border-radius: 12px; padding: 1.05rem 1.25rem; margin-bottom: 1.15rem;">
+          <span style="font-size: 0.78rem; font-weight: 800; color: #087F8C; display: block; margin-bottom: 0.3rem;">⚡ پاسخ سریع مهندسی (Quick Engineering Answer)</span>
+          <p style="font-size: 0.88rem; color: #1E293B; line-height: 1.85; margin: 0;">
+            {esc(build_series_quick_answer(family, fam_products))}
+          </p>
+        </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
 {config_grid_html}
