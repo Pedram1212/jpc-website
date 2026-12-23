@@ -20,7 +20,7 @@
 
 ---
 
-## 2. معماری صفحات و راهنمای مسیرهای سایت (102 Indexable Canonical URLs)
+## 2. معماری صفحات و راهنمای مسیرهای سایت (104 Indexable Canonical URLs | 44 Published Product Pages)
 
 ### الف) صفحات اصلی و راهنماهای مهندسی (Root Landing & Technical Guides)
 - صفحه اصلی و جستجوی ۸سطحی ۵۰۰ کد فنی: https://jpciran.com/

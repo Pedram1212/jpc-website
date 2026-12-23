@@ -6,8 +6,8 @@ Zero-dependency Python 3 script that:
 1. Parses PRODUCTS_DATA from assets/js/products-data.js
 2. Pre-renders crawlable HTML product cards between <!-- SSR_PRODUCTS_START --> and <!-- SSR_PRODUCTS_END -->
    in index.html, solenoid-valves.html, pneumatic-cylinders.html, and frl-accessories.html.
-3. Injects rich ItemList + Product JSON-LD structured data (with sku, mpn, model, brand, manufacturer,
-   additionalProperty technical specs, and zero incomplete Offer blocks)
+3. Injects clean ItemList JSON-LD structured data (with position, name, and url — zero
+   Product, ProductGroup, Offer, AggregateRating, or Review blocks)
    between <!-- SSR_JSONLD_PRODUCTS_START --> and <!-- SSR_JSONLD_PRODUCTS_END -->.
 4. Synchronizes the Part 1/2/3 Industrial Design System Utility Bar, Sticky Header, Mobile Drawer,
    RFQ Basket Drawer, Footer, and cache-busted deferred asset links (?v=20261122) across ALL 9 HTML pages,
@@ -359,7 +359,7 @@ def build_shared_header_and_drawers(filename: str) -> str:
       <div class="top-tech-items">
         <span class="top-tech-item">
           <span class="top-tech-dot"></span>
-          <span>شرکت جلالی پنوماتیک (<strong class="mono" dir="ltr" style="color: #F28C28;">JPC</strong>) — تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱</span>
+          <span>شرکت جلالی پنوماتیک (<strong class="mono" dir="ltr" style="color: #F28C28;">JPC</strong>) — تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</span>
         </span>
         <span class="top-tech-item">
           <span>تلفن‌های ثابت:</span>
@@ -369,7 +369,7 @@ def build_shared_header_and_drawers(filename: str) -> str:
         </span>
         <span class="top-tech-item">
           <span>ساعات کاری:</span>
-          <span>شنبه تا پنجشنبه ۰۹:۰۰ تا ۱۸:۰۰</span>
+          <span>شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰</span>
         </span>
       </div>
       <div class="top-tech-items">
@@ -537,7 +537,7 @@ def build_shared_header_and_drawers(filename: str) -> str:
           <span class="mono" dir="ltr">DOCS</span>
         </a>
         <a href="/pneumatics-lalehzar-tehran.html" class="mobile-nav-link">
-          <span>درباره ما (فروشگاه لالهزار تهران)</span>
+          <span>درباره ما (فروشگاه لاله‌زار تهران)</span>
           <span class="mono" dir="ltr">ABOUT</span>
         </a>
         <a href="/products/solenoid-valves/" class="mobile-nav-link">
@@ -685,13 +685,13 @@ def build_shared_footer(filename: str) -> str:
             </div>
           </div>
           <p style="font-size: 0.86rem; line-height: 1.8; color: #94A3B8;">
-            <strong>شرکت جلالی پنوماتیک (JPC)</strong>؛ تأمین‌کننده و توزیع‌کننده تخصصی تجهیزات پنوماتیک صنعتی و اتوماسیون مبتنی بر هوای فشرده در لالهزار جنوبی تهران.
+            <strong>شرکت جلالی پنوماتیک (JPC)</strong>؛ تأمین‌کننده و توزیع‌کننده تخصصی تجهیزات پنوماتیک صنعتی و اتوماسیون مبتنی بر هوای فشرده در لاله‌زار جنوبی تهران.
           </p>
           <div class="footer-eeat-box">
-            <div><strong>آدرس فروشگاه:</strong> تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱</div>
+            <div><strong>آدرس فروشگاه:</strong> تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</div>
             <div><strong>تلفن‌های ثابت:</strong> <a href="tel:+982133110796" class="mono" dir="ltr" style="color:#22B8CF;">021-33110796</a> | <a href="tel:+982133932529" class="mono" dir="ltr" style="color:#22B8CF;">021-33932529</a></div>
             <div><strong>همراه و واتساپ:</strong> <a href="tel:+989121305167" class="mono" dir="ltr" style="color:#20B47C; font-weight:700;">09121305167</a> (<a href="https://wa.me/989121305167" target="_blank" rel="noopener noreferrer" class="mono" dir="ltr" style="color:#F28C28;">واتساپ مستقیم</a>)</div>
-            <div><strong>ساعات کاری:</strong> شنبه تا پنجشنبه ۰۹:۰۰ تا ۱۸:۰۰ | <a href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%D9%84%D8%A7%D9%84%D9%87+%D8%B2%D8%A7%D8%B1+%D8%AC%D9%86%D9%88%D8%A8%DB%8C+%D8%B1%D9%88%D8%A8%D8%B1%D9%88%DB%8C+%DA%A9%D9%88%DA%86%D9%87+%D8%B9%D9%84%DB%8C%D9%BE%D9%88%D8%B1+%D9%BE%D8%A7%D8%B3%D8%A7%DA%98+%D8%B1%D8%B2%D8%A7%D9%82+%D9%85%D9%86%D8%B4+%D9%BE%D9%84%D8%A7%DA%A9+%DB%B1" target="_blank" rel="noopener noreferrer" style="color:#F28C28; text-decoration:underline;">مسیریابی در گوگل مپ</a></div>
+            <div><strong>ساعات کاری:</strong> شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰ | <a href="https://www.google.com/maps/search/?api=1&query=%D8%AA%D9%87%D8%B1%D8%A7%D9%86+%D9%84%D8%A7%D9%84%D9%87+%D8%B2%D8%A7%D8%B1+%D8%AC%D9%86%D9%88%D8%A8%DB%8C+%D8%B1%D9%88%D8%A8%D8%B1%D9%88%DB%8C+%DA%A9%D9%88%DA%86%D9%87+%D8%B9%D9%84%DB%8C%D9%BE%D9%88%D8%B1+%D9%BE%D8%A7%D8%B3%D8%A7%DA%98+%D8%B1%D8%B2%D8%A7%D9%82+%D9%85%D9%86%D8%B4+%D9%BE%D9%84%D8%A7%DA%A9+%DB%B1" target="_blank" rel="noopener noreferrer" style="color:#F28C28; text-decoration:underline;">مسیریابی در گوگل مپ</a></div>
           </div>
         </div>
 
@@ -727,7 +727,7 @@ def build_shared_footer(filename: str) -> str:
             <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
             <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
             <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
-            <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لالهزار تهران</a></li>
+            <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لاله‌زار تهران</a></li>
             <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
             <li><a href="/assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
             <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
@@ -966,7 +966,7 @@ def update_catalog_ssr_in_html(html_path: Path, category_filter: str, page_url: 
     return len(filtered)
 
 
-def generate_llms_txt(out_path: Path) -> None:
+def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: int = 44) -> None:
     lines = [
         "# شرکت جلالی پنوماتیک | JPC – Jalali Pneumatic Company",
         "",
@@ -990,7 +990,7 @@ def generate_llms_txt(out_path: Path) -> None:
         "",
         "---",
         "",
-        "## 2. معماری صفحات و راهنمای مسیرهای سایت (102 Indexable Canonical URLs)",
+        f"## 2. معماری صفحات و راهنمای مسیرهای سایت ({total_urls} Indexable Canonical URLs | {published_count} Published Product Pages)",
         "",
         "### الف) صفحات اصلی و راهنماهای مهندسی (Root Landing & Technical Guides)",
         "- صفحه اصلی و جستجوی ۸سطحی ۵۰۰ کد فنی: https://jpciran.com/",
@@ -1422,7 +1422,12 @@ def main() -> None:
         f"series={c['series']}, published_products={c['products_published']} (0 draft pages generated)"
     )
 
-    generate_llms_txt(LLMS_TXT_PATH)
+    total_canonical_urls = 9 + len(multi_res["sitemap_urls"])
+    generate_llms_txt(
+        LLMS_TXT_PATH,
+        total_urls=total_canonical_urls,
+        published_count=len(published_products),
+    )
     print(f"[build-seo] Generated {LLMS_TXT_PATH.name} ({LLMS_TXT_PATH.stat().st_size} bytes)")
 
     generate_llms_full_txt(published_products, LLMS_FULL_PATH)

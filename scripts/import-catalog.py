@@ -44,10 +44,10 @@ PRODUCTS_IMG_DIR = os.path.join(ROOT_DIR, "assets", "products")
 PILOT_PUBLISHED_ROW_IDS = {
     # JPC Proprietary (10)
     491, 492, 493, 494, 495, 496, 497, 498, 499, 500,
-    # Festo DSBC & DSBC-D3 Cylinders (13)
-    1, 17, 18, 45, 53, 59, 99, 133, 169, 189, 213, 245, 281,
-    # Festo QS Fittings (6)
-    301, 305, 315, 324, 342, 395,
+    # Festo DSBC & DSBC-D3 Cylinders (14)
+    1, 9, 17, 18, 45, 53, 59, 99, 133, 169, 189, 213, 245, 281,
+    # Festo QS Fittings (7)
+    301, 304, 305, 315, 324, 342, 395,
     # Norgren Valves, FRLs & Silencer (9)
     401, 406, 412, 413, 416, 432, 436, 444, 449,
     # Bosch Rexroth / AVENTICS HF03-LG Reference Models (4)

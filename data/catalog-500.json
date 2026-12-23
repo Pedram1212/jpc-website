@@ -12,7 +12,7 @@
       "021-33932529"
     ],
     "whatsapp": "09121305167",
-    "workingHoursFa": "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
+    "workingHoursFa": "شنبه تا پنج‌شنبه ۰۰۹:۰۰ تا ۱۸:۰۰",
     "website": "https://jpciran.com/",
     "aiAssistantUrl": "https://ai.jpciran.com"
   },
@@ -130,7 +130,7 @@
       "slug": "pneumatic-cylinders.html",
       "defaultSchematicType": "cylinder-iso",
       "skuCount": 304,
-      "publishedCount": 17,
+      "publishedCount": 18,
       "subcategories": [
         {
           "id": "pneumatic-cylinders-iso-15552",
@@ -238,7 +238,7 @@
       "slug": "frl-accessories.html",
       "defaultSchematicType": "fittings-flow",
       "skuCount": 103,
-      "publishedCount": 7,
+      "publishedCount": 8,
       "subcategories": [
         {
           "id": "pneumatic-fittings-qssf",
@@ -401,7 +401,7 @@
         "portSize"
       ],
       "skuCount": 228,
-      "publishedCount": 11,
+      "publishedCount": 12,
       "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf"
     },
     {
@@ -522,7 +522,7 @@
         "tubeOdMm"
       ],
       "skuCount": 12,
-      "publishedCount": 2,
+      "publishedCount": 3,
       "sourceUrl": "https://www.festo.com/media/catalog/204942_documentation.pdf"
     },
     {
@@ -999,8 +999,8 @@
   ],
   "summary": {
     "totalSkus": 500,
-    "publishedSkus": 42,
-    "draftSkus": 458,
+    "publishedSkus": 44,
+    "draftSkus": 456,
     "productFamiliesCount": 30,
     "categoriesCount": 7,
     "byBrand": {
@@ -1010,8 +1010,8 @@
       "JPC": 10
     },
     "byPublicationStatus": {
-      "published": 42,
-      "draft": 458
+      "published": 44,
+      "draft": 456
     },
     "byImageResolution": {
       "svg_schematic_fallback": 500
@@ -2923,7 +2923,7 @@
         "seoTitle": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | DSBC-32-50-PPVA-N3 | JPC Iran",
         "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
         "urlSlug": "/product/festo-dsbc-32-50-ppva-n3/",
-        "indexable": false
+        "indexable": true
       },
       "commercial": {
         "quotationState": "استعلام قیمت",
@@ -2942,12 +2942,12 @@
       },
       "schematicType": "cylinder-iso",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
-      "publicationStatus": "draft",
+      "publicationStatus": "published",
       "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
       "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
       "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
       "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
-      "reviewedOn": "2026-11-22"
+      "reviewedOn": "2026-12-23"
     },
     {
       "catalogRowId": 10,
@@ -65035,7 +65035,7 @@
         "seoTitle": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | QS-6-100 | JPC Iran",
         "metaDescription": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، سری QS؛ سایز اتصال 6 میلی‌متر. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
         "urlSlug": "/product/festo-qs-6-100/",
-        "indexable": false
+        "indexable": true
       },
       "commercial": {
         "quotationState": "استعلام قیمت",
@@ -65054,12 +65054,12 @@
       },
       "schematicType": "fittings-flow",
       "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
-      "publicationStatus": "draft",
+      "publicationStatus": "published",
       "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
       "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
       "sourceUrl": "https://www.festo.com/media/catalog/204942_documentation.pdf",
       "caveatsFa": "شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.",
-      "reviewedOn": "2026-11-22"
+      "reviewedOn": "2026-12-23"
     },
     {
       "catalogRowId": 305,

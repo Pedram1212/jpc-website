@@ -15,9 +15,9 @@ const SITE_CONFIG = {
   founderFa: "امیر جلالی",
   founderEn: "Amir Jalali",
   ownershipTitleFa: "شرکت جلالی پنوماتیک (JPC)",
-  addressFa: "تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱ (ارسال فوری به سراسر کشور)",
+  addressFa: "تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱ (ارسال فوری به سراسر کشور)",
   googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=تهران+لاله+زار+جنوبی+روبروی+کوچه+علیپور+پاساژ+رزاق+منش+پلاک+۱",
-  workingHoursFa: "شنبه تا پنجشنبه: ۹:۰۰ تا ۱۸:۰۰",
+  workingHoursFa: "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
 
   company: {
     nameFa: "شرکت جلالی پنوماتیک",
@@ -31,12 +31,12 @@ const SITE_CONFIG = {
     taglineFa: "واردکننده، تأمین‌کننده و توزیع‌کننده تجهیزات پنوماتیک صنعتی و اتوماسیون هوای فشرده",
     descriptionFa:
       "شرکت جلالی پنوماتیک (JPC)؛ تأمین تخصصی شیرهای برقی، جک‌های پنوماتیک، واحدهای مراقبت هوا و اتصالات صنعتی از برندهای معتبر اروپایی (Festo, Norgren, Bosch Rexroth)، خطوط تأمین منتخب آسیایی و برند اختصاصی JPC.",
-    addressFa: "تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱ (ارسال فوری به سراسر کشور)",
+    addressFa: "تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱ (ارسال فوری به سراسر کشور)",
     addressEn: "No. 1, Razaghmanesh Passage, Opposite Alipour Alley, South Lalehzar, Tehran, Iran",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=تهران+لاله+زار+جنوبی+روبروی+کوچه+علیپور+پاساژ+رزاق+منش+پلاک+۱",
-    workingHoursFa: "شنبه تا پنجشنبه: ۹:۰۰ تا ۱۸:۰۰",
+    workingHoursFa: "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
     workingHoursIso: "Sa-Th 09:00-18:00",
-    locationFa: "تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱"
+    locationFa: "تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱"
   },
 
   contact: {
@@ -57,9 +57,9 @@ const SITE_CONFIG = {
     salesMobileRaw: "00989121305167",
     email: "info@jpciran.com",
     salesEmail: "sales@jpciran.com",
-    addressFa: "تهران، لالهزار جنوبی، روبروی کوچه علیپور، پاساژ رزاقمنش، پلاک ۱ (ارسال فوری به سراسر کشور)",
+    addressFa: "تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱ (ارسال فوری به سراسر کشور)",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=تهران+لاله+زار+جنوبی+روبروی+کوچه+علیپور+پاساژ+رزاق+منش+پلاک+۱",
-    workingHoursFa: "شنبه تا پنجشنبه: ۹:۰۰ تا ۱۸:۰۰"
+    workingHoursFa: "شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰"
   },
 
   endpoints: {
