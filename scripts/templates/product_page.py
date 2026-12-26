@@ -10,6 +10,7 @@ import math
 import urllib.parse
 from .common import (
     SITE_DOMAIN,
+    build_b2b_bom_callout,
     build_base_jsonld_graph,
     esc,
     get_schematic_svg,
@@ -490,6 +491,11 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
 
     quick_answer_text = build_product_quick_answer(product)
     cmp_href, cmp_label = _get_compare_guide_for_product(product)
+    bom_callout_html = build_b2b_bom_callout(
+        context_label=f"{product['titleFa']} ({model_code})",
+        product_id=product["id"],
+        bom_code=f"BOM-{model_code}",
+    )
 
     main_html = f"""
     <!-- SECTION A — BREADCRUMB NAVIGATION -->
@@ -716,6 +722,8 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
         </div>
       </div>
     </section>
+
+{bom_callout_html}
 
     <!-- SECTION G — TECHNICAL EXPLANATION & CAVEATS -->
     <section class="section" id="technical-explanation" style="padding: 1.5rem 0;">

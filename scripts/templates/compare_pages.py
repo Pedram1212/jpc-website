@@ -14,6 +14,7 @@ Generates:
 import urllib.parse
 from .common import (
     SITE_DOMAIN,
+    build_b2b_bom_callout,
     build_base_jsonld_graph,
     esc,
     render_full_html_page,
@@ -49,11 +50,13 @@ COMPARE_PAGES_SPEC = [
         "relatedLinks": [
             ("صفحه محصول JPC-DNC-63-200-PPV-A", "/product/jpc-dnc-63-200-ppv-a/"),
             ("صفحه محصول Festo DSBC-63-200-PPVA-N3", "/product/festo-dsbc-63-200-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-40-200-PPVA-N3 (1376663)", "/product/festo-dsbc-40-200-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-32-200-PPVA-N3 (1376429)", "/product/festo-dsbc-32-200-ppva-n3/"),
             ("صفحه محصول Festo DSBC-32-100-PPVA-N3 (1376426)", "/product/festo-dsbc-32-100-ppva-n3/"),
             ("صفحه محصول Festo DSBC-32-50-PPVA-N3 (1376424)", "/product/festo-dsbc-32-50-ppva-n3/"),
-            ("ماتریس ۲۲۸ کد فنی سری Festo DSBC", "/series/festo-dsbc/"),
-            ("ماتریس ۷۲ کد فنی سری Festo DSBC-D3", "/series/festo-dsbc-d3/"),
-            ("خانواده جک استاندارد JPC DNC", "/series/jpc-dnc/"),
+            ("ماتریس ۲۲۸ کد فنی جک استاندارد فستو سری DSBC", "/series/festo-dsbc/"),
+            ("ماتریس ۷۲ کد فنی جک استاندارد فستو سری DSBC-D3", "/series/festo-dsbc-d3/"),
+            ("خانواده جک استاندارد ISO 15552 برند JPC DNC", "/series/jpc-dnc/"),
             ("کاتالوگ جک و سیلندر پنوماتیک", "/products/pneumatic-cylinders/"),
             ("صفحه برند فستو (Festo)", "/brands/festo/"),
         ],
@@ -369,6 +372,12 @@ def render_compare_hub_page() -> str:
         for idx, (q, a) in enumerate(hub_faqs)
     )
 
+    hub_bom_callout_html = build_b2b_bom_callout(
+        context_label="مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک (Festo، Norgren، Rexroth و JPC)",
+        product_id="jpc-dnc-63-200",
+        bom_code="FACTORY-BOM-COMPARE",
+    )
+
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
@@ -469,6 +478,32 @@ def render_compare_hub_page() -> str:
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.25rem;">
 {cards_html}
+        </div>
+      </div>
+    </section>
+
+{hub_bom_callout_html}
+
+    <!-- TOP SERIES & ENGINEERING GUIDES CROSS-LINKS -->
+    <section class="section" style="padding: 1rem 0;">
+      <div class="container">
+        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.6rem);">
+          <span class="section-eyebrow">دسترسی سریع به سری‌های پرکاربرد و راهنماهای مهندسی</span>
+          <h2 style="font-size: 1.12rem; font-weight: 800; color: #10243A; margin: 0.2rem 0 0.85rem;">
+            سری‌های مرجع کاتالوگ و دانشنامه تخصصی پنوماتیک JPC
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem;">
+            <a href="/series/festo-dsbc/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس ۲۲۸ کد فنی جک استاندارد فستو (Festo DSBC) ←</a>
+            <a href="/series/jpc-dnc/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 سری جک استاندارد ISO 15552 برند JPC DNC ←</a>
+            <a href="/series/jpc-4v210/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 سری شیر برقی ۵/۲ تک‌بوبین JPC 4V210 ←</a>
+            <a href="/series/norgren-v61/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس شیرهای Norgren V61 (G1/4) ←</a>
+            <a href="/series/jpc-ac4010/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 واحد مراقبت هوا سری JPC AC4010 ←</a>
+            <a href="/series/rexroth-hf03-lg/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس ۳۵ کد Bosch Rexroth / AVENTICS HF03-LG ←</a>
+            <a href="/guides/frl-air-preparation-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
+            <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
+            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای خرید جک پنوماتیک و جک استاندارد فستو ←</a>
+            <a href="/solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ ←</a>
+          </div>
         </div>
       </div>
     </section>
@@ -589,6 +624,11 @@ def render_compare_detail_page(spec: dict) -> str:
 
     oem_wa_url = f"https://wa.me/989121305167?text={urllib.parse.quote(spec['oemWaQuery'])}"
     jpc_wa_url = f"https://wa.me/989121305167?text={urllib.parse.quote(spec['jpcWaQuery'])}"
+    detail_bom_callout_html = build_b2b_bom_callout(
+        context_label=spec["h1Fa"],
+        product_id=spec["modalProductId"],
+        bom_code=f"BOM-{slug.upper()[:24]}",
+    )
 
     main_html = f"""
     <!-- A. BREADCRUMB NAVIGATION -->
@@ -726,6 +766,8 @@ def render_compare_detail_page(spec: dict) -> str:
         </div>
       </div>
     </section>
+
+{detail_bom_callout_html}
 
     <!-- F. TECHNICAL FAQ & RELATED ENGINEERING GUIDES -->
     <section class="section" style="padding: 1.25rem 0 2.5rem;">

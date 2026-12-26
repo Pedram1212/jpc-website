@@ -5,6 +5,7 @@ for JPC Iran Multi-Level Catalog Pages (`depth=0`, `depth=1`, `depth=2`).
 
 import html
 import json
+import urllib.parse
 
 ASSET_VERSION = "20261122"
 SITE_DOMAIN = "https://jpciran.com"
@@ -405,6 +406,75 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       </div>
     </div>
   </aside>"""
+
+
+def build_b2b_bom_callout(
+    context_label: str = "",
+    product_id: str = "jpc-dnc-63-200",
+    bom_code: str = "FACTORY-BOM-LIST",
+) -> str:
+    """
+    Static high-contrast B2B Factory BOM inquiry callout card for `/product/` and `/compare/` pages.
+    Opens the existing white-card Quick Quote modal (`.js-quote-trigger`) or launches a
+    prefilled WhatsApp message tailored for sending multi-item factory BOM lists (Excel/PDF/part numbers).
+    """
+    clean_ctx = str(context_label or "تجهیزات پنوماتیک صنعتی").strip()
+    wa_bom_msg = (
+        "سلام وقت بخیر، از وب‌سایت شرکت جلالی پنوماتیک (JPC) برای استعلام لیست اقلام کارخانه‌ای (BOM) پیام می‌دهم.\n"
+        f"• بخش مرجع در سایت: {clean_ctx}\n"
+        "• قصد ارسال فایل لیست اقلام (Excel / PDF / لیست کد فنی و تعداد) جهت دریافت پیش‌فاکتور رسمی و بررسی معادل‌های JPC را دارم."
+    )
+    wa_bom_url = f"https://wa.me/989121305167?text={urllib.parse.quote(wa_bom_msg)}"
+    modal_context = f"استعلام لیست اقلام کارخانه‌ای (BOM) — {clean_ctx}"
+
+    return f"""    <!-- STATIC B2B FACTORY BOM INQUIRY CALLOUT -->
+    <section class="section" id="factory-bom-callout" aria-label="استعلام لیست اقلام کارخانه‌ای (BOM)" style="padding: 1.25rem 0;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-right: 4px solid #F28C28; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.65rem); box-shadow: 0 4px 16px rgba(16, 36, 58, 0.05);">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.15rem; align-items: center;">
+            <div>
+              <span class="mono" dir="ltr" style="display: inline-block; font-size: 0.72rem; font-weight: 800; color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem;">
+                B2B FACTORY BOM INQUIRY
+              </span>
+              <h2 style="font-size: 1.15rem; font-weight: 900; color: #10243A; margin: 0 0 0.45rem;">
+                استعلام لیست اقلام کارخانه‌ای (BOM)
+              </h2>
+              <p style="font-size: 0.87rem; color: #334155; line-height: 1.85; margin: 0;">
+                برای تأمین یکجای لیست قطعات خط تولید، تابلو پنوماتیک یا پروژه صنعتی، فایل <strong>Excel</strong>، <strong>PDF</strong> یا لیست کدهای فنی (<strong>Festo</strong>، <strong>Norgren</strong>، <strong>Rexroth / AVENTICS</strong> و <strong>JPC</strong>) را یکجا ارسال کنید تا تطبیق فنی و پیش‌فاکتور رسمی بدون خطا صادر شود.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button
+                type="button"
+                class="btn btn-amber btn-sm js-quote-trigger"
+                data-id="{esc(product_id)}"
+                data-bom-code="{esc(bom_code)}"
+                data-bom-context="{esc(modal_context)}"
+                style="width: 100%; justify-content: center; font-weight: 800; min-height: 44px;"
+              >
+                ثبت درخواست استعلام لیست اقلام (BOM)
+              </button>
+              <a
+                href="{esc(wa_bom_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+                style="width: 100%; justify-content: center; min-height: 44px;"
+              >
+                ارسال فایل Excel/PDF لیست BOM در واتساپ (<span class="mono" dir="ltr">09121305167</span>)
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline-tech btn-sm js-open-rfq-drawer"
+                style="width: 100%; justify-content: center; min-height: 40px;"
+              >
+                مشاهده سبد استعلام چندقلمی (RFQ)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>"""
 
 
 def build_supplier_support_block(base_prefix: str = "") -> str:
