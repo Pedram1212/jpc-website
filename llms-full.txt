@@ -14,7 +14,7 @@
 - **Working Hours:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰
 - **AI Nameplate Assistant:** `https://ai.jpciran.com` (دستیار هوشمند تشخیص پلاک AI)
 - **Canonical Website:** `https://jpciran.com/`
-- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (44 published dedicated product pages + 456 draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.
+- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (46 published dedicated product pages + 454 draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.
 
 ---
 
@@ -80,7 +80,7 @@
 
 ---
 
-## 3. Published Flagship Product Pages Table (44 صفحه تخصصی محصول منتشرشده `/product/<slug>/`)
+## 3. Published Flagship Product Pages Table (46 صفحه تخصصی محصول منتشرشده `/product/<slug>/`)
 
 | ردیف | کد مدل سازنده | شماره سفارش (Article No.) | عنوان فارسی تجهیز | برند | پورت / اتصال | فشار کاری | آدرس صفحه تخصصی محصول (Canonical Product URL) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -127,7 +127,9 @@
 | 41 | `R412003484` | `—` | قطعه سیستم شیر جزیره‌ای رکسروت / آونتیکس R412003484 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-r412003484/` |
 | 42 | `2123208000` | `—` | اتصال و رابط پنوماتیک رکسروت / آونتیکس 2123208000 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-2123208000/` |
 | 43 | `DSBC-32-50-PPVA-N3` | `1376424` | جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-50-ppva-n3/` |
-| 44 | `QS-6-100` | `130687` | رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-6-100/` |
+| 44 | `DSBC-32-200-PPVA-N3` | `1376429` | جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA) | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-200-ppva-n3/` |
+| 45 | `DSBC-40-200-PPVA-N3` | `1376663` | جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA) | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-200-ppva-n3/` |
+| 46 | `QS-6-100` | `130687` | رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-6-100/` |
 
 ---
 
@@ -734,6 +736,34 @@
 - **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×50 mm)`
 - **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 50، PPVA، جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)، Festo، DSBC-32-50-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
+
+### DSBC-32-200-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)
+- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-32-200-ppva-n3/`
+- **Site SKU:** `FESTO-DSBC-32-200-PPVA-N3`
+- **Manufacturer Article No.:** `1376429`
+- **English Title:** Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
+- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
+- **Port Size:** `G1/8`
+- **Working Pressure:** `0.6 – 12 bar`
+- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×200 mm)`
+- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
+- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)، Festo، DSBC-32-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
+
+### DSBC-40-200-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)
+- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-40-200-ppva-n3/`
+- **Site SKU:** `FESTO-DSBC-40-200-PPVA-N3`
+- **Manufacturer Article No.:** `1376663`
+- **English Title:** Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
+- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
+- **Port Size:** `G1/4`
+- **Working Pressure:** `0.6 – 12 bar`
+- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 40×200 mm)`
+- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
+- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 40، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)، Festo، DSBC-40-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
 
 ### QS-6-100 — رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100
 - **Canonical URL:** `https://jpciran.com/product/festo-qs-6-100/`
