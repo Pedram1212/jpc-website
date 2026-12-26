@@ -2818,6 +2818,18 @@
       if (!btn.closest("#catalog-products-grid")) {
         btn.addEventListener("click", () => {
           const pid = btn.getAttribute("data-id");
+          const bomContext = btn.getAttribute("data-bom-context");
+          if (bomContext) {
+            const bomCode = btn.getAttribute("data-bom-code") || "FACTORY-BOM-LIST";
+            openQuickQuoteModal({
+              id: pid || "factory-bom",
+              code: bomCode,
+              nameFa: bomContext,
+              brand: "JPC",
+              category: "all"
+            });
+            return;
+          }
           const prod = findProductById(pid);
           if (prod) {
             openQuickQuoteModal(prod);
