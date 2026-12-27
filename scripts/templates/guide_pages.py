@@ -992,6 +992,7 @@ def render_guides_hub_page() -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr="all",
+        load_products_data=False,
     )
 
 
@@ -1165,4 +1166,5 @@ def render_guide_page(spec: dict) -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr=spec["activeSection"],
+        load_products_data=False,
     )

@@ -11,6 +11,36 @@ ASSET_VERSION = "20261122"
 SITE_DOMAIN = "https://jpciran.com"
 
 
+_RFQ_ATTR_CACHE = {}
+
+
+def rfq_trigger_attrs(product_id: str) -> str:
+    """
+    HTML attributes (data-code / data-name-fa / data-brand / data-brand-fa) for static RFQ trigger buttons,
+    so `app.js` can build a minimal RFQ line item WITHOUT the 4.4 MB products-data.js bundle.
+    Values come from data/catalog-500.json (single source of truth).
+    """
+    import json
+    from pathlib import Path
+
+    if not _RFQ_ATTR_CACHE:
+        catalog_path = Path(__file__).resolve().parents[2] / "data" / "catalog-500.json"
+        with open(catalog_path, encoding="utf-8") as fh:
+            for rec in json.load(fh)["products"]:
+                _RFQ_ATTR_CACHE[rec["id"]] = rec
+    rec = _RFQ_ATTR_CACHE.get(product_id)
+    if not rec:
+        return ""
+    attrs = {
+        "data-code": rec.get("code") or "",
+        "data-name-fa": rec.get("nameFa") or "",
+        "data-brand": rec.get("brand") or "",
+        "data-brand-fa": rec.get("brandFa") or "",
+        "data-category": rec.get("category") or "",
+    }
+    return " " + " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items())
+
+
 def esc(val) -> str:
     return html.escape(str(val if val is not None else ""))
 
@@ -131,12 +161,12 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         <span class="util-hide-lg">شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰</span>
       </div>
       <div class="tech-bar-left">
-        <a href="tel:02133110796" class="util-contact-link" aria-label="تماس با خط ثابت اول ۰۲۱-۳۳۱۱۰۷۹۶">
+        <a href="tel:+982133110796" class="util-contact-link" aria-label="تماس با خط ثابت اول ۰۲۱-۳۳۱۱۰۷۹۶">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="mono" dir="ltr">021-33110796</span>
         </a>
         <span class="tech-bar-divider util-hide-sm" aria-hidden="true"></span>
-        <a href="tel:02133932529" class="util-contact-link util-hide-sm" aria-label="تماس با خط ثابت دوم ۰۲۱-۳۳۹۳۲۵۲۹">
+        <a href="tel:+982133932529" class="util-contact-link util-hide-sm" aria-label="تماس با خط ثابت دوم ۰۲۱-۳۳۹۳۲۵۲۹">
           <span class="mono" dir="ltr">021-33932529</span>
         </a>
         <span class="tech-bar-divider" aria-hidden="true"></span>
@@ -294,8 +324,8 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <div class="mobile-contact-title">دفتر مرکزی فروش و مهندسی (لاله‌زار جنوبی)</div>
       <p class="mobile-contact-address">تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</p>
       <div class="mobile-contact-phones">
-        <a href="tel:02133110796" class="mono" dir="ltr">021-33110796</a>
-        <a href="tel:02133932529" class="mono" dir="ltr">021-33932529</a>
+        <a href="tel:+982133110796" class="mono" dir="ltr">021-33110796</a>
+        <a href="tel:+982133932529" class="mono" dir="ltr">021-33932529</a>
       </div>
       <div class="mobile-contact-hours">ساعات کاری: شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰</div>
     </div>
@@ -307,7 +337,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <a href="https://wa.me/989121305167" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
         استعلام مستقیم واتساپ (09121305167)
       </a>
-      <a href="tel:02133110796" class="btn btn-outline-tech" style="width: 100%;">
+      <a href="tel:+982133110796" class="btn btn-outline-tech" style="width: 100%;">
         تماس با دفتر لاله‌زار: 021-33110796
       </a>
     </div>
@@ -362,7 +392,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
 
       <div style="margin-top: 0.75rem;">
         <label for="rfq-customer-note" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.35rem;">
-          توضیحات تکمیلی استعلام (شرایط کاری، فشار، ولتاژ یا درخواست معادل JPC):
+          توضیحات تکمیلی استعلام (شرایط کاری، فشار، تعداد یا درخواست معادل JPC):
         </label>
         <textarea
           id="rfq-customer-note"
@@ -511,9 +541,9 @@ def build_supplier_support_block(base_prefix: str = "") -> str:
           <div><strong>نشانی فروشگاه و دفتر مرکزی:</strong> تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</div>
           <div>
             <strong>تلفن‌های ثابت فروش:</strong>
-            <a href="tel:02133110796" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33110796</a>
+            <a href="tel:+982133110796" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33110796</a>
             <span> و </span>
-            <a href="tel:02133932529" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33932529</a>
+            <a href="tel:+982133932529" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33932529</a>
           </div>
           <div>
             <strong>خط مستقیم واتساپ فنی:</strong>
@@ -568,12 +598,12 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
             </div>
             <div class="form-group full-width">
               <label class="form-label" for="modal-qty">تعداد مورد نیاز و توضیحات فنی</label>
-              <input type="text" id="modal-qty" name="modalQty" class="form-input" value="1 عدد" placeholder="تعداد، ولتاژ بوبین، کورس یا درخواست معادل JPC" />
+              <input type="text" id="modal-qty" name="modalQty" class="form-input" value="1 عدد" placeholder="تعداد، شرایط کاری، فشار یا درخواست معادل JPC" />
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.25rem;">
             <button type="submit" class="btn btn-amber" style="width: 100%;">
-              ثبت و ارسال به واتساپ واحد فروش
+              آماده‌سازی متن استعلام برای ارسال
             </button>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
               <a href="https://wa.me/989121305167" id="modal-wa-direct-btn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
@@ -626,9 +656,9 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
             <div><strong style="color: #F28C28;">آدرس دفتر مرکزی و فروشگاه:</strong> تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</div>
             <div style="margin-top: 0.25rem;">
               <strong style="color: #F8FAFC;">تلفن‌های ثابت:</strong>
-              <a href="tel:02133110796" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33110796</a>
+              <a href="tel:+982133110796" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33110796</a>
               <span> و </span>
-              <a href="tel:02133932529" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33932529</a>
+              <a href="tel:+982133932529" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33932529</a>
               <span style="margin: 0 0.4rem;">|</span>
               <strong style="color: #F8FAFC;">واتساپ:</strong>
               <a href="https://wa.me/989121305167" class="mono" dir="ltr" style="color: #4ADE80; font-weight: 700;">09121305167</a>
@@ -785,10 +815,20 @@ def render_full_html_page(
     main_html: str,
     page_category_attr: str = "all",
     extra_inline_script: str = "",
+    load_products_data: bool = True,
 ) -> str:
     """
     Assemble complete semantic RTL Persian HTML document with depth-aware relative links.
+
+    `load_products_data=False` omits the ~4.4 MB `assets/js/products-data.js` bundle. It is used by
+    static /guides/ and /compare/ pages, which never render the JS catalog grid / search (their RFQ
+    triggers carry `data-code` / `data-name-fa` attributes so `app.js` works without the dataset).
     """
+    products_data_script = (
+        f'  <script src="{base_prefix}assets/js/products-data.js?v={ASSET_VERSION}" defer></script>\n'
+        if load_products_data
+        else ""
+    )
     header_html = build_chrome_header(base_prefix=base_prefix, active_section=active_section)
     supplier_html = build_supplier_support_block(base_prefix=base_prefix)
     footer_and_modals = build_modals_and_footer(base_prefix=base_prefix)
@@ -824,8 +864,7 @@ def render_full_html_page(
 {footer_and_modals}
 
   <script src="{base_prefix}assets/js/config.js?v={ASSET_VERSION}" defer></script>
-  <script src="{base_prefix}assets/js/products-data.js?v={ASSET_VERSION}" defer></script>
-  <script src="{base_prefix}assets/js/app.js?v={ASSET_VERSION}" defer></script>
+{products_data_script}  <script src="{base_prefix}assets/js/app.js?v={ASSET_VERSION}" defer></script>
 {extra_inline_script}
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>

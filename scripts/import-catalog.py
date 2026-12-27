@@ -6,7 +6,7 @@ Reads `data/JPC_500_Pneumatics_Product_Catalog.csv` (or `.xlsx`), validates agai
 `data/catalog-schema.json`, detects duplicate SKUs/models/slugs, performs safe
 update-vs-insert merge into `data/catalog-500.json`, resolves product images in
 `assets/products/<SKU>.(webp|jpg|png)` with SVG schematic fallbacks, applies the
-Phase 2 Pilot rollout selection (40 `published` flagship SKUs + 460 `draft` SKUs),
+Phase 2 Pilot rollout selection (46 `published` flagship SKUs + 454 `draft` SKUs),
 and syncs the normalized 500-item catalog into `assets/js/products-data.js`.
 
 Usage:
@@ -34,7 +34,7 @@ OUTPUT_JS_PATH = os.path.join(ROOT_DIR, "assets", "js", "products-data.js")
 PRODUCTS_IMG_DIR = os.path.join(ROOT_DIR, "assets", "products")
 
 # ---------------------------------------------------------------------------
-# Phase 2 Pilot: 40 High-Priority, Technically Complete SKUs (Catalog Row IDs)
+# Phase 2 Pilot: 46 High-Priority, Technically Complete SKUs (Catalog Row IDs)
 # ---------------------------------------------------------------------------
 # - 10 JPC Proprietary Products (Rows 491-500)
 # - 12 Flagship Festo DSBC & DSBC-D3 ISO 15552 Cylinders across bores 32..125mm
@@ -330,7 +330,7 @@ MANUFACTURERS_REGISTRY = [
         "code": "Bosch Rexroth",
         "name": "Bosch Rexroth / AVENTICS",
         "nameFa": "بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS)",
-        "legalAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+        "legalAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
         "sourcingRole": "historical_legacy_sourcing_reference",
         "isLegacy": True,
         "disclaimerFa": "نمایه تاریخی کدهای Rexroth Pneumatics / AVENTICS جهت شناسایی قطعات خطوط تولید قدیمی، تأمین جایگزین یا معادل‌یابی مهندسی؛ بدون بررسی صفحه منبع نباید به‌عنوان کالای فعال فعلی تلقی شود.",
@@ -794,7 +794,7 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
             jpc_alt_id = first_jpc.get("targetId")
             jpc_alt_code = first_jpc.get("targetModel")
 
-    # Publication status: Phase 2 Pilot (40 published, 460 draft)
+    # Publication status: Phase 2 Pilot (46 published, 454 draft)
     publication_status = "published" if row_id in PILOT_PUBLISHED_ROW_IDS else "draft"
 
     # Verification status mapping
@@ -969,8 +969,43 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
     return record
 
 
+def ensure_unique_meta_descriptions(records: list) -> int:
+    """
+    Guarantee every SKU has a distinct, model-specific `seo.metaDescription` (e.g. Norgren V61B513A-A213JB vs
+    -A213JH previously shared an identical description). Duplicated descriptions get the exact model code
+    (and short coil-voltage spec when known) injected into the lead sentence. Returns number of records changed.
+    """
+    from collections import defaultdict
+
+    groups = defaultdict(list)
+    for r in records:
+        groups[(r.get("seo") or {}).get("metaDescription", "")].append(r)
+
+    changed = 0
+    for meta, members in groups.items():
+        if not meta or len(members) < 2:
+            continue
+        for r in members:
+            head, sep, tail = meta.partition(" | ")
+            head = head.rstrip(". ")
+            volt = str(r.get("voltage") or "").split(" (")[0].strip()
+            addition = f" — مدل {r['modelCode']}"
+            if volt:
+                addition += f"، ولتاژ بوبین {volt}"
+            r["seo"]["metaDescription"] = f"{head}{addition}." + (f"{sep}{tail}" if sep else "")
+            changed += 1
+    return changed
+
+
 def validate_records(records: list) -> list:
     errors = []
+    seen_meta = {}
+    for r in records:
+        md = (r.get("seo") or {}).get("metaDescription")
+        if md:
+            if md in seen_meta:
+                errors.append(f"Duplicate meta description: {r['sku']} == {seen_meta[md]}")
+            seen_meta[md] = r["sku"]
     if len(records) != 500:
         errors.append(f"Expected 500 records, found {len(records)}")
 
@@ -1019,8 +1054,8 @@ def validate_records(records: list) -> list:
 
     pub_count = sum(1 for r in records if r["publicationStatus"] == "published")
     draft_count = sum(1 for r in records if r["publicationStatus"] == "draft")
-    if pub_count != 40 or draft_count != 460:
-        errors.append(f"Expected 40 published and 460 draft SKUs, found published={pub_count}, draft={draft_count}")
+    if pub_count != 46 or draft_count != 454:
+        errors.append(f"Expected 46 published and 454 draft SKUs, found published={pub_count}, draft={draft_count}")
 
     return errors
 
@@ -1095,8 +1130,8 @@ def build_product_families(records: list) -> list:
 
 def write_frontend_js(records: list, families: list, categories_tree: list, summary: dict, output_js_path: str):
     """
-    Order the 40 `published` flagship SKUs first (with JPC proprietary items leading)
-    followed by the 460 `draft` items so initial catalog grid rendering showcases the
+    Order the 46 `published` flagship SKUs first (with JPC proprietary items leading)
+    followed by the 454 `draft` items so initial catalog grid rendering showcases the
     verified flagship selection while live search & RFQ cover all 500 items.
     """
     def sort_key(r):
@@ -1125,7 +1160,7 @@ def write_frontend_js(records: list, families: list, categories_tree: list, summ
  * Generated by `scripts/import-catalog.py` — Do not edit manually without running validation.
  *
  * Summary:
- * - Total SKUs: {summary['totalSkus']} (40 `published` Phase 2 Pilot flagship SKUs + 460 `draft` technical search SKUs)
+ * - Total SKUs: {summary['totalSkus']} (46 `published` Phase 2 Pilot flagship SKUs + 454 `draft` technical search SKUs)
  * - Manufacturers: JPC (10), Festo (400), Norgren (55), Bosch Rexroth / AVENTICS (35 legacy reference)
  * - Zero fabricated prices, stock numbers, or unauthorized distributor claims.
  */
@@ -1162,9 +1197,37 @@ def main():
     parser = argparse.ArgumentParser(description="JPC Iran 500-Product PIM Import Pipeline")
     parser.add_argument("--input", default=DEFAULT_CSV_PATH, help="Path to input CSV or XLSX file")
     parser.add_argument("--dry-run", action="store_true", help="Validate and preview without writing files")
+    parser.add_argument(
+        "--from-json",
+        action="store_true",
+        help="Do NOT re-import the CSV/XLSX. Rebuild assets/js/products-data.js only, directly from the "
+             "curated data/catalog-500.json (preserves published/draft state and hand-curated fields).",
+    )
     parser.add_argument("--output-json", default=OUTPUT_JSON_PATH, help="Path to normalized PIM JSON output")
     parser.add_argument("--output-js", default=OUTPUT_JS_PATH, help="Path to frontend products-data.js output")
     args = parser.parse_args()
+
+    if args.from_json:
+        with open(args.output_json, encoding="utf-8") as f:
+            doc = json.load(f)
+        records = doc["products"]
+        errors = validate_records(records)
+        if errors:
+            print("[import-catalog] VALIDATION ERRORS:", file=sys.stderr)
+            for e in errors:
+                print(f"  - {e}", file=sys.stderr)
+            sys.exit(1)
+        priced = [r["sku"] for r in records if (r.get("commercial") or {}).get("price") is not None]
+        if priced:
+            print(f"[import-catalog] ERROR: non-null price on {len(priced)} SKUs", file=sys.stderr)
+            sys.exit(1)
+        if args.dry_run:
+            print(f"[import-catalog] --from-json dry-run OK ({len(records)} records)")
+            return
+        write_frontend_js(records, doc["productFamilies"], doc["categories"], doc["summary"], args.output_js)
+        print(f"[import-catalog] Rebuilt {os.path.relpath(args.output_js, ROOT_DIR)} from {os.path.relpath(args.output_json, ROOT_DIR)} "
+              f"({len(records)} records, {os.path.getsize(args.output_js)} bytes)")
+        return
 
     input_path = args.input
     if not os.path.exists(input_path):
@@ -1212,6 +1275,7 @@ def main():
                 unchanged_count += 1
         records.append(rec)
 
+    ensure_unique_meta_descriptions(records)
     errors = validate_records(records)
     categories_tree = build_categories_tree(records)
     families = build_product_families(records)
@@ -1239,7 +1303,7 @@ def main():
     print(f"[import-catalog] Loaded {len(raw_rows)} rows from {os.path.relpath(input_path, ROOT_DIR)} ({source_format})")
     print(f"[import-catalog] Manufacturers & Brands : {dict(brand_counts)}")
     print(f"[import-catalog] Product Families/Series: {len(families)} series across {len(categories_tree)} main categories")
-    print(f"[import-catalog] Publication Lifecycle  : {dict(pub_counts)} (Phase 2 Pilot = 40 published, 460 draft)")
+    print(f"[import-catalog] Publication Lifecycle  : {dict(pub_counts)} (Phase 2 Pilot = 46 published, 454 draft)")
     print(f"[import-catalog] Image Resolution       : {dict(photo_counts)}")
     print(f"[import-catalog] Merge Operations       : inserted={inserted_count}, updated={updated_count}, unchanged={unchanged_count}")
 

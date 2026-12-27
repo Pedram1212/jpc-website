@@ -18,6 +18,7 @@ from .common import (
     build_base_jsonld_graph,
     esc,
     render_full_html_page,
+    rfq_trigger_attrs,
 )
 
 COMPARE_PAGES_SPEC = [
@@ -30,7 +31,7 @@ COMPARE_PAGES_SPEC = [
         "eyebrowFa": "راهنمای تطبیق مهندسی سیلندرهای استاندارد ISO 15552 / VDMA 24562",
         "oemLabel": "Festo DSBC / DSBC-D3 (ISO 15552)",
         "jpcLabel": "JPC DNC Series (ISO 15552 / 6431)",
-        "tldrViableFa": "جایگزینی مستقیم (Drop-in) زمانی امکان‌پذیر است که هر دو سیلندر دارای قطر پیستون (Bore) و کورس (Stroke) یکسان بوده و از پایه‌های نصب استاندارد ISO 15552 (مانند فلنج FNC، پایه رادیال LBG یا مفصل SNC) استفاده کنند؛ زیرا فاصله مرکز تا مرکز پیچ‌های سر و ته، قطر گژن‌پین و گام رزوه سرشفت (مثلاً M16x1.5 در قطر ۶۳ میلی‌متر) در استاندارد ISO 15552 کاملاً یکسان است.",
+        "tldrViableFa": "جایگزینی مستقیم (Drop-in) زمانی امکان‌پذیر است که هر دو سیلندر دارای قطر پیستون (Bore) و کورس (Stroke) یکسان بوده و از پایه‌های نصب استاندارد ISO 15552 (مانند فلنج FNC، پایه رادیال LBG یا مفصل SNC) استفاده کنند؛ زیرا فاصله مرکز تا مرکز پیچ‌های سر و ته، قطر گژن‌پین و گام رزوه سرشفت (مثلاً M16x1.5 در قطر ۶۳ میلی‌متر) در استاندارد ISO 15552 کاملاً یکسان است. با این حال «جایگزین مستقیم تاییدشده» فقط پس از کنترل شیار سنسور، جنس آب‌بند، محدوده دما، ابعاد نصب، ولتاژ بوبین (در صورت وجود شیر) و دبی اعلام می‌شود؛ پیش از آن، جک JPC یک «گزینه جایگزین مشروط» است.",
         "tldrMandatoryOemFa": "استفاده از کد اصلی Festo DSBC زمانی الزامی است که ماشین دارای ضربه‌گیر خودتنظیم دینامیکی PPS در سرعت‌های بسیار بالا، سنسورهای مگنتی T-Slot فابریک سری SMT-8M بدون براکت تبدیل، یا گواهینامه محیط‌های خاص (ATEX / صنایع غذایی با گریس NSF-H1) باشد.",
         "comparisonRows": [
             ("استاندارد ابعادی و نصب (Mounting Standard)", "ISO 15552 (جایگزین ISO 6431 / VDMA 24562)", "ISO 15552 / ISO 6431 / VDMA 24562", "تطابق کامل فاصله پیچ‌های کله‌گی و رزوه سرشفت"),
@@ -311,7 +312,7 @@ def render_compare_hub_page() -> str:
     hub_faqs = [
         (
             "تفاوت «جایگزین مستقیم (Drop-in)»، «سازگار مشروط» و «مشابه عملکردی» در معادل‌یابی پنوماتیک چیست؟",
-            "۱) جایگزین مستقیم (Drop-in): قطعه از نظر استاندارد ابعاد نصب، فاصله پیچ‌ها، سایز رزوه، ولتاژ و فشار کاملاً منطبق است (مانند دو جک استاندارد ISO 15552 با پایه یکسان). ۲) سازگار مشروط: ابعاد اصلی نصب یکسان است اما جزئیاتی مانند شیار سنسور مگنتی (T-Slot) یا سایز سایلنسر اگزوز باید تطبیق داده شود. ۳) مشابه عملکردی: قطعه همان کار مدار (مثلاً شیر ۵/۲ با پورت G1/4) را انجام می‌دهد اما الگوی منیفولد یا ابعاد بدنه متفاوت است."
+            "۱) جایگزین مستقیم تاییدشده (Drop-in): قطعه از نظر استاندارد ابعاد نصب، فاصله پیچ‌ها، سایز رزوه، ولتاژ و فشار کاملاً منطبق است (مانند دو جک استاندارد ISO 15552 با پایه یکسان). ۲) گزینه جایگزین مشروط (سازگار مشروط): ابعاد اصلی نصب یکسان است اما جزئیاتی مانند شیار سنسور مگنتی (T-Slot)، جنس آب‌بند، محدوده دما، ولتاژ بوبین، دبی یا سایز سایلنسر اگزوز باید تطبیق داده شود. ۳) مشابه عملکردی: قطعه همان کار مدار (مثلاً شیر ۵/۲ با پورت G1/4) را انجام می‌دهد اما الگوی منیفولد یا ابعاد بدنه متفاوت است."
         ),
         (
             "چرا شرکت جلالی پنوماتیک بدون بررسی ۴ پارامتر فنی هیچ معادلی را قطعی اعلام نمی‌کند؟",
@@ -530,6 +531,7 @@ def render_compare_hub_page() -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr="all",
+        load_products_data=False,
     )
 
 
@@ -743,10 +745,10 @@ def render_compare_detail_page(spec: dict) -> str:
                 استعلام تأمین کد اصلی سازنده (OEM) در واتساپ
               </a>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-                <button type="button" class="btn btn-rfq-add btn-sm js-add-rfq-btn" data-id="{esc(spec['modalProductId'])}">
+                <button type="button" class="btn btn-rfq-add btn-sm js-add-rfq-btn" data-id="{esc(spec['modalProductId'])}"{rfq_trigger_attrs(spec['modalProductId'])}>
                   + افزودن به سبد استعلام
                 </button>
-                <button type="button" class="btn btn-outline-light btn-sm js-quote-trigger" data-id="{esc(spec['modalProductId'])}">
+                <button type="button" class="btn btn-outline-light btn-sm js-quote-trigger" data-id="{esc(spec['modalProductId'])}"{rfq_trigger_attrs(spec['modalProductId'])}>
                   فرم استعلام سریع
                 </button>
               </div>
@@ -809,4 +811,5 @@ def render_compare_detail_page(spec: dict) -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr=spec["activeSection"],
+        load_products_data=False,
     )
