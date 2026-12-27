@@ -238,7 +238,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -451,7 +451,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -660,7 +660,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -865,7 +865,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -1092,7 +1092,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -1287,7 +1287,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -1494,7 +1494,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -1699,7 +1699,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -1918,7 +1918,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -2113,7 +2113,7 @@ const PRODUCTS_DATA = [
     "verificationStatus": "jpc_catalog_pending_independent_datasheet",
     "verificationStatusFa": "فقط وب‌سایت JPC — نیازمند دیتاشیت/تأیید تأمین",
     "sourceUrl": "https://jpciran.com/",
-    "caveatsFa": "این مدل کیت چندقلمی است نه قطعه منفرد؛ محتویات کیت باید ثبت شوند. مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.",
+    "caveatsFa": "این مدل کیت چندقلمی است نه قطعه منفرد؛ محتویات کیت باید ثبت شوند. این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.",
     "reviewedOn": "2026-11-22"
   },
   {
@@ -2329,6 +2329,220 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
+  },
+  {
+    "catalogRowId": 9,
+    "id": "festo-dsbc-32-50-ppva-n3",
+    "sku": "FESTO-DSBC-32-50-PPVA-N3",
+    "code": "DSBC-32-50-PPVA-N3",
+    "suggestedSiteSku": "FESTO-DSBC-32-50-PPVA-N3",
+    "manufacturerId": "festo",
+    "manufacturer": "Festo SE & Co. KG",
+    "manufacturerAttribution": "Festo SE & Co. KG",
+    "brand": "Festo",
+    "brandDisplay": "Festo",
+    "brandFa": "فستو (Festo)",
+    "isLegacyBrand": false,
+    "legacyFlagTextFa": "خیر",
+    "categoryId": "pneumatic-cylinders",
+    "category": "cylinders",
+    "categoryTitleFa": "جک و سیلندر پنوماتیک",
+    "subCategoryId": "pneumatic-cylinders-iso-15552",
+    "subCategory": "جک استاندارد ISO 15552",
+    "familyId": "festo-dsbc",
+    "family": "DSBC",
+    "modelCode": "DSBC-32-50-PPVA-N3",
+    "articleNumber": "1376424",
+    "titleFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
+    "nameFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
+    "titleEn": "Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA",
+    "nameEn": "Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA",
+    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
+    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 50 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 50 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applications": [
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552",
+      "سری DSBC"
+    ],
+    "portSize": "G1/8",
+    "pressureRange": "0.6 – 12 bar",
+    "voltage": "",
+    "valveConfiguration": "جک استاندارد ISO 15552",
+    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
+    "boreStrokeSpec": "قطر 32 mm × کورس 50 mm (پنوماتیک قابل تنظیم PPV)",
+    "supportedBores": [
+      "32 mm"
+    ],
+    "accessoryType": "جک استاندارد ISO 15552",
+    "flowRate": "G1/8",
+    "standards": [
+      "ISO 15552"
+    ],
+    "technicalAttributes": {
+      "boreMm": 32,
+      "strokeMm": 50,
+      "rodDiameterMm": 12,
+      "portSize": "G1/8",
+      "tubeOdMm": null,
+      "valveFunction": null,
+      "coilVoltage": null,
+      "cushioning": "پنوماتیک قابل تنظیم PPV",
+      "actuationType": "دوطرفه / Double-acting",
+      "standards": [
+        "ISO 15552"
+      ],
+      "packQuantity": null,
+      "packQuantityCaveatFa": null,
+      "flowRateLMin": null,
+      "pressureRange": "0.6 – 12 bar"
+    },
+    "specs": [
+      {
+        "label": "برند و انتساب سازنده",
+        "value": "Festo (Festo SE & Co. KG)"
+      },
+      {
+        "label": "خانواده / سری فنی",
+        "value": "DSBC"
+      },
+      {
+        "label": "کد دقیق مدل سازنده",
+        "value": "DSBC-32-50-PPVA-N3"
+      },
+      {
+        "label": "شماره سفارش سازنده (Article No.)",
+        "value": "1376424"
+      },
+      {
+        "label": "قطر پیستون (Bore)",
+        "value": "32 mm"
+      },
+      {
+        "label": "کورس حرکتی (Stroke)",
+        "value": "50 mm"
+      },
+      {
+        "label": "قطر شفت استاندارد (Rod Ø)",
+        "value": "12 mm"
+      },
+      {
+        "label": "سایز رزوه / پورت",
+        "value": "G1/8"
+      },
+      {
+        "label": "نوع ضربه‌گیر (Cushioning)",
+        "value": "پنوماتیک قابل تنظیم PPV"
+      },
+      {
+        "label": "نوع عملکرد (Actuation)",
+        "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "استاندارد مرجع",
+        "value": "ISO 15552"
+      },
+      {
+        "label": "یادداشت فنی و اعتبار داده",
+        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
+      }
+    ],
+    "keywords": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 32",
+      "کورس 50",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
+      "Festo",
+      "DSBC-32-50-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "aliases": [
+      "DSBC-32-50-PPVA-N3",
+      "DSBC3250PPVAN3",
+      "DSBC 32 50 PPVA N3",
+      "DSBC_32_50_PPVA_N3",
+      "Festo DSBC-32-50-PPVA-N3",
+      "festo DSBC-32-50-PPVA-N3",
+      "Festo DSBC 32x50 PPVA",
+      "FESTO-DSBC-32-50-PPVA-N3",
+      "1376424"
+    ],
+    "synonyms": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 32",
+      "کورس 50",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
+      "Festo",
+      "DSBC-32-50-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "equivalentTo": [
+      "DSBC-32-50-PPVA-N3",
+      "DSBC3250PPVAN3",
+      "DSBC 32 50 PPVA N3",
+      "DSBC_32_50_PPVA_N3",
+      "Festo DSBC-32-50-PPVA-N3",
+      "festo DSBC-32-50-PPVA-N3",
+      "Festo DSBC 32x50 PPVA",
+      "FESTO-DSBC-32-50-PPVA-N3",
+      "1376424",
+      "سری JPC-DNC (سایز 32×50 mm)",
+      "JPC-DNC-63-200-PPV-A"
+    ],
+    "equivalentCodes": [
+      "سری JPC-DNC (سایز 32×50 mm)"
+    ],
+    "jpcAlternativeId": "jpc-dnc-63-200",
+    "jpcAlternativeCode": "سری JPC-DNC (سایز 32×50 mm)",
+    "crossReferences": [
+      {
+        "targetSku": "JPC-DNC-63-200-PPV-A",
+        "targetId": "jpc-dnc-63-200",
+        "targetModel": "سری JPC-DNC (سایز 32×50 mm)",
+        "targetBrand": "JPC",
+        "tier": "functionally_similar",
+        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 32 mm و کورس 50 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
+      }
+    ],
+    "seo": {
+      "seoTitle": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | DSBC-32-50-PPVA-N3 | JPC Iran",
+      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "urlSlug": "/product/festo-dsbc-32-50-ppva-n3/",
+      "indexable": true
+    },
+    "commercial": {
+      "quotationState": "استعلام قیمت",
+      "availabilityTextFa": "نیازمند تأیید JPC",
+      "price": null,
+      "currency": null
+    },
+    "availabilityStatus": "inquiry",
+    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
+    "quotationState": "استعلام قیمت",
+    "media": {
+      "hasProductPhoto": false,
+      "imageUrl": null,
+      "fallbackSchematicType": "cylinder-iso",
+      "imageStatus": "svg_schematic_fallback"
+    },
+    "schematicType": "cylinder-iso",
+    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
+    "publicationStatus": "published",
+    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
+    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
+    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
+    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
+    "reviewedOn": "2026-12-23"
   },
   {
     "catalogRowId": 17,
@@ -2757,6 +2971,220 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
+  },
+  {
+    "catalogRowId": 25,
+    "id": "festo-dsbc-32-200-ppva-n3",
+    "sku": "FESTO-DSBC-32-200-PPVA-N3",
+    "code": "DSBC-32-200-PPVA-N3",
+    "suggestedSiteSku": "FESTO-DSBC-32-200-PPVA-N3",
+    "manufacturerId": "festo",
+    "manufacturer": "Festo SE & Co. KG",
+    "manufacturerAttribution": "Festo SE & Co. KG",
+    "brand": "Festo",
+    "brandDisplay": "Festo",
+    "brandFa": "فستو (Festo)",
+    "isLegacyBrand": false,
+    "legacyFlagTextFa": "خیر",
+    "categoryId": "pneumatic-cylinders",
+    "category": "cylinders",
+    "categoryTitleFa": "جک و سیلندر پنوماتیک",
+    "subCategoryId": "pneumatic-cylinders-iso-15552",
+    "subCategory": "جک استاندارد ISO 15552",
+    "familyId": "festo-dsbc",
+    "family": "DSBC",
+    "modelCode": "DSBC-32-200-PPVA-N3",
+    "articleNumber": "1376429",
+    "titleFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
+    "nameFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
+    "titleEn": "Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA",
+    "nameEn": "Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA",
+    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
+    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applications": [
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552",
+      "سری DSBC"
+    ],
+    "portSize": "G1/8",
+    "pressureRange": "0.6 – 12 bar",
+    "voltage": "",
+    "valveConfiguration": "جک استاندارد ISO 15552",
+    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
+    "boreStrokeSpec": "قطر 32 mm × کورس 200 mm (پنوماتیک قابل تنظیم PPV)",
+    "supportedBores": [
+      "32 mm"
+    ],
+    "accessoryType": "جک استاندارد ISO 15552",
+    "flowRate": "G1/8",
+    "standards": [
+      "ISO 15552"
+    ],
+    "technicalAttributes": {
+      "boreMm": 32,
+      "strokeMm": 200,
+      "rodDiameterMm": 12,
+      "portSize": "G1/8",
+      "tubeOdMm": null,
+      "valveFunction": null,
+      "coilVoltage": null,
+      "cushioning": "پنوماتیک قابل تنظیم PPV",
+      "actuationType": "دوطرفه / Double-acting",
+      "standards": [
+        "ISO 15552"
+      ],
+      "packQuantity": null,
+      "packQuantityCaveatFa": null,
+      "flowRateLMin": null,
+      "pressureRange": "0.6 – 12 bar"
+    },
+    "specs": [
+      {
+        "label": "برند و انتساب سازنده",
+        "value": "Festo (Festo SE & Co. KG)"
+      },
+      {
+        "label": "خانواده / سری فنی",
+        "value": "DSBC"
+      },
+      {
+        "label": "کد دقیق مدل سازنده",
+        "value": "DSBC-32-200-PPVA-N3"
+      },
+      {
+        "label": "شماره سفارش سازنده (Article No.)",
+        "value": "1376429"
+      },
+      {
+        "label": "قطر پیستون (Bore)",
+        "value": "32 mm"
+      },
+      {
+        "label": "کورس حرکتی (Stroke)",
+        "value": "200 mm"
+      },
+      {
+        "label": "قطر شفت استاندارد (Rod Ø)",
+        "value": "12 mm"
+      },
+      {
+        "label": "سایز رزوه / پورت",
+        "value": "G1/8"
+      },
+      {
+        "label": "نوع ضربه‌گیر (Cushioning)",
+        "value": "پنوماتیک قابل تنظیم PPV"
+      },
+      {
+        "label": "نوع عملکرد (Actuation)",
+        "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "استاندارد مرجع",
+        "value": "ISO 15552"
+      },
+      {
+        "label": "یادداشت فنی و اعتبار داده",
+        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
+      }
+    ],
+    "keywords": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 32",
+      "کورس 200",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
+      "Festo",
+      "DSBC-32-200-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "aliases": [
+      "DSBC-32-200-PPVA-N3",
+      "DSBC32200PPVAN3",
+      "DSBC 32 200 PPVA N3",
+      "DSBC_32_200_PPVA_N3",
+      "Festo DSBC-32-200-PPVA-N3",
+      "festo DSBC-32-200-PPVA-N3",
+      "Festo DSBC 32x200 PPVA",
+      "FESTO-DSBC-32-200-PPVA-N3",
+      "1376429"
+    ],
+    "synonyms": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 32",
+      "کورس 200",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
+      "Festo",
+      "DSBC-32-200-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "equivalentTo": [
+      "DSBC-32-200-PPVA-N3",
+      "DSBC32200PPVAN3",
+      "DSBC 32 200 PPVA N3",
+      "DSBC_32_200_PPVA_N3",
+      "Festo DSBC-32-200-PPVA-N3",
+      "festo DSBC-32-200-PPVA-N3",
+      "Festo DSBC 32x200 PPVA",
+      "FESTO-DSBC-32-200-PPVA-N3",
+      "1376429",
+      "سری JPC-DNC (سایز 32×200 mm)",
+      "JPC-DNC-63-200-PPV-A"
+    ],
+    "equivalentCodes": [
+      "سری JPC-DNC (سایز 32×200 mm)"
+    ],
+    "jpcAlternativeId": "jpc-dnc-63-200",
+    "jpcAlternativeCode": "سری JPC-DNC (سایز 32×200 mm)",
+    "crossReferences": [
+      {
+        "targetSku": "JPC-DNC-63-200-PPV-A",
+        "targetId": "jpc-dnc-63-200",
+        "targetModel": "سری JPC-DNC (سایز 32×200 mm)",
+        "targetBrand": "JPC",
+        "tier": "functionally_similar",
+        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 32 mm و کورس 200 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
+      }
+    ],
+    "seo": {
+      "seoTitle": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA) | DSBC-32-200-PPVA-N3 | JPC Iran",
+      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "urlSlug": "/product/festo-dsbc-32-200-ppva-n3/",
+      "indexable": true
+    },
+    "commercial": {
+      "quotationState": "استعلام قیمت",
+      "availabilityTextFa": "نیازمند تأیید JPC",
+      "price": null,
+      "currency": null
+    },
+    "availabilityStatus": "inquiry",
+    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
+    "quotationState": "استعلام قیمت",
+    "media": {
+      "hasProductPhoto": false,
+      "imageUrl": null,
+      "fallbackSchematicType": "cylinder-iso",
+      "imageStatus": "svg_schematic_fallback"
+    },
+    "schematicType": "cylinder-iso",
+    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
+    "publicationStatus": "published",
+    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
+    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
+    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
+    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
+    "reviewedOn": "2026-12-26"
   },
   {
     "catalogRowId": 45,
@@ -3399,6 +3827,220 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
+  },
+  {
+    "catalogRowId": 61,
+    "id": "festo-dsbc-40-200-ppva-n3",
+    "sku": "FESTO-DSBC-40-200-PPVA-N3",
+    "code": "DSBC-40-200-PPVA-N3",
+    "suggestedSiteSku": "FESTO-DSBC-40-200-PPVA-N3",
+    "manufacturerId": "festo",
+    "manufacturer": "Festo SE & Co. KG",
+    "manufacturerAttribution": "Festo SE & Co. KG",
+    "brand": "Festo",
+    "brandDisplay": "Festo",
+    "brandFa": "فستو (Festo)",
+    "isLegacyBrand": false,
+    "legacyFlagTextFa": "خیر",
+    "categoryId": "pneumatic-cylinders",
+    "category": "cylinders",
+    "categoryTitleFa": "جک و سیلندر پنوماتیک",
+    "subCategoryId": "pneumatic-cylinders-iso-15552",
+    "subCategory": "جک استاندارد ISO 15552",
+    "familyId": "festo-dsbc",
+    "family": "DSBC",
+    "modelCode": "DSBC-40-200-PPVA-N3",
+    "articleNumber": "1376663",
+    "titleFa": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
+    "nameFa": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
+    "titleEn": "Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA",
+    "nameEn": "Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA",
+    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 40 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
+    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 40 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 40 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
+    "applications": [
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552",
+      "سری DSBC"
+    ],
+    "portSize": "G1/4",
+    "pressureRange": "0.6 – 12 bar",
+    "voltage": "",
+    "valveConfiguration": "جک استاندارد ISO 15552",
+    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
+    "boreStrokeSpec": "قطر 40 mm × کورس 200 mm (پنوماتیک قابل تنظیم PPV)",
+    "supportedBores": [
+      "40 mm"
+    ],
+    "accessoryType": "جک استاندارد ISO 15552",
+    "flowRate": "G1/4",
+    "standards": [
+      "ISO 15552"
+    ],
+    "technicalAttributes": {
+      "boreMm": 40,
+      "strokeMm": 200,
+      "rodDiameterMm": 16,
+      "portSize": "G1/4",
+      "tubeOdMm": null,
+      "valveFunction": null,
+      "coilVoltage": null,
+      "cushioning": "پنوماتیک قابل تنظیم PPV",
+      "actuationType": "دوطرفه / Double-acting",
+      "standards": [
+        "ISO 15552"
+      ],
+      "packQuantity": null,
+      "packQuantityCaveatFa": null,
+      "flowRateLMin": null,
+      "pressureRange": "0.6 – 12 bar"
+    },
+    "specs": [
+      {
+        "label": "برند و انتساب سازنده",
+        "value": "Festo (Festo SE & Co. KG)"
+      },
+      {
+        "label": "خانواده / سری فنی",
+        "value": "DSBC"
+      },
+      {
+        "label": "کد دقیق مدل سازنده",
+        "value": "DSBC-40-200-PPVA-N3"
+      },
+      {
+        "label": "شماره سفارش سازنده (Article No.)",
+        "value": "1376663"
+      },
+      {
+        "label": "قطر پیستون (Bore)",
+        "value": "40 mm"
+      },
+      {
+        "label": "کورس حرکتی (Stroke)",
+        "value": "200 mm"
+      },
+      {
+        "label": "قطر شفت استاندارد (Rod Ø)",
+        "value": "16 mm"
+      },
+      {
+        "label": "سایز رزوه / پورت",
+        "value": "G1/4"
+      },
+      {
+        "label": "نوع ضربه‌گیر (Cushioning)",
+        "value": "پنوماتیک قابل تنظیم PPV"
+      },
+      {
+        "label": "نوع عملکرد (Actuation)",
+        "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "استاندارد مرجع",
+        "value": "ISO 15552"
+      },
+      {
+        "label": "یادداشت فنی و اعتبار داده",
+        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
+      }
+    ],
+    "keywords": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 40",
+      "کورس 200",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
+      "Festo",
+      "DSBC-40-200-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "aliases": [
+      "DSBC-40-200-PPVA-N3",
+      "DSBC40200PPVAN3",
+      "DSBC 40 200 PPVA N3",
+      "DSBC_40_200_PPVA_N3",
+      "Festo DSBC-40-200-PPVA-N3",
+      "festo DSBC-40-200-PPVA-N3",
+      "Festo DSBC 40x200 PPVA",
+      "FESTO-DSBC-40-200-PPVA-N3",
+      "1376663"
+    ],
+    "synonyms": [
+      "جک فستو",
+      "سیلندر فستو",
+      "جک دوطرفه",
+      "جک ISO15552",
+      "جک قطر 40",
+      "کورس 200",
+      "PPVA",
+      "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
+      "Festo",
+      "DSBC-40-200-PPVA-N3",
+      "جک و سیلندر پنوماتیک",
+      "جک استاندارد ISO 15552"
+    ],
+    "equivalentTo": [
+      "DSBC-40-200-PPVA-N3",
+      "DSBC40200PPVAN3",
+      "DSBC 40 200 PPVA N3",
+      "DSBC_40_200_PPVA_N3",
+      "Festo DSBC-40-200-PPVA-N3",
+      "festo DSBC-40-200-PPVA-N3",
+      "Festo DSBC 40x200 PPVA",
+      "FESTO-DSBC-40-200-PPVA-N3",
+      "1376663",
+      "سری JPC-DNC (سایز 40×200 mm)",
+      "JPC-DNC-63-200-PPV-A"
+    ],
+    "equivalentCodes": [
+      "سری JPC-DNC (سایز 40×200 mm)"
+    ],
+    "jpcAlternativeId": "jpc-dnc-63-200",
+    "jpcAlternativeCode": "سری JPC-DNC (سایز 40×200 mm)",
+    "crossReferences": [
+      {
+        "targetSku": "JPC-DNC-63-200-PPV-A",
+        "targetId": "jpc-dnc-63-200",
+        "targetModel": "سری JPC-DNC (سایز 40×200 mm)",
+        "targetBrand": "JPC",
+        "tier": "functionally_similar",
+        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 40 mm و کورس 200 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
+      }
+    ],
+    "seo": {
+      "seoTitle": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA) | DSBC-40-200-PPVA-N3 | JPC Iran",
+      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 40 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "urlSlug": "/product/festo-dsbc-40-200-ppva-n3/",
+      "indexable": true
+    },
+    "commercial": {
+      "quotationState": "استعلام قیمت",
+      "availabilityTextFa": "نیازمند تأیید JPC",
+      "price": null,
+      "currency": null
+    },
+    "availabilityStatus": "inquiry",
+    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
+    "quotationState": "استعلام قیمت",
+    "media": {
+      "hasProductPhoto": false,
+      "imageUrl": null,
+      "fallbackSchematicType": "cylinder-iso",
+      "imageStatus": "svg_schematic_fallback"
+    },
+    "schematicType": "cylinder-iso",
+    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
+    "publicationStatus": "published",
+    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
+    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
+    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
+    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
+    "reviewedOn": "2026-12-26"
   },
   {
     "catalogRowId": 99,
@@ -5066,6 +5708,200 @@ const PRODUCTS_DATA = [
     "reviewedOn": "2026-11-22"
   },
   {
+    "catalogRowId": 304,
+    "id": "festo-qs-6-100",
+    "sku": "FESTO-QS-6-100",
+    "code": "QS-6-100",
+    "suggestedSiteSku": "FESTO-QS-6-100",
+    "manufacturerId": "festo",
+    "manufacturer": "Festo SE & Co. KG",
+    "manufacturerAttribution": "Festo SE & Co. KG",
+    "brand": "Festo",
+    "brandDisplay": "Festo",
+    "brandFa": "فستو (Festo)",
+    "isLegacyBrand": false,
+    "legacyFlagTextFa": "خیر",
+    "categoryId": "pneumatic-fittings",
+    "category": "frl-accessories",
+    "categoryTitleFa": "اتصالات و رابط‌های پنوماتیک",
+    "subCategoryId": "pneumatic-fittings",
+    "subCategory": "رابط مستقیم دوطرفه شیلنگ",
+    "familyId": "festo-qs",
+    "family": "QS",
+    "modelCode": "QS-6-100",
+    "articleNumber": "130687",
+    "titleFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
+    "nameFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
+    "titleEn": "Festo Straight push-in connector QS-6-100",
+    "nameEn": "Festo Straight push-in connector QS-6-100",
+    "shortDescriptionFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، سری QS؛ سایز اتصال 6 میلی‌متر.",
+    "descriptionFa": "اتصال مستقیم دو سر برای شیلنگ پنوماتیک از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QS-6-100. اندازه شیلنگ/اتصال 6 میلی‌متر. بسته‌بندی 100 عددی طبق کاتالوگ. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال مستقیم دو سر برای شیلنگ پنوماتیک از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QS-6-100. اندازه شیلنگ/اتصال 6 میلی‌متر. بسته‌بندی 100 عددی طبق کاتالوگ. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applications": [
+      "اتصالات و رابط‌های پنوماتیک",
+      "رابط مستقیم دوطرفه شیلنگ",
+      "سری QS"
+    ],
+    "portSize": "متریک / فشاری",
+    "pressureRange": "-0.95 – 14 bar",
+    "voltage": "",
+    "valveConfiguration": "رابط مستقیم دوطرفه شیلنگ",
+    "cylinderType": "رابط مستقیم دوطرفه شیلنگ (مطابق کاتالوگ سازنده)",
+    "boreStrokeSpec": "رابط مستقیم دوطرفه شیلنگ",
+    "supportedBores": [],
+    "accessoryType": "رابط مستقیم دوطرفه شیلنگ (شیلنگ 6 mm)",
+    "flowRate": "شیلنگ 6 mm",
+    "standards": [
+      "مطابق کاتالوگ سازنده"
+    ],
+    "technicalAttributes": {
+      "boreMm": null,
+      "strokeMm": null,
+      "rodDiameterMm": null,
+      "portSize": "متریک / فشاری",
+      "tubeOdMm": "6",
+      "valveFunction": null,
+      "coilVoltage": null,
+      "cushioning": null,
+      "actuationType": null,
+      "standards": [
+        "مطابق کاتالوگ سازنده"
+      ],
+      "packQuantity": 100,
+      "packQuantityCaveatFa": "تعداد در هر بسته (Pack Quantity) باید پیش از ثبت سفارش با کد دقیق بسته‌بندی سازنده تأیید شود.",
+      "flowRateLMin": null,
+      "pressureRange": "-0.95 – 14 bar"
+    },
+    "specs": [
+      {
+        "label": "برند و انتساب سازنده",
+        "value": "Festo (Festo SE & Co. KG)"
+      },
+      {
+        "label": "خانواده / سری فنی",
+        "value": "QS"
+      },
+      {
+        "label": "کد دقیق مدل سازنده",
+        "value": "QS-6-100"
+      },
+      {
+        "label": "شماره سفارش سازنده (Article No.)",
+        "value": "130687"
+      },
+      {
+        "label": "سایز رزوه / پورت",
+        "value": "متریک / فشاری"
+      },
+      {
+        "label": "قطر شیلنگ / اتصال",
+        "value": "6 mm"
+      },
+      {
+        "label": "استاندارد مرجع",
+        "value": "مطابق کاتالوگ سازنده"
+      },
+      {
+        "label": "یادداشت فنی و اعتبار داده",
+        "value": "شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد."
+      }
+    ],
+    "keywords": [
+      "فیتینگ فستو",
+      "اتصالات شیلنگ باد",
+      "کوپلینگ پنوماتیک",
+      "رابط شیلنگ",
+      "اتصالات فشاری",
+      "سری QS",
+      "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
+      "Festo",
+      "QS-6-100",
+      "اتصالات و رابط‌های پنوماتیک",
+      "رابط مستقیم دوطرفه شیلنگ"
+    ],
+    "aliases": [
+      "QS-6-100",
+      "QS6100",
+      "QS 6 100",
+      "QS_6_100",
+      "Festo QS-6-100",
+      "festo QS-6-100",
+      "QS 6mm push in fitting",
+      "FESTO-QS-6-100",
+      "130687"
+    ],
+    "synonyms": [
+      "فیتینگ فستو",
+      "اتصالات شیلنگ باد",
+      "کوپلینگ پنوماتیک",
+      "رابط شیلنگ",
+      "اتصالات فشاری",
+      "سری QS",
+      "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
+      "Festo",
+      "QS-6-100",
+      "اتصالات و رابط‌های پنوماتیک",
+      "رابط مستقیم دوطرفه شیلنگ"
+    ],
+    "equivalentTo": [
+      "QS-6-100",
+      "QS6100",
+      "QS 6 100",
+      "QS_6_100",
+      "Festo QS-6-100",
+      "festo QS-6-100",
+      "QS 6mm push in fitting",
+      "FESTO-QS-6-100",
+      "130687",
+      "سری اتصالات فشاری JPC (PC / PL / PU)",
+      "JPC-HVFF-ASC-SET"
+    ],
+    "equivalentCodes": [
+      "سری اتصالات فشاری JPC (PC / PL / PU)"
+    ],
+    "jpcAlternativeId": "jpc-asc-flow-fitting",
+    "jpcAlternativeCode": "سری اتصالات فشاری JPC (PC / PL / PU)",
+    "crossReferences": [
+      {
+        "targetSku": "JPC-HVFF-ASC-SET",
+        "targetId": "jpc-asc-flow-fitting",
+        "targetModel": "سری اتصالات فشاری JPC (PC / PL / PU)",
+        "targetBrand": "JPC",
+        "tier": "functionally_similar",
+        "engineeringNoteFa": "امکان تأمین اتصالات فشاری برنجی آبکاری نیکل JPC در سایز شیلنگ و رزوه متناظر؛ فشار و دمای کاری مدار پیش از جایگزینی کنترل شود."
+      }
+    ],
+    "seo": {
+      "seoTitle": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | QS-6-100 | JPC Iran",
+      "metaDescription": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، سری QS؛ سایز اتصال 6 میلی‌متر. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "urlSlug": "/product/festo-qs-6-100/",
+      "indexable": true
+    },
+    "commercial": {
+      "quotationState": "استعلام قیمت",
+      "availabilityTextFa": "نیازمند تأیید JPC",
+      "price": null,
+      "currency": null
+    },
+    "availabilityStatus": "inquiry",
+    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
+    "quotationState": "استعلام قیمت",
+    "media": {
+      "hasProductPhoto": false,
+      "imageUrl": null,
+      "fallbackSchematicType": "fittings-flow",
+      "imageStatus": "svg_schematic_fallback"
+    },
+    "schematicType": "fittings-flow",
+    "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
+    "publicationStatus": "published",
+    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
+    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
+    "sourceUrl": "https://www.festo.com/media/catalog/204942_documentation.pdf",
+    "caveatsFa": "شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.",
+    "reviewedOn": "2026-12-23"
+  },
+  {
     "catalogRowId": 305,
     "id": "festo-qs-8",
     "sku": "FESTO-QS-8",
@@ -5675,14 +6511,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/4-8-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/4-8-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار سری QSSF فستو مدل QSSF-1/4-8-B، سری QS؛ سایز اتصال 8 میلی‌متر.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QSSF-1/4-8-B. اندازه شیلنگ/اتصال 8 میلی‌متر. رزوه 1/4 (thread; verify female/male). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QSSF-1/4-8-B. اندازه شیلنگ/اتصال 8 میلی‌متر. رزوه 1/4 (thread; verify female/male). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QSSF-1/4-8-B. اندازه شیلنگ/اتصال 8 میلی‌متر. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QSSF-1/4-8-B. اندازه شیلنگ/اتصال 8 میلی‌متر. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/4 (thread; verify female/male)",
+    "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -5698,7 +6534,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/4 (thread; verify female/male)",
+      "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "8",
       "valveFunction": null,
       "coilVoltage": null,
@@ -5727,7 +6563,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/4 (thread; verify female/male)"
+        "value": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -6194,7 +7030,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V61B413A-A213JH | V61B413A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B413A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b413a-a213jh/",
       "indexable": true
     },
@@ -6381,7 +7217,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A213JB | V60A513A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a213jb/",
       "indexable": true
     },
@@ -6580,7 +7416,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B513A-A213JB | V61B513A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B513A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b513a-a213jb/",
       "indexable": true
     },
@@ -6779,7 +7615,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B513A-A213JH | V61B513A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B513A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b513a-a213jh/",
       "indexable": true
     },
@@ -6966,7 +7802,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V63D513A-A213JB | V63D513A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V63، آرایش 5/2، پورت G1/2 و دبی اسمی 4500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V63، آرایش 5/2، پورت G1/2 و دبی اسمی 4500 لیتر/دقیقه — مدل V63D513A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v63d513a-a213jb/",
       "indexable": true
     },
@@ -7165,7 +8001,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V61B611A-A213JB | V61B611A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه — مدل V61B611A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b611a-a213jb/",
       "indexable": true
     },
@@ -7735,8 +8571,8 @@ const PRODUCTS_DATA = [
     "code": "0820055201",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055201",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -7796,7 +8632,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm))"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -7921,8 +8757,8 @@ const PRODUCTS_DATA = [
     "code": "0820055051",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055051",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -7982,7 +8818,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm))"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -8107,8 +8943,8 @@ const PRODUCTS_DATA = [
     "code": "R412003484",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412003484",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -8168,7 +9004,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm))"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -8289,8 +9125,8 @@ const PRODUCTS_DATA = [
     "code": "2123208000",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-2123208000",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -8350,7 +9186,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm))"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -9961,220 +10797,6 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
-  },
-  {
-    "catalogRowId": 9,
-    "id": "festo-dsbc-32-50-ppva-n3",
-    "sku": "FESTO-DSBC-32-50-PPVA-N3",
-    "code": "DSBC-32-50-PPVA-N3",
-    "suggestedSiteSku": "FESTO-DSBC-32-50-PPVA-N3",
-    "manufacturerId": "festo",
-    "manufacturer": "Festo SE & Co. KG",
-    "manufacturerAttribution": "Festo SE & Co. KG",
-    "brand": "Festo",
-    "brandDisplay": "Festo",
-    "brandFa": "فستو (Festo)",
-    "isLegacyBrand": false,
-    "legacyFlagTextFa": "خیر",
-    "categoryId": "pneumatic-cylinders",
-    "category": "cylinders",
-    "categoryTitleFa": "جک و سیلندر پنوماتیک",
-    "subCategoryId": "pneumatic-cylinders-iso-15552",
-    "subCategory": "جک استاندارد ISO 15552",
-    "familyId": "festo-dsbc",
-    "family": "DSBC",
-    "modelCode": "DSBC-32-50-PPVA-N3",
-    "articleNumber": "1376424",
-    "titleFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
-    "nameFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
-    "titleEn": "Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA",
-    "nameEn": "Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA",
-    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
-    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 50 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 50 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applications": [
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552",
-      "سری DSBC"
-    ],
-    "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
-    "voltage": "",
-    "valveConfiguration": "جک استاندارد ISO 15552",
-    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
-    "boreStrokeSpec": "قطر 32 mm × کورس 50 mm (پنوماتیک قابل تنظیم PPV)",
-    "supportedBores": [
-      "32 mm"
-    ],
-    "accessoryType": "جک استاندارد ISO 15552",
-    "flowRate": "G1/8",
-    "standards": [
-      "ISO 15552"
-    ],
-    "technicalAttributes": {
-      "boreMm": 32,
-      "strokeMm": 50,
-      "rodDiameterMm": 12,
-      "portSize": "G1/8",
-      "tubeOdMm": null,
-      "valveFunction": null,
-      "coilVoltage": null,
-      "cushioning": "پنوماتیک قابل تنظیم PPV",
-      "actuationType": "دوطرفه / Double-acting",
-      "standards": [
-        "ISO 15552"
-      ],
-      "packQuantity": null,
-      "packQuantityCaveatFa": null,
-      "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
-    },
-    "specs": [
-      {
-        "label": "برند و انتساب سازنده",
-        "value": "Festo (Festo SE & Co. KG)"
-      },
-      {
-        "label": "خانواده / سری فنی",
-        "value": "DSBC"
-      },
-      {
-        "label": "کد دقیق مدل سازنده",
-        "value": "DSBC-32-50-PPVA-N3"
-      },
-      {
-        "label": "شماره سفارش سازنده (Article No.)",
-        "value": "1376424"
-      },
-      {
-        "label": "قطر پیستون (Bore)",
-        "value": "32 mm"
-      },
-      {
-        "label": "کورس حرکتی (Stroke)",
-        "value": "50 mm"
-      },
-      {
-        "label": "قطر شفت استاندارد (Rod Ø)",
-        "value": "12 mm"
-      },
-      {
-        "label": "سایز رزوه / پورت",
-        "value": "G1/8"
-      },
-      {
-        "label": "نوع ضربه‌گیر (Cushioning)",
-        "value": "پنوماتیک قابل تنظیم PPV"
-      },
-      {
-        "label": "نوع عملکرد (Actuation)",
-        "value": "دوطرفه / Double-acting"
-      },
-      {
-        "label": "استاندارد مرجع",
-        "value": "ISO 15552"
-      },
-      {
-        "label": "یادداشت فنی و اعتبار داده",
-        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
-      }
-    ],
-    "keywords": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 32",
-      "کورس 50",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
-      "Festo",
-      "DSBC-32-50-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "aliases": [
-      "DSBC-32-50-PPVA-N3",
-      "DSBC3250PPVAN3",
-      "DSBC 32 50 PPVA N3",
-      "DSBC_32_50_PPVA_N3",
-      "Festo DSBC-32-50-PPVA-N3",
-      "festo DSBC-32-50-PPVA-N3",
-      "Festo DSBC 32x50 PPVA",
-      "FESTO-DSBC-32-50-PPVA-N3",
-      "1376424"
-    ],
-    "synonyms": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 32",
-      "کورس 50",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)",
-      "Festo",
-      "DSBC-32-50-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "equivalentTo": [
-      "DSBC-32-50-PPVA-N3",
-      "DSBC3250PPVAN3",
-      "DSBC 32 50 PPVA N3",
-      "DSBC_32_50_PPVA_N3",
-      "Festo DSBC-32-50-PPVA-N3",
-      "festo DSBC-32-50-PPVA-N3",
-      "Festo DSBC 32x50 PPVA",
-      "FESTO-DSBC-32-50-PPVA-N3",
-      "1376424",
-      "سری JPC-DNC (سایز 32×50 mm)",
-      "JPC-DNC-63-200-PPV-A"
-    ],
-    "equivalentCodes": [
-      "سری JPC-DNC (سایز 32×50 mm)"
-    ],
-    "jpcAlternativeId": "jpc-dnc-63-200",
-    "jpcAlternativeCode": "سری JPC-DNC (سایز 32×50 mm)",
-    "crossReferences": [
-      {
-        "targetSku": "JPC-DNC-63-200-PPV-A",
-        "targetId": "jpc-dnc-63-200",
-        "targetModel": "سری JPC-DNC (سایز 32×50 mm)",
-        "targetBrand": "JPC",
-        "tier": "functionally_similar",
-        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 32 mm و کورس 50 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
-      }
-    ],
-    "seo": {
-      "seoTitle": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | DSBC-32-50-PPVA-N3 | JPC Iran",
-      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 50 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
-      "urlSlug": "/product/festo-dsbc-32-50-ppva-n3/",
-      "indexable": true
-    },
-    "commercial": {
-      "quotationState": "استعلام قیمت",
-      "availabilityTextFa": "نیازمند تأیید JPC",
-      "price": null,
-      "currency": null
-    },
-    "availabilityStatus": "inquiry",
-    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
-    "quotationState": "استعلام قیمت",
-    "media": {
-      "hasProductPhoto": false,
-      "imageUrl": null,
-      "fallbackSchematicType": "cylinder-iso",
-      "imageStatus": "svg_schematic_fallback"
-    },
-    "schematicType": "cylinder-iso",
-    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
-    "publicationStatus": "published",
-    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
-    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
-    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
-    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
-    "reviewedOn": "2026-12-23"
   },
   {
     "catalogRowId": 10,
@@ -12957,220 +13579,6 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
-  },
-  {
-    "catalogRowId": 25,
-    "id": "festo-dsbc-32-200-ppva-n3",
-    "sku": "FESTO-DSBC-32-200-PPVA-N3",
-    "code": "DSBC-32-200-PPVA-N3",
-    "suggestedSiteSku": "FESTO-DSBC-32-200-PPVA-N3",
-    "manufacturerId": "festo",
-    "manufacturer": "Festo SE & Co. KG",
-    "manufacturerAttribution": "Festo SE & Co. KG",
-    "brand": "Festo",
-    "brandDisplay": "Festo",
-    "brandFa": "فستو (Festo)",
-    "isLegacyBrand": false,
-    "legacyFlagTextFa": "خیر",
-    "categoryId": "pneumatic-cylinders",
-    "category": "cylinders",
-    "categoryTitleFa": "جک و سیلندر پنوماتیک",
-    "subCategoryId": "pneumatic-cylinders-iso-15552",
-    "subCategory": "جک استاندارد ISO 15552",
-    "familyId": "festo-dsbc",
-    "family": "DSBC",
-    "modelCode": "DSBC-32-200-PPVA-N3",
-    "articleNumber": "1376429",
-    "titleFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
-    "nameFa": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
-    "titleEn": "Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA",
-    "nameEn": "Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA",
-    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
-    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 32 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applications": [
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552",
-      "سری DSBC"
-    ],
-    "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
-    "voltage": "",
-    "valveConfiguration": "جک استاندارد ISO 15552",
-    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
-    "boreStrokeSpec": "قطر 32 mm × کورس 200 mm (پنوماتیک قابل تنظیم PPV)",
-    "supportedBores": [
-      "32 mm"
-    ],
-    "accessoryType": "جک استاندارد ISO 15552",
-    "flowRate": "G1/8",
-    "standards": [
-      "ISO 15552"
-    ],
-    "technicalAttributes": {
-      "boreMm": 32,
-      "strokeMm": 200,
-      "rodDiameterMm": 12,
-      "portSize": "G1/8",
-      "tubeOdMm": null,
-      "valveFunction": null,
-      "coilVoltage": null,
-      "cushioning": "پنوماتیک قابل تنظیم PPV",
-      "actuationType": "دوطرفه / Double-acting",
-      "standards": [
-        "ISO 15552"
-      ],
-      "packQuantity": null,
-      "packQuantityCaveatFa": null,
-      "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
-    },
-    "specs": [
-      {
-        "label": "برند و انتساب سازنده",
-        "value": "Festo (Festo SE & Co. KG)"
-      },
-      {
-        "label": "خانواده / سری فنی",
-        "value": "DSBC"
-      },
-      {
-        "label": "کد دقیق مدل سازنده",
-        "value": "DSBC-32-200-PPVA-N3"
-      },
-      {
-        "label": "شماره سفارش سازنده (Article No.)",
-        "value": "1376429"
-      },
-      {
-        "label": "قطر پیستون (Bore)",
-        "value": "32 mm"
-      },
-      {
-        "label": "کورس حرکتی (Stroke)",
-        "value": "200 mm"
-      },
-      {
-        "label": "قطر شفت استاندارد (Rod Ø)",
-        "value": "12 mm"
-      },
-      {
-        "label": "سایز رزوه / پورت",
-        "value": "G1/8"
-      },
-      {
-        "label": "نوع ضربه‌گیر (Cushioning)",
-        "value": "پنوماتیک قابل تنظیم PPV"
-      },
-      {
-        "label": "نوع عملکرد (Actuation)",
-        "value": "دوطرفه / Double-acting"
-      },
-      {
-        "label": "استاندارد مرجع",
-        "value": "ISO 15552"
-      },
-      {
-        "label": "یادداشت فنی و اعتبار داده",
-        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
-      }
-    ],
-    "keywords": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 32",
-      "کورس 200",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
-      "Festo",
-      "DSBC-32-200-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "aliases": [
-      "DSBC-32-200-PPVA-N3",
-      "DSBC32200PPVAN3",
-      "DSBC 32 200 PPVA N3",
-      "DSBC_32_200_PPVA_N3",
-      "Festo DSBC-32-200-PPVA-N3",
-      "festo DSBC-32-200-PPVA-N3",
-      "Festo DSBC 32x200 PPVA",
-      "FESTO-DSBC-32-200-PPVA-N3",
-      "1376429"
-    ],
-    "synonyms": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 32",
-      "کورس 200",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)",
-      "Festo",
-      "DSBC-32-200-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "equivalentTo": [
-      "DSBC-32-200-PPVA-N3",
-      "DSBC32200PPVAN3",
-      "DSBC 32 200 PPVA N3",
-      "DSBC_32_200_PPVA_N3",
-      "Festo DSBC-32-200-PPVA-N3",
-      "festo DSBC-32-200-PPVA-N3",
-      "Festo DSBC 32x200 PPVA",
-      "FESTO-DSBC-32-200-PPVA-N3",
-      "1376429",
-      "سری JPC-DNC (سایز 32×200 mm)",
-      "JPC-DNC-63-200-PPV-A"
-    ],
-    "equivalentCodes": [
-      "سری JPC-DNC (سایز 32×200 mm)"
-    ],
-    "jpcAlternativeId": "jpc-dnc-63-200",
-    "jpcAlternativeCode": "سری JPC-DNC (سایز 32×200 mm)",
-    "crossReferences": [
-      {
-        "targetSku": "JPC-DNC-63-200-PPV-A",
-        "targetId": "jpc-dnc-63-200",
-        "targetModel": "سری JPC-DNC (سایز 32×200 mm)",
-        "targetBrand": "JPC",
-        "tier": "functionally_similar",
-        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 32 mm و کورس 200 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
-      }
-    ],
-    "seo": {
-      "seoTitle": "جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA) | DSBC-32-200-PPVA-N3 | JPC Iran",
-      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 32 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
-      "urlSlug": "/product/festo-dsbc-32-200-ppva-n3/",
-      "indexable": true
-    },
-    "commercial": {
-      "quotationState": "استعلام قیمت",
-      "availabilityTextFa": "نیازمند تأیید JPC",
-      "price": null,
-      "currency": null
-    },
-    "availabilityStatus": "inquiry",
-    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
-    "quotationState": "استعلام قیمت",
-    "media": {
-      "hasProductPhoto": false,
-      "imageUrl": null,
-      "fallbackSchematicType": "cylinder-iso",
-      "imageStatus": "svg_schematic_fallback"
-    },
-    "schematicType": "cylinder-iso",
-    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
-    "publicationStatus": "published",
-    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
-    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
-    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
-    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
-    "reviewedOn": "2026-12-26"
   },
   {
     "catalogRowId": 26,
@@ -20019,220 +20427,6 @@ const PRODUCTS_DATA = [
     "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
     "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
     "reviewedOn": "2026-11-22"
-  },
-  {
-    "catalogRowId": 61,
-    "id": "festo-dsbc-40-200-ppva-n3",
-    "sku": "FESTO-DSBC-40-200-PPVA-N3",
-    "code": "DSBC-40-200-PPVA-N3",
-    "suggestedSiteSku": "FESTO-DSBC-40-200-PPVA-N3",
-    "manufacturerId": "festo",
-    "manufacturer": "Festo SE & Co. KG",
-    "manufacturerAttribution": "Festo SE & Co. KG",
-    "brand": "Festo",
-    "brandDisplay": "Festo",
-    "brandFa": "فستو (Festo)",
-    "isLegacyBrand": false,
-    "legacyFlagTextFa": "خیر",
-    "categoryId": "pneumatic-cylinders",
-    "category": "cylinders",
-    "categoryTitleFa": "جک و سیلندر پنوماتیک",
-    "subCategoryId": "pneumatic-cylinders-iso-15552",
-    "subCategory": "جک استاندارد ISO 15552",
-    "familyId": "festo-dsbc",
-    "family": "DSBC",
-    "modelCode": "DSBC-40-200-PPVA-N3",
-    "articleNumber": "1376663",
-    "titleFa": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
-    "nameFa": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
-    "titleEn": "Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA",
-    "nameEn": "Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA",
-    "shortDescriptionFa": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 40 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV.",
-    "descriptionFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 40 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applicationsFa": "جک پنوماتیک Festo سری DSBC، عملکرد دوطرفه، مطابق خانواده استاندارد ISO 15552، قطر پیستون 40 mm، کورس حرکتی 200 mm و ضربه‌گیر دو انتها از نوع پنوماتیک قابل تنظیم PPV. امکان تشخیص موقعیت با سنسور مناسب وجود دارد. برای انتخاب نهایی، نیروی موردنیاز، فشار کاری، نوع اتصال، فضای نصب، سنسور و مشخصات کامل مدل بررسی شوند.",
-    "applications": [
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552",
-      "سری DSBC"
-    ],
-    "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
-    "voltage": "",
-    "valveConfiguration": "جک استاندارد ISO 15552",
-    "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
-    "boreStrokeSpec": "قطر 40 mm × کورس 200 mm (پنوماتیک قابل تنظیم PPV)",
-    "supportedBores": [
-      "40 mm"
-    ],
-    "accessoryType": "جک استاندارد ISO 15552",
-    "flowRate": "G1/4",
-    "standards": [
-      "ISO 15552"
-    ],
-    "technicalAttributes": {
-      "boreMm": 40,
-      "strokeMm": 200,
-      "rodDiameterMm": 16,
-      "portSize": "G1/4",
-      "tubeOdMm": null,
-      "valveFunction": null,
-      "coilVoltage": null,
-      "cushioning": "پنوماتیک قابل تنظیم PPV",
-      "actuationType": "دوطرفه / Double-acting",
-      "standards": [
-        "ISO 15552"
-      ],
-      "packQuantity": null,
-      "packQuantityCaveatFa": null,
-      "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
-    },
-    "specs": [
-      {
-        "label": "برند و انتساب سازنده",
-        "value": "Festo (Festo SE & Co. KG)"
-      },
-      {
-        "label": "خانواده / سری فنی",
-        "value": "DSBC"
-      },
-      {
-        "label": "کد دقیق مدل سازنده",
-        "value": "DSBC-40-200-PPVA-N3"
-      },
-      {
-        "label": "شماره سفارش سازنده (Article No.)",
-        "value": "1376663"
-      },
-      {
-        "label": "قطر پیستون (Bore)",
-        "value": "40 mm"
-      },
-      {
-        "label": "کورس حرکتی (Stroke)",
-        "value": "200 mm"
-      },
-      {
-        "label": "قطر شفت استاندارد (Rod Ø)",
-        "value": "16 mm"
-      },
-      {
-        "label": "سایز رزوه / پورت",
-        "value": "G1/4"
-      },
-      {
-        "label": "نوع ضربه‌گیر (Cushioning)",
-        "value": "پنوماتیک قابل تنظیم PPV"
-      },
-      {
-        "label": "نوع عملکرد (Actuation)",
-        "value": "دوطرفه / Double-acting"
-      },
-      {
-        "label": "استاندارد مرجع",
-        "value": "ISO 15552"
-      },
-      {
-        "label": "یادداشت فنی و اعتبار داده",
-        "value": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند."
-      }
-    ],
-    "keywords": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 40",
-      "کورس 200",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
-      "Festo",
-      "DSBC-40-200-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "aliases": [
-      "DSBC-40-200-PPVA-N3",
-      "DSBC40200PPVAN3",
-      "DSBC 40 200 PPVA N3",
-      "DSBC_40_200_PPVA_N3",
-      "Festo DSBC-40-200-PPVA-N3",
-      "festo DSBC-40-200-PPVA-N3",
-      "Festo DSBC 40x200 PPVA",
-      "FESTO-DSBC-40-200-PPVA-N3",
-      "1376663"
-    ],
-    "synonyms": [
-      "جک فستو",
-      "سیلندر فستو",
-      "جک دوطرفه",
-      "جک ISO15552",
-      "جک قطر 40",
-      "کورس 200",
-      "PPVA",
-      "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)",
-      "Festo",
-      "DSBC-40-200-PPVA-N3",
-      "جک و سیلندر پنوماتیک",
-      "جک استاندارد ISO 15552"
-    ],
-    "equivalentTo": [
-      "DSBC-40-200-PPVA-N3",
-      "DSBC40200PPVAN3",
-      "DSBC 40 200 PPVA N3",
-      "DSBC_40_200_PPVA_N3",
-      "Festo DSBC-40-200-PPVA-N3",
-      "festo DSBC-40-200-PPVA-N3",
-      "Festo DSBC 40x200 PPVA",
-      "FESTO-DSBC-40-200-PPVA-N3",
-      "1376663",
-      "سری JPC-DNC (سایز 40×200 mm)",
-      "JPC-DNC-63-200-PPV-A"
-    ],
-    "equivalentCodes": [
-      "سری JPC-DNC (سایز 40×200 mm)"
-    ],
-    "jpcAlternativeId": "jpc-dnc-63-200",
-    "jpcAlternativeCode": "سری JPC-DNC (سایز 40×200 mm)",
-    "crossReferences": [
-      {
-        "targetSku": "JPC-DNC-63-200-PPV-A",
-        "targetId": "jpc-dnc-63-200",
-        "targetModel": "سری JPC-DNC (سایز 40×200 mm)",
-        "targetBrand": "JPC",
-        "tier": "functionally_similar",
-        "engineeringNoteFa": "خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر 40 mm و کورس 200 mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود."
-      }
-    ],
-    "seo": {
-      "seoTitle": "جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA) | DSBC-40-200-PPVA-N3 | JPC Iran",
-      "metaDescription": "سیلندر پنوماتیک استاندارد فستو DSBC قطر 40 mm و کورس 200 mm؛ ضربه‌گیر پنوماتیک قابل تنظیم PPV. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
-      "urlSlug": "/product/festo-dsbc-40-200-ppva-n3/",
-      "indexable": true
-    },
-    "commercial": {
-      "quotationState": "استعلام قیمت",
-      "availabilityTextFa": "نیازمند تأیید JPC",
-      "price": null,
-      "currency": null
-    },
-    "availabilityStatus": "inquiry",
-    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
-    "quotationState": "استعلام قیمت",
-    "media": {
-      "hasProductPhoto": false,
-      "imageUrl": null,
-      "fallbackSchematicType": "cylinder-iso",
-      "imageStatus": "svg_schematic_fallback"
-    },
-    "schematicType": "cylinder-iso",
-    "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
-    "publicationStatus": "published",
-    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
-    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
-    "sourceUrl": "https://www.festo.com/media/catalog/204310_documentation.pdf",
-    "caveatsFa": "مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
-    "reviewedOn": "2026-12-26"
   },
   {
     "catalogRowId": 62,
@@ -69360,200 +69554,6 @@ const PRODUCTS_DATA = [
     "reviewedOn": "2026-11-22"
   },
   {
-    "catalogRowId": 304,
-    "id": "festo-qs-6-100",
-    "sku": "FESTO-QS-6-100",
-    "code": "QS-6-100",
-    "suggestedSiteSku": "FESTO-QS-6-100",
-    "manufacturerId": "festo",
-    "manufacturer": "Festo SE & Co. KG",
-    "manufacturerAttribution": "Festo SE & Co. KG",
-    "brand": "Festo",
-    "brandDisplay": "Festo",
-    "brandFa": "فستو (Festo)",
-    "isLegacyBrand": false,
-    "legacyFlagTextFa": "خیر",
-    "categoryId": "pneumatic-fittings",
-    "category": "frl-accessories",
-    "categoryTitleFa": "اتصالات و رابط‌های پنوماتیک",
-    "subCategoryId": "pneumatic-fittings",
-    "subCategory": "رابط مستقیم دوطرفه شیلنگ",
-    "familyId": "festo-qs",
-    "family": "QS",
-    "modelCode": "QS-6-100",
-    "articleNumber": "130687",
-    "titleFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
-    "nameFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
-    "titleEn": "Festo Straight push-in connector QS-6-100",
-    "nameEn": "Festo Straight push-in connector QS-6-100",
-    "shortDescriptionFa": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، سری QS؛ سایز اتصال 6 میلی‌متر.",
-    "descriptionFa": "اتصال مستقیم دو سر برای شیلنگ پنوماتیک از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QS-6-100. اندازه شیلنگ/اتصال 6 میلی‌متر. بسته‌بندی 100 عددی طبق کاتالوگ. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال مستقیم دو سر برای شیلنگ پنوماتیک از خانواده اتصالات فشاری Festo QS، کد سفارش سازنده QS-6-100. اندازه شیلنگ/اتصال 6 میلی‌متر. بسته‌بندی 100 عددی طبق کاتالوگ. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applications": [
-      "اتصالات و رابط‌های پنوماتیک",
-      "رابط مستقیم دوطرفه شیلنگ",
-      "سری QS"
-    ],
-    "portSize": "متریک / فشاری",
-    "pressureRange": "-0.95 – 14 bar",
-    "voltage": "",
-    "valveConfiguration": "رابط مستقیم دوطرفه شیلنگ",
-    "cylinderType": "رابط مستقیم دوطرفه شیلنگ (مطابق کاتالوگ سازنده)",
-    "boreStrokeSpec": "رابط مستقیم دوطرفه شیلنگ",
-    "supportedBores": [],
-    "accessoryType": "رابط مستقیم دوطرفه شیلنگ (شیلنگ 6 mm)",
-    "flowRate": "شیلنگ 6 mm",
-    "standards": [
-      "مطابق کاتالوگ سازنده"
-    ],
-    "technicalAttributes": {
-      "boreMm": null,
-      "strokeMm": null,
-      "rodDiameterMm": null,
-      "portSize": "متریک / فشاری",
-      "tubeOdMm": "6",
-      "valveFunction": null,
-      "coilVoltage": null,
-      "cushioning": null,
-      "actuationType": null,
-      "standards": [
-        "مطابق کاتالوگ سازنده"
-      ],
-      "packQuantity": 100,
-      "packQuantityCaveatFa": "تعداد در هر بسته (Pack Quantity) باید پیش از ثبت سفارش با کد دقیق بسته‌بندی سازنده تأیید شود.",
-      "flowRateLMin": null,
-      "pressureRange": "-0.95 – 14 bar"
-    },
-    "specs": [
-      {
-        "label": "برند و انتساب سازنده",
-        "value": "Festo (Festo SE & Co. KG)"
-      },
-      {
-        "label": "خانواده / سری فنی",
-        "value": "QS"
-      },
-      {
-        "label": "کد دقیق مدل سازنده",
-        "value": "QS-6-100"
-      },
-      {
-        "label": "شماره سفارش سازنده (Article No.)",
-        "value": "130687"
-      },
-      {
-        "label": "سایز رزوه / پورت",
-        "value": "متریک / فشاری"
-      },
-      {
-        "label": "قطر شیلنگ / اتصال",
-        "value": "6 mm"
-      },
-      {
-        "label": "استاندارد مرجع",
-        "value": "مطابق کاتالوگ سازنده"
-      },
-      {
-        "label": "یادداشت فنی و اعتبار داده",
-        "value": "شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد."
-      }
-    ],
-    "keywords": [
-      "فیتینگ فستو",
-      "اتصالات شیلنگ باد",
-      "کوپلینگ پنوماتیک",
-      "رابط شیلنگ",
-      "اتصالات فشاری",
-      "سری QS",
-      "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
-      "Festo",
-      "QS-6-100",
-      "اتصالات و رابط‌های پنوماتیک",
-      "رابط مستقیم دوطرفه شیلنگ"
-    ],
-    "aliases": [
-      "QS-6-100",
-      "QS6100",
-      "QS 6 100",
-      "QS_6_100",
-      "Festo QS-6-100",
-      "festo QS-6-100",
-      "QS 6mm push in fitting",
-      "FESTO-QS-6-100",
-      "130687"
-    ],
-    "synonyms": [
-      "فیتینگ فستو",
-      "اتصالات شیلنگ باد",
-      "کوپلینگ پنوماتیک",
-      "رابط شیلنگ",
-      "اتصالات فشاری",
-      "سری QS",
-      "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100",
-      "Festo",
-      "QS-6-100",
-      "اتصالات و رابط‌های پنوماتیک",
-      "رابط مستقیم دوطرفه شیلنگ"
-    ],
-    "equivalentTo": [
-      "QS-6-100",
-      "QS6100",
-      "QS 6 100",
-      "QS_6_100",
-      "Festo QS-6-100",
-      "festo QS-6-100",
-      "QS 6mm push in fitting",
-      "FESTO-QS-6-100",
-      "130687",
-      "سری اتصالات فشاری JPC (PC / PL / PU)",
-      "JPC-HVFF-ASC-SET"
-    ],
-    "equivalentCodes": [
-      "سری اتصالات فشاری JPC (PC / PL / PU)"
-    ],
-    "jpcAlternativeId": "jpc-asc-flow-fitting",
-    "jpcAlternativeCode": "سری اتصالات فشاری JPC (PC / PL / PU)",
-    "crossReferences": [
-      {
-        "targetSku": "JPC-HVFF-ASC-SET",
-        "targetId": "jpc-asc-flow-fitting",
-        "targetModel": "سری اتصالات فشاری JPC (PC / PL / PU)",
-        "targetBrand": "JPC",
-        "tier": "functionally_similar",
-        "engineeringNoteFa": "امکان تأمین اتصالات فشاری برنجی آبکاری نیکل JPC در سایز شیلنگ و رزوه متناظر؛ فشار و دمای کاری مدار پیش از جایگزینی کنترل شود."
-      }
-    ],
-    "seo": {
-      "seoTitle": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | QS-6-100 | JPC Iran",
-      "metaDescription": "رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، سری QS؛ سایز اتصال 6 میلی‌متر. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
-      "urlSlug": "/product/festo-qs-6-100/",
-      "indexable": true
-    },
-    "commercial": {
-      "quotationState": "استعلام قیمت",
-      "availabilityTextFa": "نیازمند تأیید JPC",
-      "price": null,
-      "currency": null
-    },
-    "availabilityStatus": "inquiry",
-    "availabilityFa": "تأمین و معادل‌یابی · استعلام موجودی",
-    "quotationState": "استعلام قیمت",
-    "media": {
-      "hasProductPhoto": false,
-      "imageUrl": null,
-      "fallbackSchematicType": "fittings-flow",
-      "imageStatus": "svg_schematic_fallback"
-    },
-    "schematicType": "fittings-flow",
-    "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
-    "publicationStatus": "published",
-    "verificationStatus": "manufacturer_catalog_verified_pending_final_qa",
-    "verificationStatusFa": "در کاتالوگ سازنده؛ کنترل فنی قبل از انتشار",
-    "sourceUrl": "https://www.festo.com/media/catalog/204942_documentation.pdf",
-    "caveatsFa": "شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.",
-    "reviewedOn": "2026-12-23"
-  },
-  {
     "catalogRowId": 306,
     "id": "festo-qs-8-50",
     "sku": "FESTO-QS-8-50",
@@ -75177,14 +75177,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/8-4-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/8-4-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/8-4-B، سری QS؛ سایز اتصال 4 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -75200,7 +75200,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "4",
       "valveFunction": null,
       "coilVoltage": null,
@@ -75229,7 +75229,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -75365,14 +75365,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/8-6-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/8-6-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/8-6-B، سری QS؛ سایز اتصال 6 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -75388,7 +75388,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "6",
       "valveFunction": null,
       "coilVoltage": null,
@@ -75417,7 +75417,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -75553,14 +75553,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/8-8-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/8-8-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/8-8-B، سری QS؛ سایز اتصال 8 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه 1/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -75576,7 +75576,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "8",
       "valveFunction": null,
       "coilVoltage": null,
@@ -75605,7 +75605,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -75741,14 +75741,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/4-4-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/4-4-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/4-4-B، سری QS؛ سایز اتصال 4 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-4-B. اندازه شیلنگ/اتصال 4 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -75764,7 +75764,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "4",
       "valveFunction": null,
       "coilVoltage": null,
@@ -75793,7 +75793,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -75929,14 +75929,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/4-6-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/4-6-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/4-6-B، سری QS؛ سایز اتصال 6 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -75952,7 +75952,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "6",
       "valveFunction": null,
       "coilVoltage": null,
@@ -75981,7 +75981,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -76117,14 +76117,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/4-10-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/4-10-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/4-10-B، سری QS؛ سایز اتصال 10 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه 1/4 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/4-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -76140,7 +76140,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "10",
       "valveFunction": null,
       "coilVoltage": null,
@@ -76169,7 +76169,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/4 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -76305,14 +76305,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-3/8-6-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-3/8-6-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-3/8-6-B، سری QS؛ سایز اتصال 6 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-6-B. اندازه شیلنگ/اتصال 6 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -76328,7 +76328,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "6",
       "valveFunction": null,
       "coilVoltage": null,
@@ -76357,7 +76357,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -76493,14 +76493,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-3/8-8-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-3/8-8-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-3/8-8-B، سری QS؛ سایز اتصال 8 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-8-B. اندازه شیلنگ/اتصال 8 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -76516,7 +76516,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "8",
       "valveFunction": null,
       "coilVoltage": null,
@@ -76545,7 +76545,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -76681,14 +76681,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-3/8-10-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-3/8-10-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-3/8-10-B، سری QS؛ سایز اتصال 10 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-10-B. اندازه شیلنگ/اتصال 10 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -76704,7 +76704,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "10",
       "valveFunction": null,
       "coilVoltage": null,
@@ -76733,7 +76733,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -76869,14 +76869,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-3/8-12-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-3/8-12-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-3/8-12-B، سری QS؛ سایز اتصال 12 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه 3/8 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-3/8-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -76892,7 +76892,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "12",
       "valveFunction": null,
       "coilVoltage": null,
@@ -76921,7 +76921,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "3/8 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G3/8 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -77057,14 +77057,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/2-12-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/2-12-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/2-12-B، سری QS؛ سایز اتصال 12 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه 1/2 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه 1/2 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-12-B. اندازه شیلنگ/اتصال 12 mm. رزوه G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -77080,7 +77080,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "12",
       "valveFunction": null,
       "coilVoltage": null,
@@ -77109,7 +77109,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -77245,14 +77245,14 @@ const PRODUCTS_DATA = [
     "titleEn": "Festo QSSF bulkhead fitting QSSF-1/2-16-B",
     "nameEn": "Festo QSSF bulkhead fitting QSSF-1/2-16-B",
     "shortDescriptionFa": "رابط پنلی رزوه‌دار فستو مدل QSSF-1/2-16-B، سری QS؛ سایز اتصال 16 mm.",
-    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-16-B. اندازه شیلنگ/اتصال 16 mm. رزوه 1/2 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
-    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-16-B. اندازه شیلنگ/اتصال 16 mm. رزوه 1/2 (نیازمند تأیید نوع رزوه و نر/ماده). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "descriptionFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-16-B. اندازه شیلنگ/اتصال 16 mm. رزوه G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
+    "applicationsFa": "اتصال پنلی/رزوه‌ای با سایز رزوه درج‌شده در کد از خانواده اتصالات فشاری Festo QS، کد مدل سازنده QSSF-1/2-16-B. اندازه شیلنگ/اتصال 16 mm. رزوه G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead). تعداد بسته‌بندی این ردیف باید با SKU تأیید شود. برای انتخاب نهایی باید سازگاری قطر خارجی شیلنگ، جنس شیلنگ، رزوه، فشار مجاز و دمای سیال با داده فنی همین نسخه کنترل شود.",
     "applications": [
       "اتصالات و رابط‌های پنوماتیک",
       "رابط پنلی رزوه‌دار سری QSSF",
       "سری QSSF"
     ],
-    "portSize": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)",
+    "portSize": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
     "pressureRange": "-0.95 – 14 bar",
     "voltage": "",
     "valveConfiguration": "رابط پنلی رزوه‌دار سری QSSF",
@@ -77268,7 +77268,7 @@ const PRODUCTS_DATA = [
       "boreMm": null,
       "strokeMm": null,
       "rodDiameterMm": null,
-      "portSize": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)",
+      "portSize": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)",
       "tubeOdMm": "16",
       "valveFunction": null,
       "coilVoltage": null,
@@ -77297,7 +77297,7 @@ const PRODUCTS_DATA = [
       },
       {
         "label": "سایز رزوه / پورت",
-        "value": "1/2 (نیازمند تأیید نوع رزوه و نر/ماده)"
+        "value": "G1/2 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)"
       },
       {
         "label": "قطر شیلنگ / اتصال",
@@ -86976,7 +86976,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V61B413A-A313JH | V61B413A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B413A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b413a-a313jh/",
       "indexable": false
     },
@@ -87175,7 +87175,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V61B413A-A213JB | V61B413A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B413A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b413a-a213jb/",
       "indexable": false
     },
@@ -87374,7 +87374,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V61B413A-A313JB | V61B413A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B413A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b413a-a313jb/",
       "indexable": false
     },
@@ -87573,7 +87573,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V61B413A-A218JB | V61B413A-A218JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 3/2 NC، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B413A-A218JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b413a-a218jb/",
       "indexable": false
     },
@@ -87760,7 +87760,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A213JH | V60A513A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a213jh/",
       "indexable": false
     },
@@ -87947,7 +87947,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A213L7 | V60A513A-A213L7 | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A213L7، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a213l7/",
       "indexable": false
     },
@@ -88134,7 +88134,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A213L8 | V60A513A-A213L8 | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A213L8، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a213l8/",
       "indexable": false
     },
@@ -88321,7 +88321,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A313JB | V60A513A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a313jb/",
       "indexable": false
     },
@@ -88508,7 +88508,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A513A-A313JH | V60A513A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A513A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a513a-a313jh/",
       "indexable": false
     },
@@ -88707,7 +88707,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B513A-A313JB | V61B513A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B513A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b513a-a313jb/",
       "indexable": false
     },
@@ -88906,7 +88906,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B513A-A313JH | V61B513A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B513A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b513a-a313jh/",
       "indexable": false
     },
@@ -89093,7 +89093,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V63D513A-A213JH | V63D513A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V63، آرایش 5/2، پورت G1/2 و دبی اسمی 4500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V63، آرایش 5/2، پورت G1/2 و دبی اسمی 4500 لیتر/دقیقه — مدل V63D513A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v63d513a-a213jh/",
       "indexable": false
     },
@@ -89280,7 +89280,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A517A-A213JB | V60A517A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A517A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a517a-a213jb/",
       "indexable": false
     },
@@ -89479,7 +89479,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B517A-A213JB | V61B517A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B517A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b517a-a213jb/",
       "indexable": false
     },
@@ -89678,7 +89678,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V60A411A-A313JB | V60A411A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 3/2 NC، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 3/2 NC، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A411A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a411a-a313jb/",
       "indexable": false
     },
@@ -89877,7 +89877,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 3/2 NC مدل V60A411A-A313JH | V60A411A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 3/2 NC، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 3/2 NC، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A411A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a411a-a313jh/",
       "indexable": false
     },
@@ -90076,7 +90076,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 2×3/2 NO مدل V60AB11A-A213JB | V60AB11A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 2×3/2 NO، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 2×3/2 NO، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه — مدل V60AB11A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60ab11a-a213jb/",
       "indexable": false
     },
@@ -90275,7 +90275,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 2×3/2 NO مدل V60AB11A-A213JH | V60AB11A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 2×3/2 NO، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 2×3/2 NO، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه — مدل V60AB11A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60ab11a-a213jh/",
       "indexable": false
     },
@@ -90462,7 +90462,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A511A-A313JB | V60A511A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A511A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a511a-a313jb/",
       "indexable": false
     },
@@ -90649,7 +90649,7 @@ const PRODUCTS_DATA = [
     "crossReferences": [],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V60A511A-A313JH | V60A511A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/2، پورت G1/8 و دبی اسمی 750 لیتر/دقیقه — مدل V60A511A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a511a-a313jh/",
       "indexable": false
     },
@@ -90848,7 +90848,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B511A-A313JH | V61B511A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B511A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b511a-a313jh/",
       "indexable": false
     },
@@ -91047,7 +91047,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B511A-A213JB | V61B511A-A213JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B511A-A213JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b511a-a213jb/",
       "indexable": false
     },
@@ -91246,7 +91246,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B511A-A213JH | V61B511A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B511A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b511a-a213jh/",
       "indexable": false
     },
@@ -91445,7 +91445,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/2 مدل V61B511A-A313JB | V61B511A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/2، پورت G1/4 و دبی اسمی 1300 لیتر/دقیقه — مدل V61B511A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b511a-a313jb/",
       "indexable": false
     },
@@ -91644,7 +91644,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V60A611A-A313JB | V60A611A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/3 APB، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/3 APB، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه — مدل V60A611A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a611a-a313jb/",
       "indexable": false
     },
@@ -91843,7 +91843,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V60A611A-A313JH | V60A611A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/3 APB، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V60، آرایش 5/3 APB، پورت G1/8 و دبی اسمی 500 لیتر/دقیقه — مدل V60A611A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v60a611a-a313jh/",
       "indexable": false
     },
@@ -92042,7 +92042,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V61B611A-A213JH | V61B611A-A213JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه — مدل V61B611A-A213JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b611a-a213jh/",
       "indexable": false
     },
@@ -92241,7 +92241,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V61B611A-A313JB | V61B611A-A313JB | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه — مدل V61B611A-A313JB، ولتاژ بوبین 12–250 V AC/DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b611a-a313jb/",
       "indexable": false
     },
@@ -92440,7 +92440,7 @@ const PRODUCTS_DATA = [
     ],
     "seo": {
       "seoTitle": "شیر برقی نورگرن 5/3 APB مدل V61B611A-A313JH | V61B611A-A313JH | JPC Iran",
-      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
+      "metaDescription": "شیر برقی پنوماتیک نورگرن سری V61، آرایش 5/3 APB، پورت G1/4 و دبی اسمی 950 لیتر/دقیقه — مدل V61B611A-A313JH، ولتاژ بوبین 15–30 V DC. | بررسی مشخصات و ثبت درخواست استعلام در JPC Iran. موجودی و قیمت پس از تأیید اعلام می‌شود.",
       "urlSlug": "/product/norgren-v61b611a-a313jh/",
       "indexable": false
     },
@@ -95476,8 +95476,8 @@ const PRODUCTS_DATA = [
     "code": "0820055301",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055301",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -95537,7 +95537,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -95660,8 +95660,8 @@ const PRODUCTS_DATA = [
     "code": "0820055102",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055102",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -95721,7 +95721,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -95844,8 +95844,8 @@ const PRODUCTS_DATA = [
     "code": "0820055202",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055202",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -95905,7 +95905,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96028,8 +96028,8 @@ const PRODUCTS_DATA = [
     "code": "0820055302",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055302",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -96089,7 +96089,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96212,8 +96212,8 @@ const PRODUCTS_DATA = [
     "code": "0820055501",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055501",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -96273,7 +96273,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96396,8 +96396,8 @@ const PRODUCTS_DATA = [
     "code": "0820055001",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055001",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -96457,7 +96457,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96580,8 +96580,8 @@ const PRODUCTS_DATA = [
     "code": "0820055502",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-0820055502",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -96641,7 +96641,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96764,8 +96764,8 @@ const PRODUCTS_DATA = [
     "code": "R412008516",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412008516",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -96825,7 +96825,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -96944,8 +96944,8 @@ const PRODUCTS_DATA = [
     "code": "R412004346",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412004346",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97005,7 +97005,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -97124,8 +97124,8 @@ const PRODUCTS_DATA = [
     "code": "R412008517",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412008517",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97185,7 +97185,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -97304,8 +97304,8 @@ const PRODUCTS_DATA = [
     "code": "R412003488",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412003488",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97365,7 +97365,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -97484,8 +97484,8 @@ const PRODUCTS_DATA = [
     "code": "R412006761",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412006761",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97545,7 +97545,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -97664,8 +97664,8 @@ const PRODUCTS_DATA = [
     "code": "R412003486",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412003486",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97725,7 +97725,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -97844,8 +97844,8 @@ const PRODUCTS_DATA = [
     "code": "R412003487",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412003487",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -97905,7 +97905,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98024,8 +98024,8 @@ const PRODUCTS_DATA = [
     "code": "R422003118",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R422003118",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98085,7 +98085,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98204,8 +98204,8 @@ const PRODUCTS_DATA = [
     "code": "R422003186",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R422003186",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98265,7 +98265,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98384,8 +98384,8 @@ const PRODUCTS_DATA = [
     "code": "R422003188",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R422003188",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98445,7 +98445,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98564,8 +98564,8 @@ const PRODUCTS_DATA = [
     "code": "R419500454",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R419500454",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98625,7 +98625,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98744,8 +98744,8 @@ const PRODUCTS_DATA = [
     "code": "R419500455",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R419500455",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98805,7 +98805,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -98924,8 +98924,8 @@ const PRODUCTS_DATA = [
     "code": "R412005795",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005795",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -98985,7 +98985,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -99104,8 +99104,8 @@ const PRODUCTS_DATA = [
     "code": "R412005803",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005803",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -99165,7 +99165,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -99284,8 +99284,8 @@ const PRODUCTS_DATA = [
     "code": "R412005839",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005839",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -99345,7 +99345,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -99464,8 +99464,8 @@ const PRODUCTS_DATA = [
     "code": "R412005945",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005945",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -99525,7 +99525,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -99644,8 +99644,8 @@ const PRODUCTS_DATA = [
     "code": "R412005961",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005961",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -99705,7 +99705,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -99824,8 +99824,8 @@ const PRODUCTS_DATA = [
     "code": "R412005976",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005976",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -99885,7 +99885,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100004,8 +100004,8 @@ const PRODUCTS_DATA = [
     "code": "R412005950",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005950",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100065,7 +100065,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100184,8 +100184,8 @@ const PRODUCTS_DATA = [
     "code": "R412005952",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412005952",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100245,7 +100245,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100364,8 +100364,8 @@ const PRODUCTS_DATA = [
     "code": "R412006547",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412006547",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100425,7 +100425,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100544,8 +100544,8 @@ const PRODUCTS_DATA = [
     "code": "R412006626",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-R412006626",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100605,7 +100605,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100724,8 +100724,8 @@ const PRODUCTS_DATA = [
     "code": "2123210000",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-2123210000",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100785,7 +100785,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -100904,8 +100904,8 @@ const PRODUCTS_DATA = [
     "code": "2123212000",
     "suggestedSiteSku": "BOSCH-REXROTH-/-AVENTICS-2123212000",
     "manufacturerId": "bosch-rexroth",
-    "manufacturer": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
-    "manufacturerAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+    "manufacturer": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
+    "manufacturerAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
     "brand": "Bosch Rexroth",
     "brandDisplay": "Bosch Rexroth / AVENTICS",
     "brandFa": "بوش رکسروت / آونتیکس (Rexroth / AVENTICS)",
@@ -100965,7 +100965,7 @@ const PRODUCTS_DATA = [
     "specs": [
       {
         "label": "برند و انتساب سازنده",
-        "value": "Bosch Rexroth / AVENTICS (Historical Rexroth Pneumatics branding; current AVENTICS brand attribution to confirm)"
+        "value": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)"
       },
       {
         "label": "خانواده / سری فنی",
@@ -101771,7 +101771,7 @@ const PIM_CATALOG_META = {
       "code": "Bosch Rexroth",
       "name": "Bosch Rexroth / AVENTICS",
       "nameFa": "بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS)",
-      "legalAttribution": "Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)",
+      "legalAttribution": "Bosch Rexroth Pneumatics (AVENTICS / Emerson)",
       "sourcingRole": "historical_legacy_sourcing_reference",
       "isLegacy": true,
       "disclaimerFa": "نمایه تاریخی کدهای Rexroth Pneumatics / AVENTICS جهت شناسایی قطعات خطوط تولید قدیمی، تأمین جایگزین یا معادل‌یابی مهندسی؛ بدون بررسی صفحه منبع نباید به‌عنوان کالای فعال فعلی تلقی شود.",
