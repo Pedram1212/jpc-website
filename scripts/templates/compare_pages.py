@@ -14,9 +14,11 @@ Generates:
 import urllib.parse
 from .common import (
     SITE_DOMAIN,
+    build_b2b_bom_callout,
     build_base_jsonld_graph,
     esc,
     render_full_html_page,
+    rfq_trigger_attrs,
 )
 
 COMPARE_PAGES_SPEC = [
@@ -29,7 +31,7 @@ COMPARE_PAGES_SPEC = [
         "eyebrowFa": "راهنمای تطبیق مهندسی سیلندرهای استاندارد ISO 15552 / VDMA 24562",
         "oemLabel": "Festo DSBC / DSBC-D3 (ISO 15552)",
         "jpcLabel": "JPC DNC Series (ISO 15552 / 6431)",
-        "tldrViableFa": "جایگزینی مستقیم (Drop-in) زمانی امکان‌پذیر است که هر دو سیلندر دارای قطر پیستون (Bore) و کورس (Stroke) یکسان بوده و از پایه‌های نصب استاندارد ISO 15552 (مانند فلنج FNC، پایه رادیال LBG یا مفصل SNC) استفاده کنند؛ زیرا فاصله مرکز تا مرکز پیچ‌های سر و ته، قطر گژن‌پین و گام رزوه سرشفت (مثلاً M16x1.5 در قطر ۶۳ میلی‌متر) در استاندارد ISO 15552 کاملاً یکسان است.",
+        "tldrViableFa": "جایگزینی مستقیم (Drop-in) زمانی امکان‌پذیر است که هر دو سیلندر دارای قطر پیستون (Bore) و کورس (Stroke) یکسان بوده و از پایه‌های نصب استاندارد ISO 15552 (مانند فلنج FNC، پایه رادیال LBG یا مفصل SNC) استفاده کنند؛ زیرا فاصله مرکز تا مرکز پیچ‌های سر و ته، قطر گژن‌پین و گام رزوه سرشفت (مثلاً M16x1.5 در قطر ۶۳ میلی‌متر) در استاندارد ISO 15552 کاملاً یکسان است. با این حال «جایگزین مستقیم تاییدشده» فقط پس از کنترل شیار سنسور، جنس آب‌بند، محدوده دما، ابعاد نصب، ولتاژ بوبین (در صورت وجود شیر) و دبی اعلام می‌شود؛ پیش از آن، جک JPC یک «گزینه جایگزین مشروط» است.",
         "tldrMandatoryOemFa": "استفاده از کد اصلی Festo DSBC زمانی الزامی است که ماشین دارای ضربه‌گیر خودتنظیم دینامیکی PPS در سرعت‌های بسیار بالا، سنسورهای مگنتی T-Slot فابریک سری SMT-8M بدون براکت تبدیل، یا گواهینامه محیط‌های خاص (ATEX / صنایع غذایی با گریس NSF-H1) باشد.",
         "comparisonRows": [
             ("استاندارد ابعادی و نصب (Mounting Standard)", "ISO 15552 (جایگزین ISO 6431 / VDMA 24562)", "ISO 15552 / ISO 6431 / VDMA 24562", "تطابق کامل فاصله پیچ‌های کله‌گی و رزوه سرشفت"),
@@ -49,11 +51,13 @@ COMPARE_PAGES_SPEC = [
         "relatedLinks": [
             ("صفحه محصول JPC-DNC-63-200-PPV-A", "/product/jpc-dnc-63-200-ppv-a/"),
             ("صفحه محصول Festo DSBC-63-200-PPVA-N3", "/product/festo-dsbc-63-200-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-40-200-PPVA-N3 (1376663)", "/product/festo-dsbc-40-200-ppva-n3/"),
+            ("صفحه محصول Festo DSBC-32-200-PPVA-N3 (1376429)", "/product/festo-dsbc-32-200-ppva-n3/"),
             ("صفحه محصول Festo DSBC-32-100-PPVA-N3 (1376426)", "/product/festo-dsbc-32-100-ppva-n3/"),
             ("صفحه محصول Festo DSBC-32-50-PPVA-N3 (1376424)", "/product/festo-dsbc-32-50-ppva-n3/"),
-            ("ماتریس ۲۲۸ کد فنی سری Festo DSBC", "/series/festo-dsbc/"),
-            ("ماتریس ۷۲ کد فنی سری Festo DSBC-D3", "/series/festo-dsbc-d3/"),
-            ("خانواده جک استاندارد JPC DNC", "/series/jpc-dnc/"),
+            ("ماتریس ۲۲۸ کد فنی جک استاندارد فستو سری DSBC", "/series/festo-dsbc/"),
+            ("ماتریس ۷۲ کد فنی جک استاندارد فستو سری DSBC-D3", "/series/festo-dsbc-d3/"),
+            ("خانواده جک استاندارد ISO 15552 برند JPC DNC", "/series/jpc-dnc/"),
             ("کاتالوگ جک و سیلندر پنوماتیک", "/products/pneumatic-cylinders/"),
             ("صفحه برند فستو (Festo)", "/brands/festo/"),
         ],
@@ -308,7 +312,7 @@ def render_compare_hub_page() -> str:
     hub_faqs = [
         (
             "تفاوت «جایگزین مستقیم (Drop-in)»، «سازگار مشروط» و «مشابه عملکردی» در معادل‌یابی پنوماتیک چیست؟",
-            "۱) جایگزین مستقیم (Drop-in): قطعه از نظر استاندارد ابعاد نصب، فاصله پیچ‌ها، سایز رزوه، ولتاژ و فشار کاملاً منطبق است (مانند دو جک استاندارد ISO 15552 با پایه یکسان). ۲) سازگار مشروط: ابعاد اصلی نصب یکسان است اما جزئیاتی مانند شیار سنسور مگنتی (T-Slot) یا سایز سایلنسر اگزوز باید تطبیق داده شود. ۳) مشابه عملکردی: قطعه همان کار مدار (مثلاً شیر ۵/۲ با پورت G1/4) را انجام می‌دهد اما الگوی منیفولد یا ابعاد بدنه متفاوت است."
+            "۱) جایگزین مستقیم تاییدشده (Drop-in): قطعه از نظر استاندارد ابعاد نصب، فاصله پیچ‌ها، سایز رزوه، ولتاژ و فشار کاملاً منطبق است (مانند دو جک استاندارد ISO 15552 با پایه یکسان). ۲) گزینه جایگزین مشروط (سازگار مشروط): ابعاد اصلی نصب یکسان است اما جزئیاتی مانند شیار سنسور مگنتی (T-Slot)، جنس آب‌بند، محدوده دما، ولتاژ بوبین، دبی یا سایز سایلنسر اگزوز باید تطبیق داده شود. ۳) مشابه عملکردی: قطعه همان کار مدار (مثلاً شیر ۵/۲ با پورت G1/4) را انجام می‌دهد اما الگوی منیفولد یا ابعاد بدنه متفاوت است."
         ),
         (
             "چرا شرکت جلالی پنوماتیک بدون بررسی ۴ پارامتر فنی هیچ معادلی را قطعی اعلام نمی‌کند؟",
@@ -367,6 +371,12 @@ def render_compare_hub_page() -> str:
           <p style="margin-top: 0.65rem; font-size: 0.87rem; color: #475569; line-height: 1.85;">{esc(a)}</p>
         </details>"""
         for idx, (q, a) in enumerate(hub_faqs)
+    )
+
+    hub_bom_callout_html = build_b2b_bom_callout(
+        context_label="مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک (Festo، Norgren، Rexroth و JPC)",
+        product_id="jpc-dnc-63-200",
+        bom_code="FACTORY-BOM-COMPARE",
     )
 
     main_html = f"""
@@ -473,6 +483,32 @@ def render_compare_hub_page() -> str:
       </div>
     </section>
 
+{hub_bom_callout_html}
+
+    <!-- TOP SERIES & ENGINEERING GUIDES CROSS-LINKS -->
+    <section class="section" style="padding: 1rem 0;">
+      <div class="container">
+        <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.6rem);">
+          <span class="section-eyebrow">دسترسی سریع به سری‌های پرکاربرد و راهنماهای مهندسی</span>
+          <h2 style="font-size: 1.12rem; font-weight: 800; color: #10243A; margin: 0.2rem 0 0.85rem;">
+            سری‌های مرجع کاتالوگ و دانشنامه تخصصی پنوماتیک JPC
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem;">
+            <a href="/series/festo-dsbc/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس ۲۲۸ کد فنی جک استاندارد فستو (Festo DSBC) ←</a>
+            <a href="/series/jpc-dnc/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 سری جک استاندارد ISO 15552 برند JPC DNC ←</a>
+            <a href="/series/jpc-4v210/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 سری شیر برقی ۵/۲ تک‌بوبین JPC 4V210 ←</a>
+            <a href="/series/norgren-v61/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس شیرهای Norgren V61 (G1/4) ←</a>
+            <a href="/series/jpc-ac4010/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 واحد مراقبت هوا سری JPC AC4010 ←</a>
+            <a href="/series/rexroth-hf03-lg/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📋 ماتریس ۳۵ کد Bosch Rexroth / AVENTICS HF03-LG ←</a>
+            <a href="/guides/frl-air-preparation-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
+            <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
+            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای خرید جک پنوماتیک و جک استاندارد فستو ←</a>
+            <a href="/solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding: 1.25rem 0 2.5rem;">
       <div class="container">
         <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.25rem, 3vw, 1.85rem);">
@@ -495,6 +531,7 @@ def render_compare_hub_page() -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr="all",
+        load_products_data=False,
     )
 
 
@@ -589,6 +626,11 @@ def render_compare_detail_page(spec: dict) -> str:
 
     oem_wa_url = f"https://wa.me/989121305167?text={urllib.parse.quote(spec['oemWaQuery'])}"
     jpc_wa_url = f"https://wa.me/989121305167?text={urllib.parse.quote(spec['jpcWaQuery'])}"
+    detail_bom_callout_html = build_b2b_bom_callout(
+        context_label=spec["h1Fa"],
+        product_id=spec["modalProductId"],
+        bom_code=f"BOM-{slug.upper()[:24]}",
+    )
 
     main_html = f"""
     <!-- A. BREADCRUMB NAVIGATION -->
@@ -703,10 +745,10 @@ def render_compare_detail_page(spec: dict) -> str:
                 استعلام تأمین کد اصلی سازنده (OEM) در واتساپ
               </a>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-                <button type="button" class="btn btn-rfq-add btn-sm js-add-rfq-btn" data-id="{esc(spec['modalProductId'])}">
+                <button type="button" class="btn btn-rfq-add btn-sm js-add-rfq-btn" data-id="{esc(spec['modalProductId'])}"{rfq_trigger_attrs(spec['modalProductId'])}>
                   + افزودن به سبد استعلام
                 </button>
-                <button type="button" class="btn btn-outline-light btn-sm js-quote-trigger" data-id="{esc(spec['modalProductId'])}">
+                <button type="button" class="btn btn-outline-light btn-sm js-quote-trigger" data-id="{esc(spec['modalProductId'])}"{rfq_trigger_attrs(spec['modalProductId'])}>
                   فرم استعلام سریع
                 </button>
               </div>
@@ -726,6 +768,8 @@ def render_compare_detail_page(spec: dict) -> str:
         </div>
       </div>
     </section>
+
+{detail_bom_callout_html}
 
     <!-- F. TECHNICAL FAQ & RELATED ENGINEERING GUIDES -->
     <section class="section" style="padding: 1.25rem 0 2.5rem;">
@@ -767,4 +811,5 @@ def render_compare_detail_page(spec: dict) -> str:
         jsonld_str=jsonld_str,
         main_html=main_html,
         page_category_attr=spec["activeSection"],
+        load_products_data=False,
     )

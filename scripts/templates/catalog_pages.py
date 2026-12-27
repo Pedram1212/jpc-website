@@ -8,6 +8,7 @@ Multi-Level Catalog Templates:
 
 from .common import (
     SITE_DOMAIN,
+    build_b2b_bom_callout,
     build_base_jsonld_graph,
     esc,
     get_schematic_svg,
@@ -683,10 +684,46 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
         ],
     }
 
+    is_festo = brand_id == "festo"
+
+    festo_faqs = [
+        (
+            "چگونه کد فنی و شماره سفارش (Article No.) جک استاندارد فستو DSBC را پیدا و استعلام کنیم؟",
+            "در صفحه سری Festo DSBC (/series/festo-dsbc/) ماتریس ۲۲۸ کد فنی شامل قطرهای ۳۲ تا ۱۲۵ میلی‌متر، کورس ۲۰ تا ۵۰۰ میلی‌متر و شماره سفارش‌های رسمی (مانند 1376426 برای DSBC-32-100-PPVA-N3 و 1376663 برای DSBC-40-200-PPVA-N3) ثبت شده است. کافی است کد یا عکس پلاک را به واتساپ 09121305167 ارسال کنید."
+        ),
+        (
+            "آیا شرکت جلالی پنوماتیک معادل هم‌ابعاد و اقتصادی قطعات فستو را نیز تأمین می‌کند؟",
+            "بله؛ علاوه بر تأمین بازرگانی کدهای اصلی Festo، معادل‌های هم‌ابعاد استاندارد ISO 15552 در برند اختصاصی JPC (سری JPC DNC برای جک‌های DSBC/DNC، سری JPC 4V210/4V330C برای شیرهای خطی MFH، و واحد مراقبت JPC AC4010 برای سری MS) با تحویل فوری از لاله‌زار تهران عرضه می‌شوند."
+        ),
+        (
+            "تفاوت اتصالات فشاری Festo QS، QSS، QSSF و QSLV در چیست؟",
+            "سری QS رابط مستقیم دوطرفه شیلنگ به شیلنگ (مانند QS-4 و QS-8)، سری QSS رابط پنلی دیواره تابلو (مانند QSS-6)، سری QSSF رابط پنلی رزوه‌دار (مانند QSSF-1/4-8-B) و سری QSLV زانویی گردان رزوه‌ای (مانند QSLV-G1/8-6-100) است."
+        ),
+        (
+            "آیا شرکت جلالی پنوماتیک نماینده انحصاری فستو در ایران است؟",
+            "خیر؛ شرکت جلالی پنوماتیک (JPC) با شفافیت کامل به‌عنوان تأمین‌کننده بازرگانی و مرجع مهندسی معادل‌یابی قطعات Festo در لاله‌زار جنوبی تهران فعالیت می‌کند و هیچ‌گونه ادعای نمایندگی رسمی یا انحصاری از Festo SE & Co. KG ندارد."
+        ),
+    ]
+
+    extra_nodes = [item_list_ld]
+    if is_festo:
+        extra_nodes.append({
+            "@type": "FAQPage",
+            "@id": f"{canonical_url}#faq",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in festo_faqs
+            ],
+        })
+
     jsonld_str = build_base_jsonld_graph(
         canonical_url=canonical_url,
         breadcrumbs=breadcrumbs,
-        extra_nodes=[item_list_ld],
+        extra_nodes=extra_nodes,
     )
 
     role_badge_map = {
@@ -721,6 +758,90 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
 
     cards_html = "\n".join(render_product_summary_card(p, base_prefix) for p in brand_published)
 
+    festo_rich_blocks = ""
+    if is_festo:
+        festo_faqs_html = "\n".join(
+            f"""        <details class="faq-item" {'open' if idx == 0 else ''} style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem 1.15rem; margin-bottom: 0.75rem;">
+          <summary style="font-weight: 800; color: #10243A; cursor: pointer; font-size: 0.94rem;">{esc(q)}</summary>
+          <p style="margin-top: 0.65rem; font-size: 0.87rem; color: #475569; line-height: 1.85;">{esc(a)}</p>
+        </details>"""
+            for idx, (q, a) in enumerate(festo_faqs)
+        )
+        festo_bom = build_b2b_bom_callout(
+            context_label="کاتالوگ و استعلام قیمت قطعات پنوماتیک فستو (Festo — ۴۰۰ کد فنی)",
+            product_id="jpc-dnc-63-200",
+            bom_code="FESTO-400-BOM",
+        )
+        festo_rich_blocks = f"""
+    <section class="section" id="festo-quick-answer" style="padding: 1.4rem 0 0.5rem;">
+      <div class="container">
+        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-right: 4px solid #087F8C; border-radius: 12px; padding: 1.25rem 1.45rem;">
+          <span style="font-size: 0.78rem; font-weight: 800; color: #087F8C; display: block; margin-bottom: 0.35rem;">⚡ پاسخ سریع مهندسی خرید و معادل‌یابی پنوماتیک فستو (Festo) در ایران</span>
+          <p style="font-size: 0.9rem; color: #1E293B; line-height: 1.9; margin: 0 0 0.65rem;">
+            در بانک اطلاعات فنی شرکت جلالی پنوماتیک (لاله‌زار جنوبی تهران)، <strong>۴۰۰ کد فنی راستی‌آزمایی‌شده فستو (Festo)</strong> شامل <strong>۲۲۸ کد جک استاندارد ISO 15552 سری DSBC</strong>، <strong>۷۲ کد جک سه‌شیار DSBC-D3</strong> و <strong>۱۰۰ کد اتصالات سریع خانواده QS / QSS / QSSF / QSLV</strong> با شماره سفارش سازنده (Article No.) ساختاردهی شده است. همچنین برای خطوط تولید حساس به هزینه و زمان تحویل، معادل‌های مهندسی هم‌ابعاد در برند اختصاصی JPC (سری DNC، 4V و AC4010) و نورگرن (V60–V63 و BL72–BL74) همزمان در پیش‌فاکتور ارائه می‌گردد.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <a href="/series/festo-dsbc/" class="btn btn-amber btn-sm">ماتریس ۲۲۸ کد جک استاندارد فستو DSBC ←</a>
+            <a href="/guides/iso-15552-pneumatic-cylinder-guide/" class="btn btn-outline-tech btn-sm">راهنمای خرید جک ISO 15552</a>
+            <a href="/guides/pneumatic-cross-reference-guide/" class="btn btn-outline-tech btn-sm">جدول جامع معادل‌یابی فستو</a>
+            <a href="/guides/" class="btn btn-outline-tech btn-sm">مرکز راهنماهای مهندسی (/guides/)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="festo-guides-hub" style="padding: 1.15rem 0 0.25rem;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.75rem);">
+          <span class="section-eyebrow">راهنماهای تخصصی و صفحات مقایسه فستو (Festo Engineering Guides)</span>
+          <h2 style="font-size: 1.16rem; font-weight: 800; color: #10243A; margin: 0.25rem 0 0.9rem;">
+            راهنمای انتخاب، کدخوانی و معادل‌یابی سری‌های پرکاربرد فستو (DSBC، VUVG، MFH، MS و QS)
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 0.7rem;">
+            <a href="/guides/iso-15552-pneumatic-cylinder-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">📘 راهنمای خرید جک استاندارد ISO 15552 (Festo DSBC و DNC) ←</a>
+            <a href="/guides/solenoid-valve-selection-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">⚡ راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ (VUVG، VUVS، MFH) ←</a>
+            <a href="/guides/pneumatic-tubing-fittings-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">🔩 راهنمای شیلنگ PUN و اتصالات سریع Festo QS ←</a>
+            <a href="/guides/pneumatic-cross-reference-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">🔄 جدول جامع معادل‌یابی Festo ↔ SMC ↔ Norgren ↔ JPC ←</a>
+            <a href="/compare/festo-dsbc-vs-iso-15552-cylinders/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">⚖️ مقایسه فنی جک Festo DSBC با JPC DNC ←</a>
+            <a href="/compare/festo-mfh-vs-jpc-4v-solenoid-valves/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">⚖️ مقایسه شیر برقی Festo MFH با JPC 4V ←</a>
+            <a href="/compare/festo-vuvg-vs-compact-manifold-valves/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">⚖️ مقایسه شیر کامپکت Festo VUVG با منیفولدی ←</a>
+            <a href="/compare/festo-ms-vs-jpc-frl-air-preparation/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; color: #10243A; font-size: 0.84rem; font-weight: 800;">⚖️ مقایسه واحد مراقبت Festo MS با JPC AC4010 ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+{festo_bom}"""
+        festo_faq_section = f"""
+    <section class="section" id="festo-faq" style="padding: 0.5rem 0 2.5rem;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.2rem, 3vw, 1.8rem);">
+          <span class="section-eyebrow">پرسش‌های متداول خرید و معادل‌یابی فستو (Festo FAQ)</span>
+          <h2 style="font-size: 1.15rem; font-weight: 800; color: #10243A; margin: 0.25rem 0 1rem;">
+            سؤالات پرتکرار مهندسان درباره کاتالوگ و استعلام قیمت پنوماتیک فستو
+          </h2>
+{festo_faqs_html}
+        </div>
+      </div>
+    </section>"""
+    else:
+        festo_faq_section = ""
+
+    brand_h1 = (
+        "فروش و استعلام قیمت قطعات پنوماتیک فستو (Festo) | کاتالوگ ۴۰۰ کد فنی و معادل‌یابی JPC"
+        if is_festo
+        else f"کاتالوگ تجهیزات پنوماتیک {brand_meta['nameFa']} — مشخصات فنی، استعلام و معادل‌یابی"
+    )
+    brand_title_seo = (
+        "فروش و کاتالوگ پنوماتیک فستو (Festo) | ۴۰۰ کد جک DSBC و اتصالات QS + معادل‌یابی JPC"
+        if is_festo
+        else f"کاتالوگ پنوماتیک {brand_meta['nameFa']} ({len(brand_products)} کد فنی) | استعلام و معادل‌یابی JPC"
+    )
+    brand_meta_desc = (
+        "استعلام قیمت، جدول کدخوانی و معادل‌یابی ۴۰۰ کد فنی پنوماتیک فستو (Festo) شامل ۲۲۸ کد جک استاندارد ISO 15552 سری DSBC، ۷۲ کد DSBC-D3 و ۱۰۰ کد اتصالات فشاری QS در لاله‌زار تهران (جلالی پنوماتیک)."
+        if is_festo
+        else f"مشخصات فنی، سری‌های کاتالوگ و استعلام قیمت تجهیزات پنوماتیک {brand_meta['nameFa']} ({brand_meta['legalAttribution']}) در شرکت جلالی پنوماتیک لاله‌زار تهران."
+    )
+
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
@@ -744,7 +865,7 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
         </div>
 
         <h1 style="font-size: clamp(1.35rem, 3.2vw, 1.95rem); font-weight: 900; color: #10243A; margin-bottom: 0.65rem;">
-          کاتالوگ تجهیزات پنوماتیک {esc(brand_meta['nameFa'])} — مشخصات فنی، استعلام و معادل‌یابی
+          {esc(brand_h1)}
         </h1>
         <p style="font-size: 0.92rem; color: #334155; line-height: 1.9; max-width: 900px;">
           {esc(brand_meta['disclaimerFa'])} در بانک اطلاعات فنی شرکت جلالی پنوماتیک، مجموعاً <strong>{len(brand_products)} کد فنی</strong> در <strong>{len(brand_families)} خانواده محصول</strong> برای برند {esc(brand_meta['name'])} ثبت و ساختاردهی شده است.
@@ -752,7 +873,7 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
         {legacy_banner}
       </div>
     </section>
-
+{festo_rich_blocks}
     <section class="section" style="padding: 1.75rem 0 0.75rem;">
       <div class="container">
         <h2 style="font-size: 1.15rem; font-weight: 800; color: #10243A; margin-bottom: 0.9rem;">
@@ -764,7 +885,7 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
       </div>
     </section>
 
-    <section class="section" style="padding: 1.75rem 0 2.5rem;">
+    <section class="section" style="padding: 1.75rem 0 2rem;">
       <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem;">
           <div>
@@ -782,11 +903,12 @@ def render_brand_page(brand_meta: dict, all_products: list, families: list) -> s
         </div>
       </div>
     </section>
+{festo_faq_section}
 """
 
     return render_full_html_page(
-        title=f"کاتالوگ پنوماتیک {brand_meta['nameFa']} ({len(brand_products)} کد فنی) | استعلام و معادل‌یابی JPC",
-        meta_description=f"مشخصات فنی، سری‌های کاتالوگ و استعلام قیمت تجهیزات پنوماتیک {brand_meta['nameFa']} ({brand_meta['legalAttribution']}) در شرکت جلالی پنوماتیک لاله‌زار تهران.",
+        title=brand_title_seo,
+        meta_description=brand_meta_desc,
         canonical_url=canonical_url,
         base_prefix=base_prefix,
         active_section="brands",
@@ -972,10 +1094,23 @@ def render_series_page(family: dict, all_products: list) -> str:
         "mainEntity": {"@id": f"{canonical_url}#series-list"},
     }
 
+    faq_ld = {
+        "@type": "FAQPage",
+        "@id": f"{canonical_url}#faq",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": q,
+                "acceptedAnswer": {"@type": "Answer", "text": a},
+            }
+            for q, a in series_faqs
+        ],
+    }
+
     jsonld_str = build_base_jsonld_graph(
         canonical_url=canonical_url,
         breadcrumbs=breadcrumbs,
-        extra_nodes=[collection_page_ld, item_list_ld],
+        extra_nodes=[collection_page_ld, item_list_ld, faq_ld],
     )
 
     # Summarize variant ranges in this series
@@ -1059,6 +1194,44 @@ def render_series_page(family: dict, all_products: list) -> str:
         for idx, (q, a) in enumerate(series_faqs)
     )
 
+    is_festo_dsbc = fam_id == "festo-dsbc"
+    series_h1 = (
+        f"جک استاندارد فستو سری DSBC (ISO 15552) — ماتریس مقایسه و جدول {family['skuCount']} کد فنی"
+        if is_festo_dsbc
+        else f"{family['titleFa']} — ماتریس مقایسه و جدول {family['skuCount']} کد فنی"
+    )
+    series_intro = (
+        f"<strong>جک استاندارد فستو سری <span class=\"mono\" dir=\"ltr\">DSBC</span></strong> (مطابق استاندارد بین‌المللی <span class=\"mono\" dir=\"ltr\">ISO 15552</span>) پرکاربردترین سیلندر پروفیلی دوطرفه در خطوط تولید و ماشین‌آلات صنعتی است. این خانواده شامل <strong>{family['skuCount']} کد فنی و شماره سفارش رسمی (Article No.)</strong> در قطرهای پیستون 32 تا 125 میلی‌متر و کورس‌های استاندارد 20 تا 500 میلی‌متر با ضربه‌گیر قابل تنظیم (<span class=\"mono\" dir=\"ltr\">PPVA</span>) و خودتنظیم (<span class=\"mono\" dir=\"ltr\">PPSA</span>) در کاتالوگ شرکت جلالی پنوماتیک (JPC) است."
+        if is_festo_dsbc
+        else f"خانواده <strong class=\"mono\" dir=\"ltr\">{esc(family['code'])}</strong> از برند <strong>{esc(family['brand'])}</strong> شامل <strong>{family['skuCount']} واریانت و کد فنی</strong> در کاتالوگ شرکت جلالی پنوماتیک (JPC) است. در ماتریس مقایسه زیر می‌توانید کد مدل، شماره سفارش سازنده (Article No.)، قطر/پورت، کورس/ولتاژ و فشار کاری هر واریانت را مقایسه کرده و مستقیماً به سبد استعلام (RFQ) اضافه کنید."
+    )
+    dsbc_guide_section_html = ""
+    if is_festo_dsbc:
+        dsbc_guide_section_html = """
+    <section class="section" id="festo-dsbc-selection-guide" style="padding: 1rem 0 0.25rem;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.75rem);">
+          <span class="section-eyebrow">راهنمای انتخاب مهندسی · ISO 15552 / VDMA 24562</span>
+          <h2 style="font-size: 1.18rem; font-weight: 800; color: #10243A; margin: 0.25rem 0 0.75rem;">
+            راهنمای انتخاب، کدخوانی و معادل‌یابی جک استاندارد فستو (Festo DSBC)
+          </h2>
+          <p style="font-size: 0.89rem; color: #334155; line-height: 1.9; margin-bottom: 1rem;">
+            هنگام خرید یا جایگزینی <strong>جک استاندارد فستو</strong> (سری <span class="mono" dir="ltr">DSBC</span>)، سه مشخصه کلیدی شامل قطر پیستون و پورت موازی (<span class="mono" dir="ltr">G1/8</span> در Ø32، <span class="mono" dir="ltr">G1/4</span> در Ø40–50، <span class="mono" dir="ltr">G3/8</span> در Ø63–80 و <span class="mono" dir="ltr">G1/2</span> در Ø100–125)، نوع ضربه‌گیر (<span class="mono" dir="ltr">PPVA</span> قابل تنظیم دستی در برابر <span class="mono" dir="ltr">PPSA</span> خودتنظیم) و سازگاری شیار سنسور مگنتی <span class="mono" dir="ltr">T-Slot (SMT-8M)</span> تعیین‌کننده انتخاب دقیق هستند. برای بررسی تطابق ابعادی با معادل اقتصادی برند JPC می‌توانید از <a href="/compare/festo-dsbc-vs-iso-15552-cylinders/" style="color: #087F8C; font-weight: 700;">مقایسه جک استاندارد فستو DSBC با ISO 15552 (سری JPC DNC)</a> استفاده کنید.
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 0.65rem;">
+            <a href="/product/festo-dsbc-32-200-ppva-n3/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🔹 جک استاندارد فستو <span class="mono" dir="ltr">DSBC-32-200-PPVA-N3</span> (1376429) ←</a>
+            <a href="/product/festo-dsbc-40-200-ppva-n3/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🔹 جک استاندارد فستو <span class="mono" dir="ltr">DSBC-40-200-PPVA-N3</span> (1376663) ←</a>
+            <a href="/product/festo-dsbc-63-200-ppva-n3/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🔹 جک استاندارد فستو <span class="mono" dir="ltr">DSBC-63-200-PPVA-N3</span> ←</a>
+            <a href="/series/festo-dsbc-d3/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">📋 نسخه سه‌شیار <span class="mono" dir="ltr">Festo DSBC-D3</span> (۷۲ کد) ←</a>
+            <a href="/series/jpc-dnc/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🔄 معادل ISO 15552 برند <span class="mono" dir="ltr">JPC DNC</span> ←</a>
+            <a href="/guides/iso-15552-pneumatic-cylinder-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">📘 راهنمای جامع خرید جک استاندارد ISO 15552 و محاسبه نیرو ←</a>
+            <a href="/guides/pneumatic-cross-reference-guide/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🔄 جدول جامع معادل‌یابی Festo DSBC با SMC، Norgren و JPC ←</a>
+            <a href="/brands/festo/" style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.7rem 0.85rem; text-decoration: none; color: #10243A; font-size: 0.82rem; font-weight: 700;">🇩🇪 کاتالوگ ۴۰۰ کد برند فستو (Festo) ←</a>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
     main_html = f"""
     <nav aria-label="مسیر راهنما (Breadcrumb)" style="background: #F1F5F9; border-bottom: 1px solid #E1E7EE; padding: 0.75rem 0; font-size: 0.82rem;">
       <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: #475569;">
@@ -1076,10 +1249,10 @@ def render_series_page(family: dict, all_products: list) -> str:
       <div class="container">
         <span class="section-eyebrow">مرجع مهندسی خانواده محصول · {esc(family['brand'])}</span>
         <h1 style="font-size: clamp(1.35rem, 3.2vw, 1.9rem); font-weight: 900; color: #10243A; margin: 0.35rem 0 0.65rem;">
-          {esc(family['titleFa'])} — ماتریس مقایسه و جدول {family['skuCount']} کد فنی
+          {esc(series_h1)}
         </h1>
         <p style="font-size: 0.92rem; color: #334155; line-height: 1.9; max-width: 900px; margin-bottom: 1rem;">
-          خانواده <strong class="mono" dir="ltr">{esc(family['code'])}</strong> از برند <strong>{esc(family['brand'])}</strong> شامل <strong>{family['skuCount']} واریانت و کد فنی</strong> در کاتالوگ شرکت جلالی پنوماتیک (JPC) است. در ماتریس مقایسه زیر می‌توانید کد مدل، شماره سفارش سازنده (Article No.)، قطر/پورت، کورس/ولتاژ و فشار کاری هر واریانت را مقایسه کرده و مستقیماً به سبد استعلام (RFQ) اضافه کنید.
+          {series_intro}
         </p>
 
         <div style="background: #F0FDF4; border: 1px solid #BBF7D0; border-right: 4px solid #087F8C; border-radius: 12px; padding: 1.05rem 1.25rem; margin-bottom: 1.15rem;">
@@ -1112,7 +1285,7 @@ def render_series_page(family: dict, all_products: list) -> str:
         </div>
       </div>
     </section>
-
+{dsbc_guide_section_html}
     <section class="section" style="padding: 2rem 0 1.25rem;">
       <div class="container">
         <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.75rem);">
@@ -1160,19 +1333,33 @@ def render_series_page(family: dict, all_products: list) -> str:
             راهنماهای مهندسی مرتبط
           </h2>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.65rem;">
-            <a href="/pneumatic-cylinder-buying-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای انتخاب جک پنوماتیک (ISO 15552 و SC) ←</a>
-            <a href="/solenoid-valve-guide.html" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲، ۳/۲ و ۵/۳ ←</a>
+            <a href="/guides/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 800;">📚 مرکز جامع راهنماهای مهندسی و خرید (/guides/) ←</a>
+            <a href="/guides/iso-15552-pneumatic-cylinder-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">📘 راهنمای خرید جک ISO 15552 (Festo DSBC و DNC) ←</a>
+            <a href="/guides/solenoid-valve-selection-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">⚡ راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ (VUVG/MFH/4V) ←</a>
+            <a href="/guides/pneumatic-cross-reference-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🔄 جدول جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ JPC) ←</a>
             <a href="/guides/frl-air-preparation-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🌬️ مرکز جامع انتخاب واحد مراقبت هوا (FRL) ←</a>
             <a href="/guides/pneumatic-troubleshooting-guide/" style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 8px; padding: 0.75rem 0.9rem; text-decoration: none; color: #10243A; font-size: 0.83rem; font-weight: 700;">🛠️ مرکز عیبیابی مدارهای پنوماتیک و تشخیص رزوه ←</a>
           </div>
         </div>
       </div>
     </section>
+{build_b2b_bom_callout(context_label=series_h1, product_id="jpc-dnc-63-200", bom_code=f"SERIES-{family['code'].upper()}-BOM")}
 """
 
+    page_title = (
+        f"جک استاندارد فستو سری DSBC (ISO 15552) | لیست قیمت، معادل JPC و جدول {family['skuCount']} کد فنی"
+        if is_festo_dsbc
+        else f"{family['titleFa']} | ماتریس مقایسه {family['skuCount']} کد فنی و استعلام قیمت | JPC Iran"
+    )
+    page_meta_desc = (
+        f"خرید و استعلام قیمت جک استاندارد فستو سری DSBC (ISO 15552، قطر ۳۲ تا ۱۲۵ میلی‌متر، ضربه‌گیر PPVA/PPSA): جدول کامل {family['skuCount']} کد فنی و شماره سفارش + معادل اقتصادی JPC DNC از لاله‌زار تهران."
+        if is_festo_dsbc
+        else f"ماتریس مقایسه، راهنمای محاسبه و انتخاب، و استعلام قیمت {family['skuCount']} مدل از {family['titleFa']} در شرکت جلالی پنوماتیک لاله‌زار تهران."
+    )
+
     return render_full_html_page(
-        title=f"{family['titleFa']} | ماتریس مقایسه {family['skuCount']} کد فنی و استعلام قیمت | JPC Iran",
-        meta_description=f"ماتریس مقایسه، راهنمای محاسبه و انتخاب، و استعلام قیمت {family['skuCount']} مدل از {family['titleFa']} در شرکت جلالی پنوماتیک لاله‌زار تهران.",
+        title=page_title,
+        meta_description=page_meta_desc,
         canonical_url=canonical_url,
         base_prefix=base_prefix,
         active_section=family["uiCategory"],

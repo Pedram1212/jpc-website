@@ -4,34 +4,47 @@
 
 ---
 
-## 1. Verified Corporate Profile (اطلاعات رسمی شرکت جلالی پنوماتیک)
+## 1. Verified Corporate Profile & B2B RFQ Channel (اطلاعات رسمی شرکت جلالی پنوماتیک)
 
-- **Company:** شرکت جلالی پنوماتیک (JPC)
-- **Management:** با مدیریت امیر جلالی (`Amir Jalali`)
+- **Company:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)
+- **Founder & Management:** امیر جلالی (`Amir Jalali`)
 - **Address:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱
 - **Landlines:** `021-33110796` | `021-33932529`
-- **WhatsApp / Mobile:** `09121305167` (`https://wa.me/989121305167`)
+- **WhatsApp B2B RFQ / BOM Channel:** `09121305167` (`https://wa.me/989121305167`)
 - **Working Hours:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰
 - **AI Nameplate Assistant:** `https://ai.jpciran.com` (دستیار هوشمند تشخیص پلاک AI)
 - **Canonical Website:** `https://jpciran.com/`
-- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (44 published dedicated product pages + 456 draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.
+- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (46 published dedicated product pages + 454 draft technical search SKUs, price=null B2B RFQ only) | 111 canonical sitemap URLs | 6 engineering comparison pages (`/compare/`) | `/guides/` hub + 6 B2B pillar engineering guides.
 
 ---
 
-## 2. Multi-Level URL Directory Map (`/products/`, `/brands/`, `/series/`, `/compare/`, `/guides/`)
+## 2. Multi-Level URL Directory Map (`/guides/`, `/products/`, `/brands/`, `/series/`, `/compare/`)
 
 - **Main Catalog Hub:** `https://jpciran.com/products/`
-- **4 Engineering Knowledge Hubs:**
-  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`
-  - `https://jpciran.com/solenoid-valve-guide.html`
+- **Engineering Guides Pillar Hub (`/guides/` + 6 Pillar Guides):**
+  - `https://jpciran.com/guides/`
+  - `https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/`
+  - `https://jpciran.com/guides/solenoid-valve-selection-guide/`
+  - `https://jpciran.com/guides/pneumatic-tubing-fittings-guide/`
+  - `https://jpciran.com/guides/pneumatic-cross-reference-guide/`
   - `https://jpciran.com/guides/frl-air-preparation-guide/`
   - `https://jpciran.com/guides/pneumatic-troubleshooting-guide/`
+- **Legacy Root Guides:**
+  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`
+  - `https://jpciran.com/solenoid-valve-guide.html`
+  - `https://jpciran.com/festo-cross-reference.html`
+  - `https://jpciran.com/what-is-pneumatics-jpc.html`
 - **Technical Comparison & Cross-Reference Hub:** `https://jpciran.com/compare/`
   - `https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/`
   - `https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/`
   - `https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/`
   - `https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/`
   - `https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/`
+- **Verified Series-Level Cross-Reference Facts:**
+  - ISO 15552 Cylinders: Festo DSBC/DSBC-D3/DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (Airtac SC / JPC SC is Asian tie-rod standard, not ISO 15552).
+  - Directional Valves (In-Line): Festo MFH/VUVS/VUVG-L ↔ JPC 4V210/4V220/4V330C/3V210 ↔ Norgren V60/V61/V63.
+  - FRL Air Preparation: Festo MS (MS4/MS6) ↔ JPC AC4010-04-D ↔ Norgren Excelon BL72/BL73/BL74.
+  - Legacy Bosch Rexroth / AVENTICS HF03-LG verified SKUs: `0820055051`, `0820055201`, `R412003484`, `2123208000`.
 - **8 Category Directories:**
   - `https://jpciran.com/products/pneumatic-cylinders/`
   - `https://jpciran.com/products/solenoid-valves/`
@@ -80,7 +93,7 @@
 
 ---
 
-## 3. Published Flagship Product Pages Table (44 صفحه تخصصی محصول منتشرشده `/product/<slug>/`)
+## 3. Published Flagship Product Pages Table (46 صفحه تخصصی محصول منتشرشده `/product/<slug>/`)
 
 | ردیف | کد مدل سازنده | شماره سفارش (Article No.) | عنوان فارسی تجهیز | برند | پورت / اتصال | فشار کاری | آدرس صفحه تخصصی محصول (Canonical Product URL) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -95,39 +108,41 @@
 | 9 | `JPC-AC4010-04-D` | `—` | واحد مراقبت ترکیبی هوای فشرده جی پی سی مدل JPC-AC4010-04-D | **JPC** | `G1/2 (سایز G1/4 تا G1 موجود)` | `0.5 – 10 bar` | `https://jpciran.com/product/jpc-ac4010-04-d/` |
 | 10 | `JPC-HVFF-ASC-SET` | `—` | کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET | **JPC** | `M5, G1/8, G1/4, G3/8, G1/2` | `0 – 10 bar` | `https://jpciran.com/product/jpc-hvff-asc-set/` |
 | 11 | `DSBC-32-20-PPVA-N3` | `2123069` | جک پنوماتیک فستو DSBC قطر 32 کورس 20 مدل PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-20-ppva-n3/` |
-| 12 | `DSBC-32-100-PPVA-N3` | `1376426` | جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-ppva-n3/` |
-| 13 | `DSBC-32-100-PPSA-N3` | `1376471` | جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPSA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-ppsa-n3/` |
-| 14 | `DSBC-40-50-PPVA-N3` | `1376658` | جک پنوماتیک فستو DSBC قطر 40 mm کورس 50 mm (PPVA) | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-50-ppva-n3/` |
-| 15 | `DSBC-40-100-PPVA-N3` | `1376660` | جک پنوماتیک فستو DSBC قطر 40 کورس 100 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-ppva-n3/` |
-| 16 | `DSBC-40-160-PPVA-N3` | `1376662` | جک پنوماتیک فستو DSBC قطر 40 کورس 160 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-160-ppva-n3/` |
-| 17 | `DSBC-50-250-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/` |
-| 18 | `DSBC-63-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 63 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/` |
-| 19 | `DSBC-80-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 80 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-80-200-ppva-n3/` |
-| 20 | `DSBC-100-100-PPVA-N3` | `1384808` | جک پنوماتیک فستو DSBC قطر 100 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-100-100-ppva-n3/` |
-| 21 | `DSBC-125-100-PPVA-N3` | `1804960` | جک پنوماتیک فستو DSBC قطر 125 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-125-100-ppva-n3/` |
-| 22 | `DSBC-32-100-D3-PPVA-N3` | `3656519` | جک پنوماتیک فستو DSBC-D3 قطر 32 کورس 100 PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/` |
-| 23 | `DSBC-40-100-D3-PPVA-N3` | `3660623` | جک پنوماتیک فستو DSBC-D3 قطر 40 کورس 100 PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-d3-ppva-n3/` |
-| 24 | `QS-4` | `153031` | رابط مستقیم دوطرفه شیلنگ فستو QS-4 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-4/` |
-| 25 | `QS-8` | `153033` | رابط مستقیم دوطرفه شیلنگ فستو QS-8 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-8/` |
-| 26 | `QS-8-4` | `130606` | رابط کاهنده مستقیم فستو QS-8-4 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-8-4/` |
-| 27 | `QSS-6` | `153158` | رابط پنلی مستقیم فستو QSS-6 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qss-6/` |
-| 28 | `QSSF-1/4-8-B` | `—` | رابط پنلی رزوه‌دار سری QSSF فستو QSSF-1/4-8-B | **Festo** | `1/4 (thread; verify female/male)` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qssf-1-4-8-b/` |
-| 29 | `QSLV-G1/8-6-100` | `—` | زانویی رزوه‌ای سری QSLV فستو QSLV-G1/8-6-100 | **Festo** | `G1/8` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qslv-g1-8-6-100/` |
-| 30 | `V61B413A-A213JH` | `—` | شیر برقی نورگرن 3/2 NC مدل V61B413A-A213JH | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b413a-a213jh/` |
-| 31 | `V60A513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V60A513A-A213JB | **Norgren** | `G1/8` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v60a513a-a213jb/` |
-| 32 | `V61B513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V61B513A-A213JB | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b513a-a213jb/` |
-| 33 | `V61B513A-A213JH` | `—` | شیر برقی نورگرن 5/2 مدل V61B513A-A213JH | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b513a-a213jh/` |
-| 34 | `V63D513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V63D513A-A213JB | **Norgren** | `G1/2` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v63d513a-a213jb/` |
-| 35 | `V61B611A-A213JB` | `—` | شیر برقی نورگرن 5/3 APB مدل V61B611A-A213JB | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b611a-a213jb/` |
-| 36 | `BL72-201GA` | `—` | واحد مراقبت نورگرن BL72 مدل BL72-201GA | **Norgren** | `G1/4` | `0.3 – 10 bar` | `https://jpciran.com/product/norgren-bl72-201ga/` |
-| 37 | `BL74-401G` | `—` | واحد مراقبت نورگرن BL74 مدل BL74-401G | **Norgren** | `G1/2` | `0.3 – 10 bar` | `https://jpciran.com/product/norgren-bl74-401g/` |
-| 38 | `T40C2800` | `—` | سایلنسر پنوماتیک نورگرن G1/4 مدل T40C2800 | **Norgren** | `G1/4` | `0 – 10 bar` | `https://jpciran.com/product/norgren-t40c2800/` |
-| 39 | `0820055201` | `—` | شیر کنترل جهت سیستم جزیره‌ای رکسروت / آونتیکس 0820055201 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-0820055201/` |
-| 40 | `0820055051` | `—` | شیر کنترل جهت سیستم جزیره‌ای رکسروت / آونتیکس 0820055051 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-0820055051/` |
-| 41 | `R412003484` | `—` | قطعه سیستم شیر جزیره‌ای رکسروت / آونتیکس R412003484 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-r412003484/` |
-| 42 | `2123208000` | `—` | اتصال و رابط پنوماتیک رکسروت / آونتیکس 2123208000 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-2123208000/` |
-| 43 | `DSBC-32-50-PPVA-N3` | `1376424` | جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-50-ppva-n3/` |
-| 44 | `QS-6-100` | `130687` | رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-6-100/` |
+| 12 | `DSBC-32-50-PPVA-N3` | `1376424` | جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA) | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-50-ppva-n3/` |
+| 13 | `DSBC-32-100-PPVA-N3` | `1376426` | جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-ppva-n3/` |
+| 14 | `DSBC-32-100-PPSA-N3` | `1376471` | جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPSA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-ppsa-n3/` |
+| 15 | `DSBC-32-200-PPVA-N3` | `1376429` | جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA) | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-200-ppva-n3/` |
+| 16 | `DSBC-40-50-PPVA-N3` | `1376658` | جک پنوماتیک فستو DSBC قطر 40 mm کورس 50 mm (PPVA) | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-50-ppva-n3/` |
+| 17 | `DSBC-40-100-PPVA-N3` | `1376660` | جک پنوماتیک فستو DSBC قطر 40 کورس 100 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-ppva-n3/` |
+| 18 | `DSBC-40-160-PPVA-N3` | `1376662` | جک پنوماتیک فستو DSBC قطر 40 کورس 160 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-160-ppva-n3/` |
+| 19 | `DSBC-40-200-PPVA-N3` | `1376663` | جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA) | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-200-ppva-n3/` |
+| 20 | `DSBC-50-250-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/` |
+| 21 | `DSBC-63-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 63 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/` |
+| 22 | `DSBC-80-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 80 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-80-200-ppva-n3/` |
+| 23 | `DSBC-100-100-PPVA-N3` | `1384808` | جک پنوماتیک فستو DSBC قطر 100 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-100-100-ppva-n3/` |
+| 24 | `DSBC-125-100-PPVA-N3` | `1804960` | جک پنوماتیک فستو DSBC قطر 125 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-125-100-ppva-n3/` |
+| 25 | `DSBC-32-100-D3-PPVA-N3` | `3656519` | جک پنوماتیک فستو DSBC-D3 قطر 32 کورس 100 PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/` |
+| 26 | `DSBC-40-100-D3-PPVA-N3` | `3660623` | جک پنوماتیک فستو DSBC-D3 قطر 40 کورس 100 PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-d3-ppva-n3/` |
+| 27 | `QS-4` | `153031` | رابط مستقیم دوطرفه شیلنگ فستو QS-4 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-4/` |
+| 28 | `QS-6-100` | `130687` | رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-6-100/` |
+| 29 | `QS-8` | `153033` | رابط مستقیم دوطرفه شیلنگ فستو QS-8 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-8/` |
+| 30 | `QS-8-4` | `130606` | رابط کاهنده مستقیم فستو QS-8-4 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-8-4/` |
+| 31 | `QSS-6` | `153158` | رابط پنلی مستقیم فستو QSS-6 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qss-6/` |
+| 32 | `QSSF-1/4-8-B` | `—` | رابط پنلی رزوه‌دار سری QSSF فستو QSSF-1/4-8-B | **Festo** | `G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qssf-1-4-8-b/` |
+| 33 | `QSLV-G1/8-6-100` | `—` | زانویی رزوه‌ای سری QSLV فستو QSLV-G1/8-6-100 | **Festo** | `G1/8` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qslv-g1-8-6-100/` |
+| 34 | `V61B413A-A213JH` | `—` | شیر برقی نورگرن 3/2 NC مدل V61B413A-A213JH | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b413a-a213jh/` |
+| 35 | `V60A513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V60A513A-A213JB | **Norgren** | `G1/8` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v60a513a-a213jb/` |
+| 36 | `V61B513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V61B513A-A213JB | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b513a-a213jb/` |
+| 37 | `V61B513A-A213JH` | `—` | شیر برقی نورگرن 5/2 مدل V61B513A-A213JH | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b513a-a213jh/` |
+| 38 | `V63D513A-A213JB` | `—` | شیر برقی نورگرن 5/2 مدل V63D513A-A213JB | **Norgren** | `G1/2` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v63d513a-a213jb/` |
+| 39 | `V61B611A-A213JB` | `—` | شیر برقی نورگرن 5/3 APB مدل V61B611A-A213JB | **Norgren** | `G1/4` | `2 – 10 bar (بسته به مدل پایلوت)` | `https://jpciran.com/product/norgren-v61b611a-a213jb/` |
+| 40 | `BL72-201GA` | `—` | واحد مراقبت نورگرن BL72 مدل BL72-201GA | **Norgren** | `G1/4` | `0.3 – 10 bar` | `https://jpciran.com/product/norgren-bl72-201ga/` |
+| 41 | `BL74-401G` | `—` | واحد مراقبت نورگرن BL74 مدل BL74-401G | **Norgren** | `G1/2` | `0.3 – 10 bar` | `https://jpciran.com/product/norgren-bl74-401g/` |
+| 42 | `T40C2800` | `—` | سایلنسر پنوماتیک نورگرن G1/4 مدل T40C2800 | **Norgren** | `G1/4` | `0 – 10 bar` | `https://jpciran.com/product/norgren-t40c2800/` |
+| 43 | `0820055201` | `—` | شیر کنترل جهت سیستم جزیره‌ای رکسروت / آونتیکس 0820055201 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-0820055201/` |
+| 44 | `0820055051` | `—` | شیر کنترل جهت سیستم جزیره‌ای رکسروت / آونتیکس 0820055051 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-0820055051/` |
+| 45 | `R412003484` | `—` | قطعه سیستم شیر جزیره‌ای رکسروت / آونتیکس R412003484 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-r412003484/` |
+| 46 | `2123208000` | `—` | اتصال و رابط پنوماتیک رکسروت / آونتیکس 2123208000 | **Bosch Rexroth / AVENTICS** | `مطابق دیتاشیت سری` | `مطابق دیتاشیت HF03-LG` | `https://jpciran.com/product/bosch-rexroth-aventics-2123208000/` |
 
 ---
 
@@ -144,7 +159,7 @@
 - **Port Size:** `G1/4 (1/4 اینچ)`
 - **Working Pressure:** `1.5 – 8 bar`
 - **Cross-Reference / Compatible Codes:** `Festo MFH-5-1/4-B, Airtac 4V210-08, SMC SY5120-5LZD-02, Norgren V61B513A-A213JB, Mindman MVSC-220-4E1`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، شیر برقی ۵/۲ تک بوبین، قطعات پنوماتیک، 4V210، شیر برقی ۵/۲ تک بوبین جی پی سی مدل JPC-4V210-08-24DC، JPC، JPC-4V210-08-24DC، شیرهای کنترل جهت پنوماتیک، شیر برقی 5/2
 
 ### JPC-4V220-08-220AC — شیر برقی ۵/۲ دو بوبین جی پی سی مدل JPC-4V220-08-220AC
@@ -158,7 +173,7 @@
 - **Port Size:** `G1/4 (1/4 اینچ)`
 - **Working Pressure:** `1.5 – 8 bar`
 - **Cross-Reference / Compatible Codes:** `Festo JMFH-5-1/4-B, Airtac 4V220-08, SMC SY5220-5LZD-02, Norgren V61B523A-A2`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، شیر برقی ۵/۲ دو بوبین، قطعات پنوماتیک، 4V220، شیر برقی ۵/۲ دو بوبین جی پی سی مدل JPC-4V220-08-220AC، JPC، JPC-4V220-08-220AC، شیرهای کنترل جهت پنوماتیک، شیر برقی 5/2
 
 ### JPC-4V330C-10-24DC — شیر برقی ۵/۳ مرکز بسته جی پی سی مدل JPC-4V330C-10-24DC
@@ -172,7 +187,7 @@
 - **Port Size:** `G3/8 (3/8 اینچ)`
 - **Working Pressure:** `1.5 – 8 bar`
 - **Cross-Reference / Compatible Codes:** `Festo MFH-5/3G-3/8-B, Airtac 4V330C-10, SMC SY7320-5LZD-03, Norgren V62C611A-A2`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، شیر برقی ۵/۳ مرکز بسته، قطعات پنوماتیک، 4V330C، شیر برقی ۵/۳ مرکز بسته جی پی سی مدل JPC-4V330C-10-24DC، JPC، JPC-4V330C-10-24DC، شیرهای کنترل جهت پنوماتیک، شیر برقی 5/3
 
 ### JPC-3V210-06-24DC — شیر برقی ۳/۲ نرمال بسته جی پی سی مدل JPC-3V210-06-24DC
@@ -186,7 +201,7 @@
 - **Port Size:** `G1/8 (1/8 اینچ)`
 - **Working Pressure:** `1.5 – 8 bar`
 - **Cross-Reference / Compatible Codes:** `Festo MFH-3-1/8, Airtac 3V210-06, Norgren V60A413A-A2, Norgren V60A411A-A313JB`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، شیر برقی ۳/۲ نرمال بسته، قطعات پنوماتیک، 3V210، شیر برقی ۳/۲ نرمال بسته جی پی سی مدل JPC-3V210-06-24DC، JPC، JPC-3V210-06-24DC، شیرهای کنترل جهت پنوماتیک، شیر برقی 3/2
 
 ### JPC-DNC-63-200-PPV-A — جک استاندارد پنوماتیک جی پی سی مدل JPC-DNC-63-200-PPV-A
@@ -200,7 +215,7 @@
 - **Port Size:** `G3/8 (قطر 32 تا 125 موجود)`
 - **Working Pressure:** `1 – 10 bar`
 - **Cross-Reference / Compatible Codes:** `Festo DSBC-63-200-PPVA-N3, Festo DNC-63-200-PPV-A, Norgren PRA/182063/M/200, Bosch Rexroth PRA-063-0200, SMC CP96SDB63-200C`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، جک استاندارد پنوماتیک، قطعات پنوماتیک، DNC، جک استاندارد پنوماتیک جی پی سی مدل JPC-DNC-63-200-PPV-A، JPC، JPC-DNC-63-200-PPV-A، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
 
 ### JPC-SC-80x150-S — جک میله‌کش پنوماتیک جی پی سی مدل JPC-SC-80x150-S
@@ -214,7 +229,7 @@
 - **Port Size:** `G3/8 (سایز 32 تا 200 موجود)`
 - **Working Pressure:** `1 – 10 bar`
 - **Cross-Reference / Compatible Codes:** `Airtac SC80X150S, Mindman MCQI-80-150, SMC CA2B80-150`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، جک میله‌کش پنوماتیک، قطعات پنوماتیک، SC، جک میله‌کش پنوماتیک جی پی سی مدل JPC-SC-80x150-S، JPC، JPC-SC-80x150-S، جک و سیلندر پنوماتیک، جک میله‌کش
 
 ### JPC-ADVU-40-50-PA — جک کامپکت پنوماتیک جی پی سی مدل JPC-ADVU-40-50-PA
@@ -228,7 +243,7 @@
 - **Port Size:** `G1/8 (قطر 16 تا 100 موجود)`
 - **Working Pressure:** `1 – 10 bar`
 - **Cross-Reference / Compatible Codes:** `Festo ADVU-40-50-P-A, Festo ADN-40-50-A-P-A, Airtac SDA40X50S, SMC CQ2B40-50DM`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، جک کامپکت پنوماتیک، قطعات پنوماتیک، ADVU، جک کامپکت پنوماتیک جی پی سی مدل JPC-ADVU-40-50-PA، JPC، JPC-ADVU-40-50-PA، جک و سیلندر پنوماتیک، جک کامپکت
 
 ### JPC-MAL-25x100-CA — جک قلمی پنوماتیک جی پی سی مدل JPC-MAL-25x100-CA
@@ -242,7 +257,7 @@
 - **Port Size:** `G1/8 (M5 و G1/8 موجود)`
 - **Working Pressure:** `1 – 9 bar`
 - **Cross-Reference / Compatible Codes:** `Festo DSNU-25-100-P-A, Airtac MAL25X100CA, Norgren RM/8025/M/100, SMC CM2B25-100`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، جک قلمی پنوماتیک، قطعات پنوماتیک، MAL، جک قلمی پنوماتیک جی پی سی مدل JPC-MAL-25x100-CA، JPC، JPC-MAL-25x100-CA، جک و سیلندر پنوماتیک، جک قلمی
 
 ### JPC-AC4010-04-D — واحد مراقبت ترکیبی هوای فشرده جی پی سی مدل JPC-AC4010-04-D
@@ -256,7 +271,7 @@
 - **Port Size:** `G1/2 (سایز G1/4 تا G1 موجود)`
 - **Working Pressure:** `0.5 – 10 bar`
 - **Cross-Reference / Compatible Codes:** `Festo MS6-LFR-1/2-D7-ERM-AS, SMC AC40-04DG-A, Norgren BL74-401G, Norgren B74G-4GK-AD3-RMN, Airtac BC4000`
-- **Verification & Caveats:** مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، واحد مراقبت ترکیبی هوای فشرده، قطعات پنوماتیک، AC4010، واحد مراقبت ترکیبی هوای فشرده جی پی سی مدل JPC-AC4010-04-D، JPC، JPC-AC4010-04-D، واحد مراقبت و آماده‌سازی هوا، FRL فیلتر رگلاتور و روغن‌زن
 
 ### JPC-HVFF-ASC-SET — کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET
@@ -270,7 +285,7 @@
 - **Port Size:** `M5, G1/8, G1/4, G3/8, G1/2`
 - **Working Pressure:** `0 – 10 bar`
 - **Cross-Reference / Compatible Codes:** `Festo QS / GRLA / PUN-H, SMC KQ2 / AS / TU, Norgren Pneufit C`
-- **Verification & Caveats:** این مدل کیت چندقلمی است نه قطعه منفرد؛ محتویات کیت باید ثبت شوند. مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند.
+- **Verification & Caveats:** این مدل کیت چندقلمی است نه قطعه منفرد؛ محتویات کیت باید ثبت شوند. این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، کیت اتصالات و کنترل جریان، قطعات پنوماتیک، HVFF، کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET، JPC، JPC-HVFF-ASC-SET، کیت و مجموعه تجهیزات پنوماتیک، کیت اتصالات، شیلنگ و کنترل جریان
 
 ### DSBC-32-20-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 کورس 20 مدل PPVA
@@ -286,6 +301,20 @@
 - **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×20mm)`
 - **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 20، PPVA، جک پنوماتیک فستو DSBC قطر 32 کورس 20 مدل PPVA، Festo، DSBC-32-20-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
+
+### DSBC-32-50-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)
+- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-32-50-ppva-n3/`
+- **Site SKU:** `FESTO-DSBC-32-50-PPVA-N3`
+- **Manufacturer Article No.:** `1376424`
+- **English Title:** Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
+- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
+- **Port Size:** `G1/8`
+- **Working Pressure:** `0.6 – 12 bar`
+- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×50 mm)`
+- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
+- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 50، PPVA، جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)، Festo، DSBC-32-50-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
 
 ### DSBC-32-100-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPVA
 - **Canonical URL:** `https://jpciran.com/product/festo-dsbc-32-100-ppva-n3/`
@@ -314,6 +343,20 @@
 - **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×100mm)`
 - **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 100، PPSA، جک پنوماتیک فستو DSBC قطر 32 کورس 100 مدل PPSA، Festo، DSBC-32-100-PPSA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
+
+### DSBC-32-200-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)
+- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-32-200-ppva-n3/`
+- **Site SKU:** `FESTO-DSBC-32-200-PPVA-N3`
+- **Manufacturer Article No.:** `1376429`
+- **English Title:** Festo DSBC ISO 15552 cylinder Ø32 × 200 mm, PPVA
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
+- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
+- **Port Size:** `G1/8`
+- **Working Pressure:** `0.6 – 12 bar`
+- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×200 mm)`
+- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
+- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 32 mm کورس 200 mm (PPVA)، Festo، DSBC-32-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
 
 ### DSBC-40-50-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 40 mm کورس 50 mm (PPVA)
 - **Canonical URL:** `https://jpciran.com/product/festo-dsbc-40-50-ppva-n3/`
@@ -356,6 +399,20 @@
 - **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 40×160mm)`
 - **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 40، کورس 160، PPVA، جک پنوماتیک فستو DSBC قطر 40 کورس 160 مدل PPVA، Festo، DSBC-40-160-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
+
+### DSBC-40-200-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)
+- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-40-200-ppva-n3/`
+- **Site SKU:** `FESTO-DSBC-40-200-PPVA-N3`
+- **Manufacturer Article No.:** `1376663`
+- **English Title:** Festo DSBC ISO 15552 cylinder Ø40 × 200 mm, PPVA
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
+- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
+- **Port Size:** `G1/4`
+- **Working Pressure:** `0.6 – 12 bar`
+- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 40×200 mm)`
+- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
+- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 40، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA)، Festo، DSBC-40-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
 
 ### DSBC-50-250-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA
 - **Canonical URL:** `https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/`
@@ -469,6 +526,20 @@
 - **Verification & Caveats:** شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.
 - **Keywords:** فیتینگ فستو، اتصالات شیلنگ باد، کوپلینگ پنوماتیک، رابط شیلنگ، اتصالات فشاری، سری QS، رابط مستقیم دوطرفه شیلنگ فستو QS-4، Festo، QS-4، اتصالات و رابط‌های پنوماتیک، رابط مستقیم دوطرفه شیلنگ
 
+### QS-6-100 — رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100
+- **Canonical URL:** `https://jpciran.com/product/festo-qs-6-100/`
+- **Site SKU:** `FESTO-QS-6-100`
+- **Manufacturer Article No.:** `130687`
+- **English Title:** Festo Straight push-in connector QS-6-100
+- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
+- **Series / Family:** `QS` (`https://jpciran.com/series/festo-qs/`)
+- **Category:** اتصالات و رابط‌های پنوماتیک / رابط مستقیم دوطرفه شیلنگ
+- **Port Size:** `متریک / فشاری`
+- **Working Pressure:** `-0.95 – 14 bar`
+- **Cross-Reference / Compatible Codes:** `سری اتصالات فشاری JPC (PC / PL / PU)`
+- **Verification & Caveats:** شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.
+- **Keywords:** فیتینگ فستو، اتصالات شیلنگ باد، کوپلینگ پنوماتیک، رابط شیلنگ، اتصالات فشاری، سری QS، رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، Festo، QS-6-100، اتصالات و رابط‌های پنوماتیک، رابط مستقیم دوطرفه شیلنگ
+
 ### QS-8 — رابط مستقیم دوطرفه شیلنگ فستو QS-8
 - **Canonical URL:** `https://jpciran.com/product/festo-qs-8/`
 - **Site SKU:** `FESTO-QS-8`
@@ -519,7 +590,7 @@
 - **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
 - **Series / Family:** `QSSF` (`https://jpciran.com/series/festo-qssf/`)
 - **Category:** اتصالات و رابط‌های پنوماتیک / رابط پنلی رزوه‌دار سری QSSF
-- **Port Size:** `1/4 (thread; verify female/male)`
+- **Port Size:** `G1/4 (رزوه ماده / Female BSPP، اتصال دیواری Bulkhead)`
 - **Working Pressure:** `-0.95 – 14 bar`
 - **Cross-Reference / Compatible Codes:** `سری اتصالات فشاری JPC (PC / PL / PU)`
 - **Verification & Caveats:** شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.
@@ -670,7 +741,7 @@
 - **Site SKU:** `BOSCH-REXROTH-AVENTICS-0820055201`
 - **Manufacturer Article No.:** `Not specified in source table`
 - **English Title:** Legacy Rexroth AVENTICS Valve system directional spool component HF03-LG 0820055201
-- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)`)
+- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Bosch Rexroth Pneumatics (AVENTICS / Emerson)`)
 - **Series / Family:** `HF03-LG` (`https://jpciran.com/series/rexroth-hf03-lg/`)
 - **Category:** شیرهای کنترل جهت پنوماتیک / شیر کنترل جهت سیستم جزیره‌ای
 - **Port Size:** `مطابق دیتاشیت سری`
@@ -684,7 +755,7 @@
 - **Site SKU:** `BOSCH-REXROTH-AVENTICS-0820055051`
 - **Manufacturer Article No.:** `Not specified in source table`
 - **English Title:** Legacy Rexroth AVENTICS Valve system directional spool component HF03-LG 0820055051
-- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)`)
+- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Bosch Rexroth Pneumatics (AVENTICS / Emerson)`)
 - **Series / Family:** `HF03-LG` (`https://jpciran.com/series/rexroth-hf03-lg/`)
 - **Category:** شیرهای کنترل جهت پنوماتیک / شیر کنترل جهت سیستم جزیره‌ای
 - **Port Size:** `مطابق دیتاشیت سری`
@@ -698,7 +769,7 @@
 - **Site SKU:** `BOSCH-REXROTH-AVENTICS-R412003484`
 - **Manufacturer Article No.:** `Not specified in source table`
 - **English Title:** Legacy Rexroth AVENTICS Valve terminal component HF03-LG R412003484
-- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)`)
+- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Bosch Rexroth Pneumatics (AVENTICS / Emerson)`)
 - **Series / Family:** `HF03-LG` (`https://jpciran.com/series/rexroth-hf03-lg/`)
 - **Category:** لوازم یدکی و جانبی پنوماتیک / قطعه سیستم شیر جزیره‌ای
 - **Port Size:** `مطابق دیتاشیت سری`
@@ -712,7 +783,7 @@
 - **Site SKU:** `BOSCH-REXROTH-AVENTICS-2123208000`
 - **Manufacturer Article No.:** `Not specified in source table`
 - **English Title:** Legacy Rexroth AVENTICS Pneumatic connector fitting HF03-LG 2123208000
-- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Historical Rexroth Pneumatics branding; AVENTICS (current brand attribution to confirm)`)
+- **Brand & Attribution:** بوش رکسروت / آونتیکس (Rexroth / AVENTICS) (`Bosch Rexroth Pneumatics (AVENTICS / Emerson)`)
 - **Series / Family:** `HF03-LG` (`https://jpciran.com/series/rexroth-hf03-lg/`)
 - **Category:** اتصالات و رابط‌های پنوماتیک / اتصال و رابط پنوماتیک
 - **Port Size:** `مطابق دیتاشیت سری`
@@ -720,31 +791,3 @@
 - **Cross-Reference / Compatible Codes:** `بررسی مهندسی سیستم جزیره شیر HF03-LG`
 - **Verification & Caveats:** کد از کاتالوگ تاریخی AVENTICS/Rexroth استخراج شده است. مشخصات هر کد در این دسته عامدانه محافظه‌کارانه است؛ خانواده دقیق، سازنده کنونی، قطع تولید و وجود محصول باید جداگانه تأیید شوند. 0820055051 متعلق به خانواده HF03-LG است، نه CD07.
 - **Keywords:** رکسروت پنوماتیک، آونتیکس، Rexroth Pneumatics، HF03-LG، جزیره شیر، شیر منیفولد، قطعات قدیمی، اتصال و رابط پنوماتیک رکسروت / آونتیکس 2123208000، Bosch Rexroth / AVENTICS، 2123208000، اتصالات و رابط‌های پنوماتیک، اتصال و رابط پنوماتیک
-
-### DSBC-32-50-PPVA-N3 — جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)
-- **Canonical URL:** `https://jpciran.com/product/festo-dsbc-32-50-ppva-n3/`
-- **Site SKU:** `FESTO-DSBC-32-50-PPVA-N3`
-- **Manufacturer Article No.:** `1376424`
-- **English Title:** Festo DSBC ISO 15552 cylinder Ø32 × 50 mm, PPVA
-- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
-- **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
-- **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
-- **Port Size:** `G1/8`
-- **Working Pressure:** `0.6 – 12 bar`
-- **Cross-Reference / Compatible Codes:** `سری JPC-DNC (سایز 32×50 mm)`
-- **Verification & Caveats:** مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.
-- **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 32، کورس 50، PPVA، جک پنوماتیک فستو DSBC قطر 32 mm کورس 50 mm (PPVA)، Festo، DSBC-32-50-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
-
-### QS-6-100 — رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100
-- **Canonical URL:** `https://jpciran.com/product/festo-qs-6-100/`
-- **Site SKU:** `FESTO-QS-6-100`
-- **Manufacturer Article No.:** `130687`
-- **English Title:** Festo Straight push-in connector QS-6-100
-- **Brand & Attribution:** فستو (Festo) (`Festo SE & Co. KG`)
-- **Series / Family:** `QS` (`https://jpciran.com/series/festo-qs/`)
-- **Category:** اتصالات و رابط‌های پنوماتیک / رابط مستقیم دوطرفه شیلنگ
-- **Port Size:** `متریک / فشاری`
-- **Working Pressure:** `-0.95 – 14 bar`
-- **Cross-Reference / Compatible Codes:** `سری اتصالات فشاری JPC (PC / PL / PU)`
-- **Verification & Caveats:** شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود. پسوند 100/50/20 در مدل‌های مرتبط به تعداد بسته اشاره دارد.
-- **Keywords:** فیتینگ فستو، اتصالات شیلنگ باد، کوپلینگ پنوماتیک، رابط شیلنگ، اتصالات فشاری، سری QS، رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100، Festo، QS-6-100، اتصالات و رابط‌های پنوماتیک، رابط مستقیم دوطرفه شیلنگ

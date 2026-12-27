@@ -5,9 +5,40 @@ for JPC Iran Multi-Level Catalog Pages (`depth=0`, `depth=1`, `depth=2`).
 
 import html
 import json
+import urllib.parse
 
 ASSET_VERSION = "20261122"
 SITE_DOMAIN = "https://jpciran.com"
+
+
+_RFQ_ATTR_CACHE = {}
+
+
+def rfq_trigger_attrs(product_id: str) -> str:
+    """
+    HTML attributes (data-code / data-name-fa / data-brand / data-brand-fa) for static RFQ trigger buttons,
+    so `app.js` can build a minimal RFQ line item WITHOUT the 4.4 MB products-data.js bundle.
+    Values come from data/catalog-500.json (single source of truth).
+    """
+    import json
+    from pathlib import Path
+
+    if not _RFQ_ATTR_CACHE:
+        catalog_path = Path(__file__).resolve().parents[2] / "data" / "catalog-500.json"
+        with open(catalog_path, encoding="utf-8") as fh:
+            for rec in json.load(fh)["products"]:
+                _RFQ_ATTR_CACHE[rec["id"]] = rec
+    rec = _RFQ_ATTR_CACHE.get(product_id)
+    if not rec:
+        return ""
+    attrs = {
+        "data-code": rec.get("code") or "",
+        "data-name-fa": rec.get("nameFa") or "",
+        "data-brand": rec.get("brand") or "",
+        "data-brand-fa": rec.get("brandFa") or "",
+        "data-category": rec.get("category") or "",
+    }
+    return " " + " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items())
 
 
 def esc(val) -> str:
@@ -130,12 +161,12 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         <span class="util-hide-lg">شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰</span>
       </div>
       <div class="tech-bar-left">
-        <a href="tel:02133110796" class="util-contact-link" aria-label="تماس با خط ثابت اول ۰۲۱-۳۳۱۱۰۷۹۶">
+        <a href="tel:+982133110796" class="util-contact-link" aria-label="تماس با خط ثابت اول ۰۲۱-۳۳۱۱۰۷۹۶">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span class="mono" dir="ltr">021-33110796</span>
         </a>
         <span class="tech-bar-divider util-hide-sm" aria-hidden="true"></span>
-        <a href="tel:02133932529" class="util-contact-link util-hide-sm" aria-label="تماس با خط ثابت دوم ۰۲۱-۳۳۹۳۲۵۲۹">
+        <a href="tel:+982133932529" class="util-contact-link util-hide-sm" aria-label="تماس با خط ثابت دوم ۰۲۱-۳۳۹۳۲۵۲۹">
           <span class="mono" dir="ltr">021-33932529</span>
         </a>
         <span class="tech-bar-divider" aria-hidden="true"></span>
@@ -173,6 +204,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         <a href="{cat_frl}" class="nav-link {'active' if active_section == 'frl' else ''}">واحد مراقبت</a>
         <a href="{cat_fit}" class="nav-link {'active' if active_section == 'fittings' else ''}">اتصالات و شیلنگ</a>
         <a href="/brands/jpc/" class="nav-link nav-link-jpc {'active' if active_section == 'brands' else ''}">برندها</a>
+        <a href="/guides/" class="nav-link {'active' if active_section == 'guides' else ''}">راهنماهای فنی</a>
         <a href="/festo-cross-reference.html" class="nav-link">معادل‌یابی فنی</a>
         <a href="/#calculator" class="nav-link">ابزارهای مهندسی</a>
         <a href="/pneumatics-lalehzar-tehran.html" class="nav-link">تماس و آدرس</a>
@@ -281,6 +313,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <a href="/brands/festo/" class="mobile-nav-link">کاتالوگ و معادل‌یابی فستو (Festo)</a>
       <a href="/brands/norgren/" class="mobile-nav-link">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a>
       <a href="/brands/bosch-rexroth/" class="mobile-nav-link">نمایه کدهای تاریخی Bosch Rexroth / AVENTICS</a>
+      <a href="/guides/" class="mobile-nav-link" style="font-weight: 800;">مرکز راهنماهای مهندسی و خرید پنوماتیک (/guides/)</a>
       <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" style="color: #087F8C; font-weight: 800;">✦ دستیار هوشمند تشخیص پلاک (AI)</a>
       <a href="/festo-cross-reference.html" class="mobile-nav-link">جدول معادل‌یابی فستو، نورگرن و رکسروت</a>
       <a href="/#calculator" class="mobile-nav-link">محاسبه‌گر مهندسی نیروی جک پنوماتیک</a>
@@ -291,8 +324,8 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <div class="mobile-contact-title">دفتر مرکزی فروش و مهندسی (لاله‌زار جنوبی)</div>
       <p class="mobile-contact-address">تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</p>
       <div class="mobile-contact-phones">
-        <a href="tel:02133110796" class="mono" dir="ltr">021-33110796</a>
-        <a href="tel:02133932529" class="mono" dir="ltr">021-33932529</a>
+        <a href="tel:+982133110796" class="mono" dir="ltr">021-33110796</a>
+        <a href="tel:+982133932529" class="mono" dir="ltr">021-33932529</a>
       </div>
       <div class="mobile-contact-hours">ساعات کاری: شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰</div>
     </div>
@@ -304,7 +337,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <a href="https://wa.me/989121305167" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
         استعلام مستقیم واتساپ (09121305167)
       </a>
-      <a href="tel:02133110796" class="btn btn-outline-tech" style="width: 100%;">
+      <a href="tel:+982133110796" class="btn btn-outline-tech" style="width: 100%;">
         تماس با دفتر لاله‌زار: 021-33110796
       </a>
     </div>
@@ -359,7 +392,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
 
       <div style="margin-top: 0.75rem;">
         <label for="rfq-customer-note" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.35rem;">
-          توضیحات تکمیلی استعلام (شرایط کاری، فشار، ولتاژ یا درخواست معادل JPC):
+          توضیحات تکمیلی استعلام (شرایط کاری، فشار، تعداد یا درخواست معادل JPC):
         </label>
         <textarea
           id="rfq-customer-note"
@@ -407,6 +440,75 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
   </aside>"""
 
 
+def build_b2b_bom_callout(
+    context_label: str = "",
+    product_id: str = "jpc-dnc-63-200",
+    bom_code: str = "FACTORY-BOM-LIST",
+) -> str:
+    """
+    Static high-contrast B2B Factory BOM inquiry callout card for `/product/` and `/compare/` pages.
+    Opens the existing white-card Quick Quote modal (`.js-quote-trigger`) or launches a
+    prefilled WhatsApp message tailored for sending multi-item factory BOM lists (Excel/PDF/part numbers).
+    """
+    clean_ctx = str(context_label or "تجهیزات پنوماتیک صنعتی").strip()
+    wa_bom_msg = (
+        "سلام وقت بخیر، از وب‌سایت شرکت جلالی پنوماتیک (JPC) برای استعلام لیست اقلام کارخانه‌ای (BOM) پیام می‌دهم.\n"
+        f"• بخش مرجع در سایت: {clean_ctx}\n"
+        "• قصد ارسال فایل لیست اقلام (Excel / PDF / لیست کد فنی و تعداد) جهت دریافت پیش‌فاکتور رسمی و بررسی معادل‌های JPC را دارم."
+    )
+    wa_bom_url = f"https://wa.me/989121305167?text={urllib.parse.quote(wa_bom_msg)}"
+    modal_context = f"استعلام لیست اقلام کارخانه‌ای (BOM) — {clean_ctx}"
+
+    return f"""    <!-- STATIC B2B FACTORY BOM INQUIRY CALLOUT -->
+    <section class="section" id="factory-bom-callout" aria-label="استعلام لیست اقلام کارخانه‌ای (BOM)" style="padding: 1.25rem 0;">
+      <div class="container">
+        <div style="background: #FFFFFF; border: 1px solid #CBD5E1; border-right: 4px solid #F28C28; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.65rem); box-shadow: 0 4px 16px rgba(16, 36, 58, 0.05);">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.15rem; align-items: center;">
+            <div>
+              <span class="mono" dir="ltr" style="display: inline-block; font-size: 0.72rem; font-weight: 800; color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.45rem;">
+                B2B FACTORY BOM INQUIRY
+              </span>
+              <h2 style="font-size: 1.15rem; font-weight: 900; color: #10243A; margin: 0 0 0.45rem;">
+                استعلام لیست اقلام کارخانه‌ای (BOM)
+              </h2>
+              <p style="font-size: 0.87rem; color: #334155; line-height: 1.85; margin: 0;">
+                برای تأمین یکجای لیست قطعات خط تولید، تابلو پنوماتیک یا پروژه صنعتی، فایل <strong>Excel</strong>، <strong>PDF</strong> یا لیست کدهای فنی (<strong>Festo</strong>، <strong>Norgren</strong>، <strong>Rexroth / AVENTICS</strong> و <strong>JPC</strong>) را یکجا ارسال کنید تا تطبیق فنی و پیش‌فاکتور رسمی بدون خطا صادر شود.
+              </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+              <button
+                type="button"
+                class="btn btn-amber btn-sm js-quote-trigger"
+                data-id="{esc(product_id)}"
+                data-bom-code="{esc(bom_code)}"
+                data-bom-context="{esc(modal_context)}"
+                style="width: 100%; justify-content: center; font-weight: 800; min-height: 44px;"
+              >
+                ثبت درخواست استعلام لیست اقلام (BOM)
+              </button>
+              <a
+                href="{esc(wa_bom_url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+                style="width: 100%; justify-content: center; min-height: 44px;"
+              >
+                ارسال فایل Excel/PDF لیست BOM در واتساپ (<span class="mono" dir="ltr">09121305167</span>)
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline-tech btn-sm js-open-rfq-drawer"
+                style="width: 100%; justify-content: center; min-height: 40px;"
+              >
+                مشاهده سبد استعلام چندقلمی (RFQ)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
 def build_supplier_support_block(base_prefix: str = "") -> str:
     """
     Section L — Supplier & Support Block (contains the 2nd visible mention of «امیر جلالی»).
@@ -439,9 +541,9 @@ def build_supplier_support_block(base_prefix: str = "") -> str:
           <div><strong>نشانی فروشگاه و دفتر مرکزی:</strong> تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</div>
           <div>
             <strong>تلفن‌های ثابت فروش:</strong>
-            <a href="tel:02133110796" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33110796</a>
+            <a href="tel:+982133110796" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33110796</a>
             <span> و </span>
-            <a href="tel:02133932529" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33932529</a>
+            <a href="tel:+982133932529" class="mono" dir="ltr" style="color: #087F8C; font-weight: 800;">021-33932529</a>
           </div>
           <div>
             <strong>خط مستقیم واتساپ فنی:</strong>
@@ -496,12 +598,12 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
             </div>
             <div class="form-group full-width">
               <label class="form-label" for="modal-qty">تعداد مورد نیاز و توضیحات فنی</label>
-              <input type="text" id="modal-qty" name="modalQty" class="form-input" value="1 عدد" placeholder="تعداد، ولتاژ بوبین، کورس یا درخواست معادل JPC" />
+              <input type="text" id="modal-qty" name="modalQty" class="form-input" value="1 عدد" placeholder="تعداد، شرایط کاری، فشار یا درخواست معادل JPC" />
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.25rem;">
             <button type="submit" class="btn btn-amber" style="width: 100%;">
-              ثبت و ارسال به واتساپ واحد فروش
+              آماده‌سازی متن استعلام برای ارسال
             </button>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
               <a href="https://wa.me/989121305167" id="modal-wa-direct-btn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
@@ -554,9 +656,9 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
             <div><strong style="color: #F28C28;">آدرس دفتر مرکزی و فروشگاه:</strong> تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱</div>
             <div style="margin-top: 0.25rem;">
               <strong style="color: #F8FAFC;">تلفن‌های ثابت:</strong>
-              <a href="tel:02133110796" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33110796</a>
+              <a href="tel:+982133110796" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33110796</a>
               <span> و </span>
-              <a href="tel:02133932529" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33932529</a>
+              <a href="tel:+982133932529" class="mono" dir="ltr" style="color: #38BDF8; font-weight: 700;">021-33932529</a>
               <span style="margin: 0 0.4rem;">|</span>
               <strong style="color: #F8FAFC;">واتساپ:</strong>
               <a href="https://wa.me/989121305167" class="mono" dir="ltr" style="color: #4ADE80; font-weight: 700;">09121305167</a>
@@ -596,13 +698,15 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
         </div>
 
         <div>
-          <h4 class="footer-col-title">مقالات تخصصی و نقشه‌های سایت</h4>
+          <h4 class="footer-col-title">راهنماهای مهندسی و نقشه‌های سایت</h4>
           <ul class="footer-links">
-            <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
-            <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
-            <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
+            <li><a href="/guides/" style="color:#F28C28; font-weight:700;">مرکز جامع راهنماهای مهندسی و خرید (/guides/)</a></li>
+            <li><a href="/guides/iso-15552-pneumatic-cylinder-guide/">راهنمای خرید جک ISO 15552 (Festo DSBC و DNC)</a></li>
+            <li><a href="/guides/solenoid-valve-selection-guide/">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ (VUVG/MFH)</a></li>
+            <li><a href="/guides/pneumatic-cross-reference-guide/">جدول جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ JPC)</a></li>
+            <li><a href="/guides/pneumatic-tubing-fittings-guide/">راهنمای شیلنگ PUN و اتصالات سریع QS</a></li>
+            <li><a href="/guides/frl-air-preparation-guide/">مرکز انتخاب واحد مراقبت هوا (FRL)</a></li>
             <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لاله‌زار تهران</a></li>
-            <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
             <li><a href="{base_prefix}assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
             <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
           </ul>
@@ -672,13 +776,13 @@ def build_base_jsonld_graph(canonical_url: str, breadcrumbs: list, extra_nodes: 
     breadcrumb_items = []
     for idx, (name, url) in enumerate(breadcrumbs):
         clean_name = str(name or "").strip()
-        clean_url = str(url or "").strip()
-        if not clean_name or not clean_url:
+        clean_url = str(url or "").strip().replace("https://www.jpciran.com", SITE_DOMAIN).replace("https://jalalipneumatic.ir", SITE_DOMAIN)
+        if not clean_name or not clean_url.startswith(f"{SITE_DOMAIN}/"):
             raise ValueError(f"Invalid BreadcrumbList item at pos {idx + 1} for {canonical_url}: name={name!r}, item={url!r}")
         breadcrumb_items.append(
             {
                 "@type": "ListItem",
-                "position": idx + 1,
+                "position": int(idx + 1),
                 "name": clean_name,
                 "item": clean_url,
             }
@@ -711,10 +815,20 @@ def render_full_html_page(
     main_html: str,
     page_category_attr: str = "all",
     extra_inline_script: str = "",
+    load_products_data: bool = True,
 ) -> str:
     """
     Assemble complete semantic RTL Persian HTML document with depth-aware relative links.
+
+    `load_products_data=False` omits the ~4.4 MB `assets/js/products-data.js` bundle. It is used by
+    static /guides/ and /compare/ pages, which never render the JS catalog grid / search (their RFQ
+    triggers carry `data-code` / `data-name-fa` attributes so `app.js` works without the dataset).
     """
+    products_data_script = (
+        f'  <script src="{base_prefix}assets/js/products-data.js?v={ASSET_VERSION}" defer></script>\n'
+        if load_products_data
+        else ""
+    )
     header_html = build_chrome_header(base_prefix=base_prefix, active_section=active_section)
     supplier_html = build_supplier_support_block(base_prefix=base_prefix)
     footer_and_modals = build_modals_and_footer(base_prefix=base_prefix)
@@ -750,8 +864,7 @@ def render_full_html_page(
 {footer_and_modals}
 
   <script src="{base_prefix}assets/js/config.js?v={ASSET_VERSION}" defer></script>
-  <script src="{base_prefix}assets/js/products-data.js?v={ASSET_VERSION}" defer></script>
-  <script src="{base_prefix}assets/js/app.js?v={ASSET_VERSION}" defer></script>
+{products_data_script}  <script src="{base_prefix}assets/js/app.js?v={ASSET_VERSION}" defer></script>
 {extra_inline_script}
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>

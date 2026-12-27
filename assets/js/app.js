@@ -174,6 +174,27 @@
     return out.replace(/\s+/g, " ").trim();
   }
 
+  /**
+   * Escape any dynamic/user-supplied string before it is interpolated into HTML markup
+   * (innerHTML templates, attribute values or textarea bodies).
+   */
+  function escapeHtmlStr(str) {
+    return String(str === null || str === undefined ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /**
+   * Safe accessor for the product dataset. Static pages (/guides/, /compare/) intentionally do NOT load
+   * products-data.js, so window.PRODUCTS_DATA may be undefined — never throw in that case.
+   */
+  function getProductsList() {
+    return Array.isArray(window.PRODUCTS_DATA) ? window.PRODUCTS_DATA : [];
+  }
+
   function normalizeCompact(input) {
     return normalizeSearchText(input).replace(/[\s\-_/."']+/g, "");
   }
@@ -194,8 +215,10 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5">
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
-      <span>${message}</span>
+      <span></span>
     `;
+    // Message is always inserted as plain text (never parsed as HTML)
+    toast.querySelector("span").textContent = String(message === null || message === undefined ? "" : message);
     toast.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
@@ -209,7 +232,7 @@
   function copyTextToClipboard(text, buttonEl) {
     if (!text) return;
     const done = () => {
-      showToast(`کپی شد: ${text}`);
+      showToast(String(text).length > 60 ? "متن کپی شد" : `کپی شد: ${text}`);
       if (buttonEl) {
         const originalHtml = buttonEl.getAttribute("data-orig-html") || buttonEl.innerHTML;
         if (!buttonEl.getAttribute("data-orig-html")) {
@@ -512,7 +535,7 @@
       const subject = encodeURIComponent(
         `درخواست پیش‌فاکتور تجهیزات پنوماتیک (BOM) - ${state.rfqCompany || "خریدار صنعتی"}`
       );
-      emailBtn.href = `mailto:sales@jpciran.com?subject=${subject}&body=${encodeURIComponent(msg)}`;
+      emailBtn.href = `mailto:info@jpciran.com?subject=${subject}&body=${encodeURIComponent(msg)}`;
     }
   }
 
@@ -563,13 +586,13 @@
       ${state.rfqItems
         .map(
           (item) => `
-        <div class="rfq-item-card" data-rfq-id="${item.id}">
+        <div class="rfq-item-card" data-rfq-id="${escapeHtmlStr(item.id)}">
           <div class="rfq-item-top">
             <div>
-              <span class="mono" dir="ltr" style="font-size:0.78rem; font-weight:800; color:var(--steel-accent);">${item.code}</span>
-              <div class="rfq-item-title">${item.nameFa}</div>
+              <span class="mono" dir="ltr" style="font-size:0.78rem; font-weight:800; color:var(--steel-accent);">${escapeHtmlStr(item.code)}</span>
+              <div class="rfq-item-title">${escapeHtmlStr(item.nameFa)}</div>
             </div>
-            <button type="button" class="rfq-item-remove js-rfq-remove" data-id="${item.id}" aria-label="حذف از لیست">
+            <button type="button" class="rfq-item-remove js-rfq-remove" data-id="${escapeHtmlStr(item.id)}" aria-label="حذف از لیست">
               حذف ✕
             </button>
           </div>
@@ -577,8 +600,8 @@
             <input
               type="text"
               class="rfq-notes-input js-rfq-item-note"
-              data-id="${item.id}"
-              value="${(item.note || "").replace(/"/g, "&quot;")}"
+              data-id="${escapeHtmlStr(item.id)}"
+              value="${escapeHtmlStr(item.note)}"
               placeholder="یادداشت فنی این ردیف (مثال: بوبین 24V DC، کورس 250mm، پایه LB)..."
               aria-label="یادداشت فنی ردیف کالا"
               style="width:100%; font-size:0.76rem; padding:0.35rem 0.55rem; border:1px solid var(--border-tech); border-radius:var(--radius-xs); background:var(--bg-secondary);"
@@ -586,14 +609,14 @@
           </div>
           <div class="rfq-item-bottom">
             <span class="brand-badge ${item.brand === "JPC" ? "badge-jpc" : "badge-euro"}" style="font-size:0.7rem;">
-              ${item.brand}
+              ${escapeHtmlStr(item.brand)}
             </span>
             <div style="display:flex; align-items:center; gap:0.45rem;">
               <span style="font-size:0.76rem; color:var(--text-muted);">تعداد:</span>
               <div class="rfq-qty-controls">
-                <button type="button" class="rfq-qty-btn js-rfq-dec" data-id="${item.id}" aria-label="کاهش تعداد">−</button>
-                <input type="number" inputmode="numeric" min="1" class="rfq-qty-input js-rfq-qty-input" data-id="${item.id}" value="${item.qty}" aria-label="تعداد" />
-                <button type="button" class="rfq-qty-btn js-rfq-inc" data-id="${item.id}" aria-label="افزایش تعداد">+</button>
+                <button type="button" class="rfq-qty-btn js-rfq-dec" data-id="${escapeHtmlStr(item.id)}" aria-label="کاهش تعداد">−</button>
+                <input type="number" inputmode="numeric" min="1" class="rfq-qty-input js-rfq-qty-input" data-id="${escapeHtmlStr(item.id)}" value="${Number(item.qty) || 1}" aria-label="تعداد" />
+                <button type="button" class="rfq-qty-btn js-rfq-inc" data-id="${escapeHtmlStr(item.id)}" aria-label="افزایش تعداد">+</button>
               </div>
             </div>
           </div>
@@ -607,7 +630,7 @@
             type="text"
             id="rfq-company-input"
             class="rfq-notes-input"
-            value="${(state.rfqCompany || "").replace(/"/g, "&quot;")}"
+            value="${escapeHtmlStr(state.rfqCompany)}"
             placeholder="نام شرکت / کارگاه (اختیاری)"
             aria-label="نام شرکت یا کارگاه"
           />
@@ -616,7 +639,7 @@
             id="rfq-phone-input"
             class="rfq-notes-input mono"
             dir="ltr"
-            value="${(state.rfqContactPhone || "").replace(/"/g, "&quot;")}"
+            value="${escapeHtmlStr(state.rfqContactPhone)}"
             placeholder="شماره تماس / واتساپ"
             aria-label="شماره تماس خریدار"
           />
@@ -627,12 +650,12 @@
           class="rfq-notes-input"
           rows="2"
           placeholder="مثال: ارسال به شهرک صنعتی، نیازمند بررسی معادل JPC..."
-        >${state.rfqCustomerNote || ""}</textarea>
+        >${escapeHtmlStr(state.rfqCustomerNote)}</textarea>
         <div style="display:flex; gap:0.45rem; flex-wrap:wrap; padding-top:0.25rem;">
           <button type="button" class="btn btn-outline-tech btn-xs" id="rfq-copy-summary-btn" style="flex:1;">
             کپی متن کامل لیست استعلام
           </button>
-          <a href="mailto:sales@jpciran.com" class="btn btn-outline-tech btn-xs" id="rfq-email-summary-btn" style="flex:1; justify-content:center;">
+          <a href="mailto:info@jpciran.com" class="btn btn-outline-tech btn-xs" id="rfq-email-summary-btn" style="flex:1; justify-content:center;">
             ارسال با ایمیل
           </a>
         </div>
@@ -1072,7 +1095,7 @@
   }
 
   function getRankedProducts(queryOverride, ignoreCategoryBrandFilters) {
-    const products = window.PRODUCTS_DATA || [];
+    const products = getProductsList();
     const activeQuery =
       typeof queryOverride === "string" ? queryOverride : state.searchQuery;
     const hasQuery = normalizeSearchText(activeQuery).length > 0;
@@ -1132,7 +1155,7 @@
     if (!grid) return;
 
     const filtered = getFilteredProducts();
-    const total = (window.PRODUCTS_DATA || []).length;
+    const total = getProductsList().length;
     const limit = state.visibleLimit || 24;
     const visibleItems = filtered.slice(0, limit);
 
@@ -1216,10 +1239,10 @@
               <button
                 type="button"
                 class="jpc-equivalent-switch-btn js-switch-to-jpc"
-                data-target-id="${product.jpcAlternativeId}"
+                data-target-id="${escapeHtmlStr(product.jpcAlternativeId)}"
                 title="مشاهده معادل ابعادی و فنی در برند اختصاصی JPC"
               >
-                ${product.jpcAlternativeCode || "مشاهده JPC"} ←
+                ${escapeHtmlStr(product.jpcAlternativeCode || "مشاهده JPC")} ←
               </button>
             </div>
           `;
@@ -1228,17 +1251,17 @@
           crossRefHtml = `
             <div class="equivalent-codes-strip">
               <span>کدهای هم‌ابعاد و معادل فنی:</span>
-              <span class="mono" style="font-weight:700; color:var(--steel-accent);">${sampleEquiv}</span>
+              <span class="mono" style="font-weight:700; color:var(--steel-accent);">${escapeHtmlStr(sampleEquiv)}</span>
             </div>
           `;
         }
 
         return `
-          <article class="product-card ${isJpc ? "is-jpc-brand" : ""}" id="card-${product.id}" data-product-id="${product.id}">
+          <article class="product-card ${isJpc ? "is-jpc-brand" : ""}" id="card-${escapeHtmlStr(product.id)}" data-product-id="${escapeHtmlStr(product.id)}">
             <div>
               <div class="product-card-top">
-                <span class="brand-badge ${badgeClass}">${product.brandFa}</span>
-                <span class="status-badge ${statusClass}">${product.availabilityFa}</span>
+                <span class="brand-badge ${badgeClass}">${escapeHtmlStr(product.brandFa)}</span>
+                <span class="status-badge ${statusClass}">${escapeHtmlStr(product.availabilityFa)}</span>
               </div>
 
               <div class="product-schematic-box">
@@ -1250,7 +1273,7 @@
                     <button
                       type="button"
                       class="copy-code-btn js-copy-btn"
-                      data-copy="${product.code}"
+                      data-copy="${escapeHtmlStr(product.code)}"
                       title="کپی کد فنی"
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1259,21 +1282,21 @@
                       </svg>
                       <span>کپی</span>
                     </button>
-                    <span class="product-code-pill" dir="ltr">${product.code}</span>
+                    <span class="product-code-pill" dir="ltr">${escapeHtmlStr(product.code)}</span>
                   </div>
-                  <span class="product-cat-label">${product.categoryTitleFa}</span>
+                  <span class="product-cat-label">${escapeHtmlStr(product.categoryTitleFa)}</span>
                 </div>
               </div>
 
               <div class="product-card-body">
                 <h3 class="product-title-fa">${
                   product.publicationStatus === "published"
-                    ? `<a href="/product/${
+                    ? `<a href="/product/${escapeHtmlStr(
                         (product.seo && product.seo.urlSlug
                           ? product.seo.urlSlug.replace(/^\/+|\/+$/g, "").replace(/^product\//, "")
                           : product.id)
-                      }/" style="color:inherit; text-decoration:none;">${product.nameFa}</a>`
-                    : product.nameFa
+                      )}/" style="color:inherit; text-decoration:none;">${escapeHtmlStr(product.nameFa)}</a>`
+                    : escapeHtmlStr(product.nameFa)
                 }</h3>
 
                 ${crossRefHtml}
@@ -1281,15 +1304,15 @@
                 <div class="product-specs-table">
                   <div class="spec-cell">
                     <span class="spec-key">سایز پورت (Port)</span>
-                    <span class="spec-val mono" dir="ltr">${product.portSize}</span>
+                    <span class="spec-val mono" dir="ltr">${escapeHtmlStr(product.portSize)}</span>
                   </div>
                   <div class="spec-cell">
                     <span class="spec-key">فشار کاری (Pressure)</span>
-                    <span class="spec-val mono" dir="ltr">${product.pressureRange}</span>
+                    <span class="spec-val mono" dir="ltr">${escapeHtmlStr(product.pressureRange)}</span>
                   </div>
                   <div class="spec-cell spec-cell-wide">
                     <span class="spec-key">${thirdSpecLabel}</span>
-                    <span class="spec-val">${thirdSpecValue}</span>
+                    <span class="spec-val">${escapeHtmlStr(thirdSpecValue)}</span>
                   </div>
                 </div>
               </div>
@@ -1300,14 +1323,14 @@
                 <button
                   type="button"
                   class="btn btn-amber btn-sm js-quote-trigger"
-                  data-id="${product.id}"
+                  data-id="${escapeHtmlStr(product.id)}"
                 >
                   درخواست استعلام قیمت
                 </button>
                 <button
                   type="button"
                   class="btn btn-rfq-add btn-sm js-add-rfq-btn ${inRfq ? "in-list" : ""}"
-                  data-id="${product.id}"
+                  data-id="${escapeHtmlStr(product.id)}"
                 >
                   ${inRfq ? "✓ در لیست استعلام (+۱)" : "+ افزودن به لیست استعلام"}
                 </button>
@@ -1316,12 +1339,12 @@
                 <button
                   type="button"
                   class="product-pdf-link js-spec-trigger"
-                  data-id="${product.id}"
+                  data-id="${escapeHtmlStr(product.id)}"
                 >
                   مشاهده مشخصات فنی و کدهای معادل ←
                 </button>
                 <a
-                  href="${product.datasheetUrl}"
+                  href="${escapeHtmlStr(product.datasheetUrl)}"
                   download
                   class="product-pdf-link"
                 >
@@ -1443,7 +1466,48 @@
   }
 
   function findProductById(id) {
-    return (window.PRODUCTS_DATA || []).find((p) => p.id === id) || null;
+    return getProductsList().find((p) => p.id === id) || null;
+  }
+
+  /**
+   * Static pages (/guides/, /compare/) do NOT load the 4.4 MB products-data.js bundle. Their RFQ triggers
+   * carry data-code / data-name-fa / data-brand attributes so a minimal line item can be built from the DOM.
+   */
+  function resolveProductFromTrigger(btn) {
+    const id = btn.getAttribute("data-id");
+    const found = findProductById(id);
+    if (found) return found;
+    const code = btn.getAttribute("data-code");
+    if (!id || !code) return null;
+    return {
+      id,
+      code,
+      sku: code,
+      nameFa: btn.getAttribute("data-name-fa") || code,
+      brand: btn.getAttribute("data-brand") || "JPC",
+      brandFa: btn.getAttribute("data-brand-fa") || btn.getAttribute("data-brand") || "JPC",
+      category: btn.getAttribute("data-category") || "all",
+      portSize: ""
+    };
+  }
+
+  /**
+   * Category-aware (or neutral) placeholder for the quick-quote modal notes field.
+   */
+  function getModalQtyPlaceholder(product) {
+    const neutral = "تعداد، شرایط کاری، فشار یا درخواست معادل JPC";
+    if (!product || !product.category) return neutral;
+    if (product.category === "valves") {
+      return "تعداد، ولتاژ بوبین (مثلاً 24V DC)، سایز پورت یا درخواست معادل JPC";
+    }
+    if (product.category === "cylinders") {
+      return "تعداد، قطر پیستون، کورس، نوع پایه یا درخواست معادل JPC";
+    }
+    const hint = `${product.categoryId || ""} ${product.subCategoryId || ""}`.toLowerCase();
+    if (/fitting|tubing|connector/.test(hint)) {
+      return "تعداد، نوع و سایز رزوه، قطر خارجی شیلنگ یا درخواست معادل JPC";
+    }
+    return neutral;
   }
 
   function resetFilters() {
@@ -1593,7 +1657,7 @@
       const container = document.getElementById("calc-recommended-cylinders");
       if (!container) return;
 
-      const allCylinders = (window.PRODUCTS_DATA || []).filter(
+      const allCylinders = getProductsList().filter(
         (p) => p.category === "cylinders"
       );
 
@@ -1613,24 +1677,24 @@
             <div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.45rem;">
                 <span class="brand-badge ${cyl.brand === "JPC" ? "badge-jpc" : "badge-euro"}" style="font-size:0.7rem;">
-                  ${cyl.brandFa}
+                  ${escapeHtmlStr(cyl.brandFa)}
                 </span>
                 <span class="mono" style="font-size:0.76rem; font-weight:700; color:var(--steel-accent);">
                   Ø${boreMm}mm
                 </span>
               </div>
               <div style="font-size:0.88rem; font-weight:800; color:var(--text-primary); margin-bottom:0.25rem;">
-                ${cyl.nameFa}
+                ${escapeHtmlStr(cyl.nameFa)}
               </div>
               <div class="mono" style="font-size:0.74rem; color:var(--text-muted);">
-                ${cyl.code}
+                ${escapeHtmlStr(cyl.code)}
               </div>
             </div>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
               <button
                 type="button"
                 class="btn btn-rfq-add btn-xs js-calc-add-rfq"
-                data-id="${cyl.id}"
+                data-id="${escapeHtmlStr(cyl.id)}"
                 data-bore="${boreMm}"
                 data-pressure="${pressureBar}"
               >
@@ -1639,7 +1703,7 @@
               <button
                 type="button"
                 class="btn btn-outline-tech btn-xs js-calc-quote"
-                data-id="${cyl.id}"
+                data-id="${escapeHtmlStr(cyl.id)}"
               >
                 استعلام فوری
               </button>
@@ -1744,6 +1808,10 @@
     if (modalCodeInput) {
       modalCodeInput.value = `${product.code} | ${product.nameFa}`;
     }
+    const modalQtyInput = document.getElementById("modal-qty");
+    if (modalQtyInput) {
+      modalQtyInput.placeholder = getModalQtyPlaceholder(product);
+    }
     if (modalWaDirectBtn) {
       modalWaDirectBtn.href = buildWhatsAppUrl(product);
     }
@@ -1779,11 +1847,11 @@
     if (!modal || !body) return;
 
     if (title) {
-      title.textContent = `${product.nameFa}`;
+      title.textContent = String(product.nameFa || "");
     }
 
     const highlightsHtml = (product.highlightsFa || [])
-      .map((h) => `<li>${h}</li>`)
+      .map((h) => `<li>${escapeHtmlStr(h)}</li>`)
       .join("");
 
     const equivHtml =
@@ -1794,7 +1862,7 @@
           کدهای فنی هم‌ابعاد و قابل معادل‌یابی (Cross-Reference):
         </div>
         <div class="mono" style="color: var(--steel-accent); font-weight: 700;">
-          ${product.equivalentTo.join(" , ")}
+          ${escapeHtmlStr(product.equivalentTo.join(" , "))}
         </div>
       </div>`
         : "";
@@ -1804,7 +1872,7 @@
         ? `
       <div class="jpc-equivalent-banner" style="margin-bottom: 1.15rem; padding: 0.75rem 1rem;">
         <span class="jpc-equivalent-text">
-          معادل ابعادی و فنی موجود در برند اختصاصی JPC (${product.jpcAlternativeCode})
+          معادل ابعادی و فنی موجود در برند اختصاصی JPC (${escapeHtmlStr(product.jpcAlternativeCode)})
         </span>
         <button type="button" class="jpc-equivalent-switch-btn" id="modal-switch-jpc-btn">
           مشاهده معادل JPC ←
@@ -1822,7 +1890,7 @@
             + افزودن به لیست استعلام
           </button>
         </div>
-        <a href="${product.datasheetUrl}" download class="btn btn-outline-tech btn-sm">
+        <a href="${escapeHtmlStr(product.datasheetUrl)}" download class="btn btn-outline-tech btn-sm">
           دانلود کاتالوگ PDF
         </a>
       </div>
@@ -1833,13 +1901,13 @@
         <div>
           <div style="font-size: 0.76rem; color: var(--text-muted);">کد فنی مدل (Technical Code)</div>
           <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.15rem;">
-            <span class="mono" style="font-size: 1.02rem; font-weight: 800; color: var(--steel-accent);">${product.code}</span>
-            <button type="button" class="copy-code-btn" id="modal-copy-code-btn" data-copy="${product.code}">
+            <span class="mono" style="font-size: 1.02rem; font-weight: 800; color: var(--steel-accent);">${escapeHtmlStr(product.code)}</span>
+            <button type="button" class="copy-code-btn" id="modal-copy-code-btn" data-copy="${escapeHtmlStr(product.code)}">
               کپی کد
             </button>
           </div>
         </div>
-        <span class="brand-badge ${product.brand === "JPC" ? "badge-jpc" : "badge-euro"}">${product.brandFa}</span>
+        <span class="brand-badge ${product.brand === "JPC" ? "badge-jpc" : "badge-euro"}">${escapeHtmlStr(product.brandFa)}</span>
       </div>
 
       ${jpcSwitchBanner}
@@ -1847,27 +1915,27 @@
       <div class="product-specs-table" style="margin-bottom: 1.15rem;">
         <div class="spec-cell">
           <span class="spec-key">دسته تجهیز</span>
-          <span class="spec-val">${product.categoryTitleFa}</span>
+          <span class="spec-val">${escapeHtmlStr(product.categoryTitleFa)}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-key">سایز پورت</span>
-          <span class="spec-val mono">${product.portSize}</span>
+          <span class="spec-val mono">${escapeHtmlStr(product.portSize)}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-key">محدوده فشار کاری</span>
-          <span class="spec-val mono">${product.pressureRange}</span>
+          <span class="spec-val mono">${escapeHtmlStr(product.pressureRange)}</span>
         </div>
         <div class="spec-cell">
           <span class="spec-key">دمای کاری</span>
-          <span class="spec-val mono">${product.operatingTemp}</span>
+          <span class="spec-val mono">${escapeHtmlStr(product.operatingTemp)}</span>
         </div>
         <div class="spec-cell spec-cell-wide">
           <span class="spec-key">جنس بدنه و ساختار آب‌بندی</span>
-          <span class="spec-val">${product.bodyMaterial}</span>
+          <span class="spec-val">${escapeHtmlStr(product.bodyMaterial)}</span>
         </div>
         <div class="spec-cell spec-cell-wide">
           <span class="spec-key">دبی / ویژگی عملکردی</span>
-          <span class="spec-val">${product.flowRate}</span>
+          <span class="spec-val">${escapeHtmlStr(product.flowRate)}</span>
         </div>
       </div>
 
@@ -1881,7 +1949,7 @@
       </div>
 
       <div style="background: var(--bg-primary); border: 1px solid var(--border-tech); padding: 0.8rem 1rem; border-radius: var(--radius-sm); margin-bottom: 0.5rem; font-size: 0.83rem;">
-        <strong>کاربردهای صنعتی:</strong> ${product.applicationsFa}
+        <strong>کاربردهای صنعتی:</strong> ${escapeHtmlStr(product.applicationsFa)}
       </div>
 
       ${footer ? "" : `<div style="margin-top: 1rem;">${actionsMarkup}</div>`}
@@ -1944,39 +2012,103 @@
   }
 
   /**
+   * Generate a LOCAL (client-side only) RFQ reference code: JPC-RFQ-XXXXXX.
+   * It is NOT a server tracking number — it only labels the prepared message.
+   */
+  function generateRfqRefCode() {
+    const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    try {
+      const buf = new Uint8Array(6);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      for (let i = 0; i < 6; i++) out += alphabet[buf[i] % alphabet.length];
+    } catch (e) {
+      for (let i = 0; i < 6; i++) {
+        out += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+    }
+    return `JPC-RFQ-${out}`;
+  }
+
+  function getContactChannels() {
+    const cfg = (window.SITE_CONFIG && window.SITE_CONFIG.contact) || {};
+    const waNumber = cfg.whatsappNumber || "989121305167";
+    return {
+      waBase: cfg.whatsappBaseUrl || `https://wa.me/${waNumber}`,
+      email: cfg.email || "info@jpciran.com",
+      phoneTel: cfg.landlineTel || "+982133110796",
+      phoneDisplay: cfg.landlinePhone || "021-33110796"
+    };
+  }
+
+  /**
+   * Honest RFQ hand-off panel.
+   * This website has NO backend that receives form data, so nothing is "registered" or "submitted".
+   * We prepare the complete inquiry text (all codes, quantities and fields preserved), and the buyer
+   * must send it through WhatsApp / Email / Phone. BOM PDF/Excel files must be attached there directly.
+   */
+  function renderRfqDispatchPanel(feedbackEl, refCode, rfqText, channel) {
+    try {
+      localStorage.setItem("jpc_last_rfq_text", rfqText);
+      localStorage.setItem("jpc_last_rfq_ref", refCode);
+    } catch (e) {
+      // ignore storage errors
+    }
+    if (!feedbackEl) return;
+
+    const ch = getContactChannels();
+    const waUrl = `${ch.waBase}?text=${encodeURIComponent(rfqText)}`;
+    const subject = `درخواست استعلام قیمت ${refCode} - شرکت جلالی پنوماتیک`;
+    const mailUrl = `mailto:${ch.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rfqText)}`;
+    const telUrl = `tel:${ch.phoneTel}`;
+
+    feedbackEl.className = "form-feedback success rfq-dispatch-panel";
+    feedbackEl.innerHTML = `
+      <div style="display:flex; flex-direction:column; gap:0.75rem;" data-rfq-channel="${escapeHtmlStr(channel)}">
+        <div style="font-weight:800;">
+          متن استعلام شما آماده ارسال است؛ برای رسیدن به کارشناسان فروش باید آن را در واتساپ یا ایمیل ارسال کنید.
+        </div>
+        <div style="font-size:0.84rem; line-height:1.8;">
+          این فرم اطلاعات را به سرور ارسال یا ذخیره نمی‌کند و تا زمانی که پیام را ارسال نکنید، استعلامی ثبت نشده است.
+          کد مرجع این پیام: <span class="mono" dir="ltr">${escapeHtmlStr(refCode)}</span>
+          (کد محلی برای پیگیری در گفتگو؛ نه شماره ثبت در سامانه).
+        </div>
+        <textarea class="form-control mono js-rfq-dispatch-text" rows="7" dir="auto" readonly aria-label="متن آماده استعلام"></textarea>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline-tech btn-sm js-rfq-dispatch-copy">کپی متن استعلام</button>
+          <a href="${escapeHtmlStr(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">ارسال در واتساپ (09121305167)</a>
+          <a href="${escapeHtmlStr(mailUrl)}" class="btn btn-outline-tech btn-sm">ارسال با ایمیل (${escapeHtmlStr(ch.email)})</a>
+          <a href="${escapeHtmlStr(telUrl)}" class="btn btn-outline-tech btn-sm" dir="ltr">تماس تلفنی ${escapeHtmlStr(ch.phoneDisplay)}</a>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.8;">
+          اگر فایل لیست اقلام (BOM) به‌صورت PDF یا Excel دارید، آن را مستقیماً در همان گفتگوی واتساپ یا ایمیل پیوست کنید؛
+          این وب‌سایت فایلی دریافت یا ذخیره نمی‌کند.
+        </div>
+      </div>
+    `;
+
+    const ta = feedbackEl.querySelector(".js-rfq-dispatch-text");
+    if (ta) ta.value = rfqText;
+    const copyBtn = feedbackEl.querySelector(".js-rfq-dispatch-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        copyTextToClipboard(rfqText, copyBtn);
+      });
+    }
+    try {
+      feedbackEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  /**
    * Handle B2B Inquiry Form & Quick Quote Modal Form Submissions
    */
   function initForms() {
-    const fileInput = document.getElementById("b2b-pdf-upload");
-    const fileStatus = document.getElementById("file-upload-status");
-    const fileZone = document.getElementById("file-upload-zone");
-
-    if (fileZone && fileInput) {
-      fileZone.addEventListener("click", () => fileInput.click());
-      fileInput.addEventListener("change", () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) {
-          if (fileStatus)
-            fileStatus.textContent =
-              "فایلی انتخاب نشده است (حداکثر ۱۵ مگابایت - PDF)";
-          return;
-        }
-        if (!file.name.toLowerCase().endsWith(".pdf")) {
-          if (fileStatus) {
-            fileStatus.textContent =
-              "خطا: لطفاً فقط فایل با فرمت PDF بارگذاری نمایید.";
-            fileStatus.style.color = "#EF4444";
-          }
-          fileInput.value = "";
-          return;
-        }
-        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-        if (fileStatus) {
-          fileStatus.textContent = `فایل انتخاب شده: ${file.name} (${sizeMB} MB)`;
-          fileStatus.style.color = "var(--status-success)";
-        }
-      });
-    }
+    // NOTE: There is intentionally NO file-upload handling here. The site has no backend that can
+    // receive/store files, so BOM PDF/Excel files must be attached directly in WhatsApp or Email
+    // (see renderRfqDispatchPanel).
 
     const b2bForm = document.getElementById("b2b-inquiry-form");
     const b2bFeedback = document.getElementById("b2b-form-feedback");
@@ -1993,9 +2125,7 @@
           brandPreference: formData.get("brandPreference"),
           technicalCodes: formData.get("technicalCodes"),
           quantity: formData.get("quantity"),
-          notes: formData.get("notes"),
-          attachedPdf:
-            fileInput && fileInput.files[0] ? fileInput.files[0].name : null
+          notes: formData.get("notes")
         };
 
         trackJpcEvent("rfq_submitted", {
@@ -2004,44 +2134,19 @@
           channel: "b2b_form"
         });
 
-        const refCode = `JPC-${Math.floor(100000 + Math.random() * 900000)}`;
-        const endpoint =
-          window.SITE_CONFIG &&
-          window.SITE_CONFIG.endpoints &&
-          window.SITE_CONFIG.endpoints.inquirySubmitUrl;
+        const refCode = generateRfqRefCode();
+        const rfqText =
+          `درخواست استعلام B2B (${refCode}) - شرکت جلالی پنوماتیک\n` +
+          `• نام شرکت/کارگاه: ${payload.companyName || "-"}\n` +
+          `• نام درخواست‌کننده: ${payload.contactPerson || "-"}\n` +
+          `• شماره تماس: ${payload.phone || "-"}\n` +
+          `• نوع سفارش: ${payload.requestType || "-"}\n` +
+          `• برند مدنظر: ${payload.brandPreference || "-"}\n` +
+          `• کد فنی / شرح اقلام: ${payload.technicalCodes || "-"}\n` +
+          `• تعداد: ${payload.quantity || "طبق لیست"}\n` +
+          (payload.notes ? `• جزئیات:\n${payload.notes}` : "");
 
-        if (b2bFeedback) {
-          const waText =
-            `درخواست استعلام B2B (${refCode}) - شرکت جلالی پنوماتیک\n` +
-            `• نام شرکت/کارگاه: ${payload.companyName}\n` +
-            `• نام درخواست‌کننده: ${payload.contactPerson}\n` +
-            `• شماره تماس: ${payload.phone}\n` +
-            `• نوع سفارش: ${payload.requestType}\n` +
-            `• برند مدنظر: ${payload.brandPreference}\n` +
-            `• کد فنی / شرح اقلام: ${payload.technicalCodes}\n` +
-            `• تعداد: ${payload.quantity || "طبق لیست"}\n` +
-            (payload.notes ? `• جزئیات:\n${payload.notes}` : "");
-
-          const waUrl = buildWhatsAppUrl(null, waText);
-          const tgUrl = buildTelegramUrl(waText);
-
-          b2bFeedback.className = "form-feedback success";
-          b2bFeedback.innerHTML = `
-            <div style="display:flex; flex-direction:column; gap:0.65rem;">
-              <div>
-                درخواست استعلام شما با کد پیگیری <span class="mono">${refCode}</span> در سامانه ثبت گردید (${endpoint}). کارشناسان فروش جلالی پنوماتیک در کوتاه‌ترین زمان پیش‌فاکتور و مشخصات فنی را ارسال خواهند کرد.
-              </div>
-              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">
-                  ارسال همزمان در واتساپ فروش
-                </a>
-                <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm">
-                  ارسال در تلگرام مهندسی فروش
-                </a>
-              </div>
-            </div>
-          `;
-        }
+        renderRfqDispatchPanel(b2bFeedback, refCode, rfqText, "b2b_form");
       });
     }
 
@@ -2057,7 +2162,7 @@
         const company = fd.get("modalCompany");
         const phone = fd.get("modalPhone");
         const qty = fd.get("modalQty");
-        const refCode = `JPC-Q${Math.floor(10000 + Math.random() * 90000)}`;
+        const refCode = generateRfqRefCode();
 
         trackJpcEvent("rfq_submitted", {
           sku: (state.selectedProduct && state.selectedProduct.code) || "QUICK_MODAL",
@@ -2065,30 +2170,14 @@
           channel: "quick_quote_modal"
         });
 
-        const waMsg =
+        const rfqText =
           `استعلام سریع محصول (${refCode}) - جلالی پنوماتیک\n` +
-          `• کد فنی و محصول: ${techCode}\n` +
-          `• تعداد درخواستی: ${qty}\n` +
-          `• نام مجموعه: ${company}\n` +
-          `• شماره تماس/واتساپ: ${phone}`;
+          `• کد فنی و محصول: ${techCode || "-"}\n` +
+          `• تعداد و توضیحات: ${qty || "-"}\n` +
+          `• نام مجموعه: ${company || "-"}\n` +
+          `• شماره تماس/واتساپ: ${phone || "-"}`;
 
-        const waUrl = buildWhatsAppUrl(null, waMsg);
-
-        if (modalFeedback) {
-          modalFeedback.className = "form-feedback success";
-          modalFeedback.innerHTML = `
-            <div style="display:flex; flex-direction:column; gap:0.6rem;">
-              <div>
-                استعلام قیمت برای <span class="mono">${techCode}</span> با کد <span class="mono">${refCode}</span> ثبت شد.
-              </div>
-              <div>
-                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">
-                  ادامه گفتگو و دریافت فوری قیمت در واتساپ
-                </a>
-              </div>
-            </div>
-          `;
-        }
+        renderRfqDispatchPanel(modalFeedback, refCode, rfqText, "quick_quote_modal");
       });
     }
   }
@@ -2148,7 +2237,7 @@
       if (ranked.length === 0) {
         resultBox.innerHTML = `
           <div style="padding:0.85rem 1rem; background:var(--bg-primary); border:1px solid var(--border-tech); border-radius:var(--radius-sm); font-size:0.83rem; line-height:1.7;">
-            <div>کد <strong class="mono" dir="ltr">${rawVal}</strong> در جدول معادل‌های نمونه یافت نشد.</div>
+            <div>کد <strong class="mono" dir="ltr">${escapeHtmlStr(rawVal)}</strong> در جدول معادل‌های نمونه یافت نشد.</div>
             <div style="color:var(--text-secondary); margin-top:0.2rem;">
               توجه مهندسی: جایگزینی قطعه صرفاً بر اساس سایز ظاهری مجاز نیست. کد فنی یا تصویر پلاک را برای بررسی دقیق کارشناسان فنی ارسال نمایید:
             </div>
@@ -2188,22 +2277,22 @@
               <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
                 <div>
                   <div style="font-size:0.86rem; font-weight:800; color:var(--text-primary);">
-                    <span class="mono" dir="ltr" style="color:var(--steel-accent);">${m.code}</span> — ${m.nameFa}
+                    <span class="mono" dir="ltr" style="color:var(--steel-accent);">${escapeHtmlStr(m.code)}</span> — ${escapeHtmlStr(m.nameFa)}
                   </div>
                   <div style="font-size:0.77rem; color:var(--text-secondary); margin-top:0.2rem;">
-                    سایز پورت: <span class="mono" dir="ltr">${m.portSize}</span> | فشار: <span class="mono" dir="ltr">${m.pressureRange}</span>
+                    سایز پورت: <span class="mono" dir="ltr">${escapeHtmlStr(m.portSize)}</span> | فشار: <span class="mono" dir="ltr">${escapeHtmlStr(m.pressureRange)}</span>
                     ${
                       jpcAlt
-                        ? ` | <strong style="color:var(--amber-hover);">پیشنهاد هم‌ابعاد JPC: <span class="mono" dir="ltr">${jpcAlt.code}</span></strong>`
+                        ? ` | <strong style="color:var(--amber-hover);">پیشنهاد هم‌ابعاد JPC: <span class="mono" dir="ltr">${escapeHtmlStr(jpcAlt.code)}</span></strong>`
                         : ""
                     }
                   </div>
                 </div>
                 <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-rfq-add btn-xs js-xref-add" data-id="${(jpcAlt || m).id}">
-                    + افزودن ${(jpcAlt || m).code} به سبد استعلام
+                  <button type="button" class="btn btn-rfq-add btn-xs js-xref-add" data-id="${escapeHtmlStr((jpcAlt || m).id)}">
+                    + افزودن ${escapeHtmlStr((jpcAlt || m).code)} به سبد استعلام
                   </button>
-                  <button type="button" class="btn btn-outline-tech btn-xs js-xref-spec" data-id="${m.id}">
+                  <button type="button" class="btn btn-outline-tech btn-xs js-xref-spec" data-id="${escapeHtmlStr(m.id)}">
                     مشخصات فنی
                   </button>
                   <a href="${buildWhatsAppUrl(jpcAlt || m, `سلام، جهت تأیید نهایی معادل‌یابی کد "${rawVal}" با مدل "${(jpcAlt || m).code}" و تطبیق پارامترهای فنی پیام می‌دهم.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-tech btn-xs">
@@ -2215,7 +2304,7 @@
                 <div><strong>${compatibilityBasis}</strong></div>
                 ${
                   missingParams.length > 0
-                    ? `<div style="margin-top:0.15rem; color:var(--text-secondary);">پارامترهای نیازمند تعیین در استعلام: <strong>${missingParams.join(" ، ")}</strong></div>`
+                    ? `<div style="margin-top:0.15rem; color:var(--text-secondary);">پارامترهای نیازمند تعیین در استعلام: <strong>${escapeHtmlStr(missingParams.join(" ، "))}</strong></div>`
                     : ""
                 }
               </div>
@@ -2415,14 +2504,6 @@
     const acPanel = document.getElementById("hero-tech-autocomplete");
     let acActiveIndex = -1;
     let acCurrentMatches = [];
-
-    function escapeHtmlStr(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
 
     function highlightCodeText(text, query) {
       const safeText = escapeHtmlStr(text);
@@ -2805,8 +2886,7 @@
     document.querySelectorAll(".js-add-rfq-btn").forEach((btn) => {
       if (!btn.closest("#catalog-products-grid")) {
         btn.addEventListener("click", () => {
-          const pid = btn.getAttribute("data-id");
-          const prod = findProductById(pid);
+          const prod = resolveProductFromTrigger(btn);
           if (prod) {
             addToRfqList(prod);
           }
@@ -2818,7 +2898,19 @@
       if (!btn.closest("#catalog-products-grid")) {
         btn.addEventListener("click", () => {
           const pid = btn.getAttribute("data-id");
-          const prod = findProductById(pid);
+          const bomContext = btn.getAttribute("data-bom-context");
+          if (bomContext) {
+            const bomCode = btn.getAttribute("data-bom-code") || "FACTORY-BOM-LIST";
+            openQuickQuoteModal({
+              id: pid || "factory-bom",
+              code: bomCode,
+              nameFa: bomContext,
+              brand: "JPC",
+              category: "all"
+            });
+            return;
+          }
+          const prod = resolveProductFromTrigger(btn);
           if (prod) {
             openQuickQuoteModal(prod);
           }

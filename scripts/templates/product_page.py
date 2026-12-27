@@ -10,6 +10,7 @@ import math
 import urllib.parse
 from .common import (
     SITE_DOMAIN,
+    build_b2b_bom_callout,
     build_base_jsonld_graph,
     esc,
     get_schematic_svg,
@@ -126,6 +127,50 @@ def build_product_quick_answer(product: dict) -> str:
     )
 
 
+LEGACY_THIRD_PARTY_CAVEAT_FA = (
+    "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند."
+)
+JPC_PROPRIETARY_CAVEAT_FA = (
+    "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ "
+    "ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد."
+)
+JPC_PROPRIETARY_FAQ_CHECK_FA = (
+    "تأیید ابعاد نهایی و مشخصات فنی سری اختصاصی JPC توسط شرکت جلالی پنوماتیک پیش از ارسال"
+)
+
+
+def is_jpc_proprietary(product: dict) -> bool:
+    """JPC's own proprietary brand (manufacturer 'JPC' / manufacturerId 'jpc' / slug or id starting with 'jpc-')."""
+    manufacturer_id = str(product.get("manufacturerId") or "").strip().lower()
+    manufacturer = str(product.get("manufacturer") or "").strip().lower()
+    brand = str(product.get("brand") or "").strip().upper()
+    ident = str(product.get("id") or "").strip().lower()
+    slug = str((product.get("seo") or {}).get("urlSlug") or "").strip("/").replace("product/", "").lower()
+    return (
+        manufacturer_id == "jpc"
+        or manufacturer == "jpc"
+        or brand == "JPC"
+        or ident.startswith("jpc-")
+        or slug.startswith("jpc-")
+    )
+
+
+def effective_caveat_fa(product: dict) -> str:
+    """
+    Caveat shown to buyers. Third-party brands (Festo, Norgren, Bosch Rexroth) keep the independent-verification
+    disclaimer. JPC's OWN proprietary products must NOT claim "not verified independently of the manufacturer"
+    (JPC is the brand owner) — they state clearly that the series is supplied by JPC with final specs
+    confirmed before dispatch.
+    """
+    caveat = (product.get("caveatsFa") or "").strip()
+    if not is_jpc_proprietary(product):
+        return caveat
+    caveat = caveat.replace(LEGACY_THIRD_PARTY_CAVEAT_FA, "").strip()
+    if JPC_PROPRIETARY_CAVEAT_FA in caveat:
+        return caveat
+    return f"{caveat} {JPC_PROPRIETARY_CAVEAT_FA}".strip()
+
+
 def build_product_faqs(product: dict) -> list:
     ta = product.get("technicalAttributes", {})
     model = product["modelCode"]
@@ -141,7 +186,8 @@ def build_product_faqs(product: dict) -> list:
     volt = ta.get("coilVoltage")
     tube = ta.get("tubeOdMm")
     flow = ta.get("flowRateLMin")
-    caveat = product.get("caveatsFa", "")
+    caveat = effective_caveat_fa(product)
+    faq_check_item = JPC_PROPRIETARY_FAQ_CHECK_FA if is_jpc_proprietary(product) else caveat
 
     faqs = []
     if bore and stroke:
@@ -191,7 +237,7 @@ def build_product_faqs(product: dict) -> list:
 
     faqs.append((
         f"پیش از جایگزینی کد {model} با برند اختصاصی JPC یا برندهای دیگر چه مواردی باید کنترل شود؟",
-        f"علاوه بر تطابق عملکردی در فشار کاری ({press})، واحد مهندسی JPC چهار پارامتر کلیدی را قبل از هرگونه جایگزینی بین‌برندی کنترل می‌کند: ۱) استاندارد ابعادی نصب و فاصله پیچ‌ها (مانند ISO 15552 یا الگوی منیفولد)، ۲) سایز و نوع رزوه پورت ({port} — موازی G در برابر مخروطی R/NPT)، ۳) ولتاژ و توان بوبین یا نوع شیار سنسور مگنتی، و ۴) {caveat or 'شرایط دمای محیط و نوع سیال'}."
+        f"علاوه بر تطابق عملکردی در فشار کاری ({press})، واحد مهندسی JPC چهار پارامتر کلیدی را قبل از هرگونه جایگزینی بین‌برندی کنترل می‌کند: ۱) استاندارد ابعادی نصب و فاصله پیچ‌ها (مانند ISO 15552 یا الگوی منیفولد)، ۲) سایز و نوع رزوه پورت ({port} — موازی G در برابر مخروطی R/NPT)، ۳) ولتاژ و توان بوبین یا نوع شیار سنسور مگنتی، و ۴) {faq_check_item or 'شرایط دمای محیط و نوع سیال'}."
     ))
 
     faqs.append((
@@ -490,6 +536,11 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
 
     quick_answer_text = build_product_quick_answer(product)
     cmp_href, cmp_label = _get_compare_guide_for_product(product)
+    bom_callout_html = build_b2b_bom_callout(
+        context_label=f"{product['titleFa']} ({model_code})",
+        product_id=product["id"],
+        bom_code=f"BOM-{model_code}",
+    )
 
     main_html = f"""
     <!-- SECTION A — BREADCRUMB NAVIGATION -->
@@ -717,6 +768,8 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
       </div>
     </section>
 
+{bom_callout_html}
+
     <!-- SECTION G — TECHNICAL EXPLANATION & CAVEATS -->
     <section class="section" id="technical-explanation" style="padding: 1.5rem 0;">
       <div class="container">
@@ -738,7 +791,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
             <div style="background: #F8FAFC; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem;">
               <h3 style="font-size: 0.92rem; font-weight: 800; color: #10243A; margin-bottom: 0.45rem;">۲. نکات کنترل و تطبیق پیش از نصب</h3>
               <p style="font-size: 0.84rem; color: #475569; line-height: 1.8; margin: 0;">
-                {esc(product['caveatsFa'])}
+                {esc(effective_caveat_fa(product))}
               </p>
             </div>
           </div>

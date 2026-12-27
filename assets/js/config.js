@@ -63,10 +63,10 @@ const SITE_CONFIG = {
   },
 
   endpoints: {
-    inquirySubmitUrl: "https://api.jpciran.com/v1/b2b-inquiry",
-    enableMockSubmission: true,
-    maxUploadSizeMB: 15,
-    allowedFileTypes: [".pdf"]
+    // No backend receives RFQ form data: the site prepares the inquiry text and the buyer sends it via
+    // WhatsApp / Email / Phone. Leave inquirySubmitUrl empty until a real endpoint exists.
+    inquirySubmitUrl: "",
+    enableMockSubmission: false
   },
 
   catalogs: {
