@@ -5,29 +5,37 @@
 
 ---
 
-## 1. معرفی رسمی مجموعه (Corporate Profile)
+## 1. معرفی رسمی مجموعه و مرجعیت (Corporate Profile & Authority)
 
-- **نام شرکت:** شرکت جلالی پنوماتیک (JPC)
-- **مؤسس و مدیریت مجموعه:** با مدیریت امیر جلالی (Amir Jalali)
+- **نام شرکت:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)
+- **مؤسس و مدیریت مجموعه:** امیر جلالی (Amir Jalali)
 - **برند تجاری اختصاصی:** JPC (Jalali Pneumatic Company)
 - **دامنه رسمی:** `https://jpciran.com`
-- **حوزه فعالیت:** تأمین تخصصی تجهیزات پنوماتیک صنعتی، شیرهای برقی، جک‌های پنوماتیک ISO 15552، واحدهای مراقبت هوا (FRL) و اتصالات در ایران.
+- **حوزه فعالیت:** تأمین تخصصی تجهیزات پنوماتیک صنعتی، شیرهای برقی ۵/۲ و ۵/۳، جک‌های پنوماتیک ISO 15552، واحدهای مراقبت هوا (FRL)، شیلنگ و اتصالات فشاری در ایران.
 - **آدرس فروشگاه مرکزی:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱
 - **تلفن‌های ثابت:** `021-33110796` | `021-33932529`
-- **همراه و واتساپ:** `09121305167` (`https://wa.me/989121305167`)
+- **همراه و استعلام B2B واتساپ (RFQ / BOM):** `09121305167` (`https://wa.me/989121305167`)
 - **ساعات کاری:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰
 - **دستیار هوشمند تشخیص پلاک (AI):** `https://ai.jpciran.com`
+- **گستره کاتالوگ زنده:** 46 صفحه تخصصی محصول منتشرشده از ۵۰۰ کد فنی ساختاردهی‌شده (454 کد در جستجوی فنی/BOM) | مجموع 111 آدرس Canonical در `sitemap.xml`.
 
 ---
 
-## 2. معماری صفحات و راهنمای مسیرهای سایت (106 Indexable Canonical URLs | 46 Published Product Pages)
+## 2. معماری صفحات و راهنمای مسیرهای سایت (111 Indexable Canonical URLs | 46 Published / 500 Total SKUs)
 
-### الف) صفحات اصلی و راهنماهای مهندسی (Root Landing & Technical Guides)
+### الف) مرکز راهنماهای مهندسی و ۶ راهنمای جامع B2B (`/guides/`)
+- مرکز جامع راهنماهای مهندسی و خرید پنوماتیک صنعتی: https://jpciran.com/guides/
+- راهنمای خرید جک پنوماتیک استاندارد ISO 15552 (Festo DSBC و DNC + محاسبه نیرو): https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/
+- راهنمای جامع انتخاب و خرید شیر برقی پنوماتیک ۵/۲ و ۵/۳ (Festo VUVG، VUVS، MFH و معادل‌ها): https://jpciran.com/guides/solenoid-valve-selection-guide/
+- راهنمای انتخاب شیلنگ پنوماتیک (PUN) و اتصالات سریع (QS) و جلوگیری از نشتی هوای فشرده: https://jpciran.com/guides/pneumatic-tubing-fittings-guide/
+- جدول و راهنمای جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ Norgren ↔ Bosch Rexroth/AVENTICS ↔ Airtac ↔ JPC): https://jpciran.com/guides/pneumatic-cross-reference-guide/
+- مرکز جامع انتخاب و محاسبه واحد مراقبت هوای فشرده (FRL): https://jpciran.com/guides/frl-air-preparation-guide/
+- مرکز عیبیابی مدارهای پنوماتیک و تشخیص و جایگزینی قطعات: https://jpciran.com/guides/pneumatic-troubleshooting-guide/
+
+### ب) صفحات اصلی و راهنماهای پایه (Root Landing & Legacy Guides)
 - صفحه اصلی و جستجوی ۸سطحی ۵۰۰ کد فنی: https://jpciran.com/
 - کاتالوگ جامع محصولات پنوماتیک (۵۰۰ کد فنی): https://jpciran.com/products/
 - مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک: https://jpciran.com/compare/
-- مرکز جامع انتخاب و محاسبه واحد مراقبت هوای فشرده (FRL): https://jpciran.com/guides/frl-air-preparation-guide/
-- مرکز عیبیابی مدارهای پنوماتیک و تشخیص قطعات: https://jpciran.com/guides/pneumatic-troubleshooting-guide/
 - شیرهای برقی پنوماتیک (3/2, 5/2, 5/3): https://jpciran.com/solenoid-valves.html
 - جک و سیلندر پنوماتیک (ISO 15552 & 6432): https://jpciran.com/pneumatic-cylinders.html
 - واحد مراقبت هوا (FRL)، رگولاتور، فلوکنترل و اتصالات: https://jpciran.com/frl-accessories.html
@@ -36,9 +44,8 @@
 - راهنمای انتخاب شیر برقی پنوماتیک: https://jpciran.com/solenoid-valve-guide.html
 - فروشگاه پنوماتیک لاله‌زار تهران: https://jpciran.com/pneumatics-lalehzar-tehran.html
 - پنوماتیک چیست و معرفی برند JPC: https://jpciran.com/what-is-pneumatics-jpc.html
-- دستیار هوشمند تشخیص پلاک AI: https://ai.jpciran.com
 
-### ب) ۸ صفحه دسته‌بندی تخصصی (`/products/<category>/`)
+### ج) ۸ صفحه دسته‌بندی تخصصی (`/products/<category>/`)
 - جک و سیلندر پنوماتیک: https://jpciran.com/products/pneumatic-cylinders/
 - شیرهای برقی و کنترل جهت: https://jpciran.com/products/solenoid-valves/
 - واحد مراقبت و آماده‌سازی هوا (FRL): https://jpciran.com/products/air-preparation/
@@ -48,22 +55,31 @@
 - رگلاتورهای فشار و فیلتر رگلاتور: https://jpciran.com/products/pressure-regulators/
 - صداخفه‌کن و سایلنسر پنوماتیک: https://jpciran.com/products/silencers-exhaust/
 
-### ج) ۴ صفحه برند و شفافیت نقش تأمین (`/brands/<brand>/`)
-- برند اختصاصی JPC (Proprietary Brand): https://jpciran.com/brands/jpc/
-- فستو آلمان (Festo — 400 catalog SKUs): https://jpciran.com/brands/festo/
-- نورگرن (Norgren — 55 catalog SKUs): https://jpciran.com/brands/norgren/
-- بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS — 35 historical legacy reference SKUs): https://jpciran.com/brands/bosch-rexroth/
+### د) ۴ صفحه برند و شفافیت نقش تأمین (`/brands/<brand>/`)
+- برند اختصاصی JPC (Proprietary Brand — 10 flagship SKUs): https://jpciran.com/brands/jpc/
+- فستو آلمان (Festo — 400 catalog SKUs: DSBC/DSBC-D3 & QS): https://jpciran.com/brands/festo/
+- نورگرن (Norgren — 55 catalog SKUs: V60/V61/V63, Excelon BL72–BL74, T40): https://jpciran.com/brands/norgren/
+- بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS — 35 historical HF03-LG legacy SKUs): https://jpciran.com/brands/bosch-rexroth/
 
-### د) ۳۰ صفحه خانواده و سری فنی (`/series/<family>/`)
+### هـ) ۳۰ صفحه خانواده و سری فنی (`/series/<family>/`)
 - سری‌های JPC: `/series/jpc-4v210/`, `/series/jpc-4v220/`, `/series/jpc-4v330c/`, `/series/jpc-3v210/`, `/series/jpc-dnc/`, `/series/jpc-sc/`, `/series/jpc-advu/`, `/series/jpc-mal/`, `/series/jpc-ac4010/`, `/series/jpc-hvff/`
 - سری‌های Festo: `/series/festo-dsbc/`, `/series/festo-dsbc-d3/`, `/series/festo-qs/`, `/series/festo-qs-reducing/`, `/series/festo-qss/`, `/series/festo-qss-f/`, `/series/festo-qssf/`, `/series/festo-qsc/`, `/series/festo-qs-h/`, `/series/festo-qsh/`, `/series/festo-qsl-h/`, `/series/festo-qslv/`
 - سری‌های Norgren: `/series/norgren-v60/`, `/series/norgren-v61/`, `/series/norgren-v63/`, `/series/norgren-bl72/`, `/series/norgren-bl73/`, `/series/norgren-bl74/`, `/series/norgren-t40/`
 - سری تاریخی Bosch Rexroth / AVENTICS: `/series/rexroth-hf03-lg/`
 
-### هـ) مرکز مقایسه فنی و ۵ راهنمای تخصصی معادل‌یابی (`/compare/`)
+### و) مرکز مقایسه فنی و ۵ راهنمای تخصصی معادل‌یابی (`/compare/`)
 - مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک: https://jpciran.com/compare/
 - مقایسه جک پنوماتیک Festo DSBC با جک‌های استاندارد ISO 15552 (سری JPC DNC): https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/
 - مقایسه شیر برقی Festo سری MFH با شیرهای برقی JPC سری 4V: https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/
 - مقایسه شیر برقی کامپکت Festo VUVG با شیرهای منیفولدی استاندارد: https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/
 - مقایسه واحد مراقبت هوا Festo سری MS با واحدهای مراقبت JPC سری AC: https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/
 - راهنمای شناسایی و جایگزینی سیستم جزیره‌ای Bosch Rexroth / AVENTICS سری HF03-LG (کد 0820055051): https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/
+
+---
+
+## 3. حقایق تاییدشده معادل‌یابی مهندسی (Verified Cross-Reference Facts)
+
+- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (identical ISO 15552 mounting footprint; verify T-slot sensor groove & PPV/PPS cushioning). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.
+- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.
+- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (replace complete FRL assembly, not single sub-modules).
+- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Verified catalog SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for B2B RFQ verification.

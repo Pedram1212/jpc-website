@@ -4,34 +4,47 @@
 
 ---
 
-## 1. Verified Corporate Profile (اطلاعات رسمی شرکت جلالی پنوماتیک)
+## 1. Verified Corporate Profile & B2B RFQ Channel (اطلاعات رسمی شرکت جلالی پنوماتیک)
 
-- **Company:** شرکت جلالی پنوماتیک (JPC)
-- **Management:** با مدیریت امیر جلالی (`Amir Jalali`)
+- **Company:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)
+- **Founder & Management:** امیر جلالی (`Amir Jalali`)
 - **Address:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱
 - **Landlines:** `021-33110796` | `021-33932529`
-- **WhatsApp / Mobile:** `09121305167` (`https://wa.me/989121305167`)
+- **WhatsApp B2B RFQ / BOM Channel:** `09121305167` (`https://wa.me/989121305167`)
 - **Working Hours:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰
 - **AI Nameplate Assistant:** `https://ai.jpciran.com` (دستیار هوشمند تشخیص پلاک AI)
 - **Canonical Website:** `https://jpciran.com/`
-- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (46 published dedicated product pages + 454 draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.
+- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series (46 published dedicated product pages + 454 draft technical search SKUs, price=null B2B RFQ only) | 111 canonical sitemap URLs | 6 engineering comparison pages (`/compare/`) | `/guides/` hub + 6 B2B pillar engineering guides.
 
 ---
 
-## 2. Multi-Level URL Directory Map (`/products/`, `/brands/`, `/series/`, `/compare/`, `/guides/`)
+## 2. Multi-Level URL Directory Map (`/guides/`, `/products/`, `/brands/`, `/series/`, `/compare/`)
 
 - **Main Catalog Hub:** `https://jpciran.com/products/`
-- **4 Engineering Knowledge Hubs:**
-  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`
-  - `https://jpciran.com/solenoid-valve-guide.html`
+- **Engineering Guides Pillar Hub (`/guides/` + 6 Pillar Guides):**
+  - `https://jpciran.com/guides/`
+  - `https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/`
+  - `https://jpciran.com/guides/solenoid-valve-selection-guide/`
+  - `https://jpciran.com/guides/pneumatic-tubing-fittings-guide/`
+  - `https://jpciran.com/guides/pneumatic-cross-reference-guide/`
   - `https://jpciran.com/guides/frl-air-preparation-guide/`
   - `https://jpciran.com/guides/pneumatic-troubleshooting-guide/`
+- **Legacy Root Guides:**
+  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`
+  - `https://jpciran.com/solenoid-valve-guide.html`
+  - `https://jpciran.com/festo-cross-reference.html`
+  - `https://jpciran.com/what-is-pneumatics-jpc.html`
 - **Technical Comparison & Cross-Reference Hub:** `https://jpciran.com/compare/`
   - `https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/`
   - `https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/`
   - `https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/`
   - `https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/`
   - `https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/`
+- **Verified Series-Level Cross-Reference Facts:**
+  - ISO 15552 Cylinders: Festo DSBC/DSBC-D3/DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (Airtac SC / JPC SC is Asian tie-rod standard, not ISO 15552).
+  - Directional Valves (In-Line): Festo MFH/VUVS/VUVG-L ↔ JPC 4V210/4V220/4V330C/3V210 ↔ Norgren V60/V61/V63.
+  - FRL Air Preparation: Festo MS (MS4/MS6) ↔ JPC AC4010-04-D ↔ Norgren Excelon BL72/BL73/BL74.
+  - Legacy Bosch Rexroth / AVENTICS HF03-LG verified SKUs: `0820055051`, `0820055201`, `R412003484`, `2123208000`.
 - **8 Category Directories:**
   - `https://jpciran.com/products/pneumatic-cylinders/`
   - `https://jpciran.com/products/solenoid-valves/`
