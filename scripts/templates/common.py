@@ -174,6 +174,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         <a href="{cat_frl}" class="nav-link {'active' if active_section == 'frl' else ''}">واحد مراقبت</a>
         <a href="{cat_fit}" class="nav-link {'active' if active_section == 'fittings' else ''}">اتصالات و شیلنگ</a>
         <a href="/brands/jpc/" class="nav-link nav-link-jpc {'active' if active_section == 'brands' else ''}">برندها</a>
+        <a href="/guides/" class="nav-link {'active' if active_section == 'guides' else ''}">راهنماهای فنی</a>
         <a href="/festo-cross-reference.html" class="nav-link">معادل‌یابی فنی</a>
         <a href="/#calculator" class="nav-link">ابزارهای مهندسی</a>
         <a href="/pneumatics-lalehzar-tehran.html" class="nav-link">تماس و آدرس</a>
@@ -282,6 +283,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
       <a href="/brands/festo/" class="mobile-nav-link">کاتالوگ و معادل‌یابی فستو (Festo)</a>
       <a href="/brands/norgren/" class="mobile-nav-link">کاتالوگ و معادل‌یابی نورگرن (Norgren)</a>
       <a href="/brands/bosch-rexroth/" class="mobile-nav-link">نمایه کدهای تاریخی Bosch Rexroth / AVENTICS</a>
+      <a href="/guides/" class="mobile-nav-link" style="font-weight: 800;">مرکز راهنماهای مهندسی و خرید پنوماتیک (/guides/)</a>
       <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="mobile-nav-link" style="color: #087F8C; font-weight: 800;">✦ دستیار هوشمند تشخیص پلاک (AI)</a>
       <a href="/festo-cross-reference.html" class="mobile-nav-link">جدول معادل‌یابی فستو، نورگرن و رکسروت</a>
       <a href="/#calculator" class="mobile-nav-link">محاسبه‌گر مهندسی نیروی جک پنوماتیک</a>
@@ -666,13 +668,15 @@ def build_modals_and_footer(base_prefix: str = "") -> str:
         </div>
 
         <div>
-          <h4 class="footer-col-title">مقالات تخصصی و نقشه‌های سایت</h4>
+          <h4 class="footer-col-title">راهنماهای مهندسی و نقشه‌های سایت</h4>
           <ul class="footer-links">
-            <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
-            <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
-            <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
+            <li><a href="/guides/" style="color:#F28C28; font-weight:700;">مرکز جامع راهنماهای مهندسی و خرید (/guides/)</a></li>
+            <li><a href="/guides/iso-15552-pneumatic-cylinder-guide/">راهنمای خرید جک ISO 15552 (Festo DSBC و DNC)</a></li>
+            <li><a href="/guides/solenoid-valve-selection-guide/">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ (VUVG/MFH)</a></li>
+            <li><a href="/guides/pneumatic-cross-reference-guide/">جدول جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ JPC)</a></li>
+            <li><a href="/guides/pneumatic-tubing-fittings-guide/">راهنمای شیلنگ PUN و اتصالات سریع QS</a></li>
+            <li><a href="/guides/frl-air-preparation-guide/">مرکز انتخاب واحد مراقبت هوا (FRL)</a></li>
             <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لاله‌زار تهران</a></li>
-            <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
             <li><a href="{base_prefix}assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
             <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
           </ul>
@@ -742,13 +746,13 @@ def build_base_jsonld_graph(canonical_url: str, breadcrumbs: list, extra_nodes: 
     breadcrumb_items = []
     for idx, (name, url) in enumerate(breadcrumbs):
         clean_name = str(name or "").strip()
-        clean_url = str(url or "").strip()
-        if not clean_name or not clean_url:
+        clean_url = str(url or "").strip().replace("https://www.jpciran.com", SITE_DOMAIN).replace("https://jalalipneumatic.ir", SITE_DOMAIN)
+        if not clean_name or not clean_url.startswith(f"{SITE_DOMAIN}/"):
             raise ValueError(f"Invalid BreadcrumbList item at pos {idx + 1} for {canonical_url}: name={name!r}, item={url!r}")
         breadcrumb_items.append(
             {
                 "@type": "ListItem",
-                "position": idx + 1,
+                "position": int(idx + 1),
                 "name": clean_name,
                 "item": clean_url,
             }

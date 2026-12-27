@@ -407,9 +407,9 @@ def build_shared_header_and_drawers(filename: str) -> str:
           <span>برندها</span>
           <span class="nav-link-badge" dir="ltr">JPC</span>
         </a>
+        <a href="/guides/" class="nav-link{nav_docs_active}">راهنماهای فنی</a>
         <a href="/festo-cross-reference.html" class="nav-link{nav_xref_active}">معادلیابی قطعات</a>
         <a href="{prefix}#calculator" class="nav-link">ابزارهای مهندسی</a>
-        <a href="/what-is-pneumatics-jpc.html" class="nav-link{nav_docs_active}">مقالات تخصصی</a>
         <a href="/pneumatics-lalehzar-tehran.html" class="nav-link{nav_about_active}">درباره ما</a>
         <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-ai">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M5 3v4M3 5h4M19 17v4M17 19h4"></path></svg>
@@ -531,6 +531,10 @@ def build_shared_header_and_drawers(filename: str) -> str:
         <a href="{prefix}#calculator" class="mobile-nav-link">
           <span>ابزارهای مهندسی (محاسبه‌گر نیروی جک)</span>
           <span class="mono" dir="ltr">N / kgf</span>
+        </a>
+        <a href="/guides/" class="mobile-nav-link">
+          <span>مرکز جامع راهنماهای مهندسی و خرید (/guides/)</span>
+          <span class="mono" dir="ltr">GUIDES</span>
         </a>
         <a href="/what-is-pneumatics-jpc.html" class="mobile-nav-link">
           <span>مقالات تخصصی پنوماتیک</span>
@@ -722,13 +726,15 @@ def build_shared_footer(filename: str) -> str:
         </div>
 
         <div>
-          <h4 class="footer-col-title">مقالات تخصصی و نقشه‌های سایت</h4>
+          <h4 class="footer-col-title">راهنماهای مهندسی و نقشه‌های سایت</h4>
           <ul class="footer-links">
-            <li><a href="/festo-cross-reference.html">جدول معادل‌یابی فستو، نورگرن و رکسروت به JPC</a></li>
-            <li><a href="/pneumatic-cylinder-buying-guide.html">راهنمای خرید جک پنوماتیک</a></li>
-            <li><a href="/solenoid-valve-guide.html">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳</a></li>
+            <li><a href="/guides/" style="color:#F28C28; font-weight:700;">مرکز جامع راهنماهای مهندسی و خرید (/guides/)</a></li>
+            <li><a href="/guides/iso-15552-pneumatic-cylinder-guide/">راهنمای خرید جک ISO 15552 (Festo DSBC و DNC)</a></li>
+            <li><a href="/guides/solenoid-valve-selection-guide/">راهنمای انتخاب شیر برقی ۵/۲ و ۵/۳ (VUVG/MFH)</a></li>
+            <li><a href="/guides/pneumatic-cross-reference-guide/">جدول جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ JPC)</a></li>
+            <li><a href="/guides/pneumatic-tubing-fittings-guide/">راهنمای شیلنگ PUN و اتصالات سریع QS</a></li>
+            <li><a href="/guides/frl-air-preparation-guide/">مرکز انتخاب واحد مراقبت هوا (FRL)</a></li>
             <li><a href="/pneumatics-lalehzar-tehran.html">فروشگاه پنوماتیک لاله‌زار تهران</a></li>
-            <li><a href="/what-is-pneumatics-jpc.html">پنوماتیک چیست و معرفی برند JPC</a></li>
             <li><a href="/assets/docs/jpc-general-catalog.pdf" download>دانلود کاتالوگ جامع JPC (PDF)</a></li>
             <li><a href="/sitemap.xml" target="_blank">نقشه سایت (sitemap.xml)</a> | <a href="/llms.txt" target="_blank">llms.txt</a></li>
           </ul>
@@ -966,7 +972,7 @@ def update_catalog_ssr_in_html(html_path: Path, category_filter: str, page_url: 
     return len(filtered)
 
 
-def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: int = 44) -> None:
+def generate_llms_txt(out_path: Path, total_urls: int = 111, published_count: int = 46) -> None:
     lines = [
         "# شرکت جلالی پنوماتیک | JPC – Jalali Pneumatic Company",
         "",
@@ -975,29 +981,37 @@ def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: in
         "",
         "---",
         "",
-        "## 1. معرفی رسمی مجموعه (Corporate Profile)",
+        "## 1. معرفی رسمی مجموعه و مرجعیت (Corporate Profile & Authority)",
         "",
-        "- **نام شرکت:** شرکت جلالی پنوماتیک (JPC)",
-        "- **مؤسس و مدیریت مجموعه:** با مدیریت امیر جلالی (Amir Jalali)",
+        "- **نام شرکت:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)",
+        "- **مؤسس و مدیریت مجموعه:** امیر جلالی (Amir Jalali)",
         "- **برند تجاری اختصاصی:** JPC (Jalali Pneumatic Company)",
         "- **دامنه رسمی:** `https://jpciran.com`",
-        "- **حوزه فعالیت:** تأمین تخصصی تجهیزات پنوماتیک صنعتی، شیرهای برقی، جک‌های پنوماتیک ISO 15552، واحدهای مراقبت هوا (FRL) و اتصالات در ایران.",
+        "- **حوزه فعالیت:** تأمین تخصصی تجهیزات پنوماتیک صنعتی، شیرهای برقی ۵/۲ و ۵/۳، جک‌های پنوماتیک ISO 15552، واحدهای مراقبت هوا (FRL)، شیلنگ و اتصالات فشاری در ایران.",
         "- **آدرس فروشگاه مرکزی:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱",
         "- **تلفن‌های ثابت:** `021-33110796` | `021-33932529`",
-        "- **همراه و واتساپ:** `09121305167` (`https://wa.me/989121305167`)",
+        "- **همراه و استعلام B2B واتساپ (RFQ / BOM):** `09121305167` (`https://wa.me/989121305167`)",
         "- **ساعات کاری:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
         "- **دستیار هوشمند تشخیص پلاک (AI):** `https://ai.jpciran.com`",
+        f"- **گستره کاتالوگ زنده:** {published_count} صفحه تخصصی محصول منتشرشده از ۵۰۰ کد فنی ساختاردهی‌شده ({500 - published_count} کد در جستجوی فنی/BOM) | مجموع {total_urls} آدرس Canonical در `sitemap.xml`.",
         "",
         "---",
         "",
-        f"## 2. معماری صفحات و راهنمای مسیرهای سایت ({total_urls} Indexable Canonical URLs | {published_count} Published Product Pages)",
+        f"## 2. معماری صفحات و راهنمای مسیرهای سایت ({total_urls} Indexable Canonical URLs | {published_count} Published / 500 Total SKUs)",
         "",
-        "### الف) صفحات اصلی و راهنماهای مهندسی (Root Landing & Technical Guides)",
+        "### الف) مرکز راهنماهای مهندسی و ۶ راهنمای جامع B2B (`/guides/`)",
+        "- مرکز جامع راهنماهای مهندسی و خرید پنوماتیک صنعتی: https://jpciran.com/guides/",
+        "- راهنمای خرید جک پنوماتیک استاندارد ISO 15552 (Festo DSBC و DNC + محاسبه نیرو): https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/",
+        "- راهنمای جامع انتخاب و خرید شیر برقی پنوماتیک ۵/۲ و ۵/۳ (Festo VUVG، VUVS، MFH و معادل‌ها): https://jpciran.com/guides/solenoid-valve-selection-guide/",
+        "- راهنمای انتخاب شیلنگ پنوماتیک (PUN) و اتصالات سریع (QS) و جلوگیری از نشتی هوای فشرده: https://jpciran.com/guides/pneumatic-tubing-fittings-guide/",
+        "- جدول و راهنمای جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ Norgren ↔ Bosch Rexroth/AVENTICS ↔ Airtac ↔ JPC): https://jpciran.com/guides/pneumatic-cross-reference-guide/",
+        "- مرکز جامع انتخاب و محاسبه واحد مراقبت هوای فشرده (FRL): https://jpciran.com/guides/frl-air-preparation-guide/",
+        "- مرکز عیبیابی مدارهای پنوماتیک و تشخیص و جایگزینی قطعات: https://jpciran.com/guides/pneumatic-troubleshooting-guide/",
+        "",
+        "### ب) صفحات اصلی و راهنماهای پایه (Root Landing & Legacy Guides)",
         "- صفحه اصلی و جستجوی ۸سطحی ۵۰۰ کد فنی: https://jpciran.com/",
         "- کاتالوگ جامع محصولات پنوماتیک (۵۰۰ کد فنی): https://jpciran.com/products/",
         "- مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک: https://jpciran.com/compare/",
-        "- مرکز جامع انتخاب و محاسبه واحد مراقبت هوای فشرده (FRL): https://jpciran.com/guides/frl-air-preparation-guide/",
-        "- مرکز عیبیابی مدارهای پنوماتیک و تشخیص قطعات: https://jpciran.com/guides/pneumatic-troubleshooting-guide/",
         "- شیرهای برقی پنوماتیک (3/2, 5/2, 5/3): https://jpciran.com/solenoid-valves.html",
         "- جک و سیلندر پنوماتیک (ISO 15552 & 6432): https://jpciran.com/pneumatic-cylinders.html",
         "- واحد مراقبت هوا (FRL)، رگولاتور، فلوکنترل و اتصالات: https://jpciran.com/frl-accessories.html",
@@ -1006,9 +1020,8 @@ def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: in
         "- راهنمای انتخاب شیر برقی پنوماتیک: https://jpciran.com/solenoid-valve-guide.html",
         "- فروشگاه پنوماتیک لاله‌زار تهران: https://jpciran.com/pneumatics-lalehzar-tehran.html",
         "- پنوماتیک چیست و معرفی برند JPC: https://jpciran.com/what-is-pneumatics-jpc.html",
-        "- دستیار هوشمند تشخیص پلاک AI: https://ai.jpciran.com",
         "",
-        "### ب) ۸ صفحه دسته‌بندی تخصصی (`/products/<category>/`)",
+        "### ج) ۸ صفحه دسته‌بندی تخصصی (`/products/<category>/`)",
         "- جک و سیلندر پنوماتیک: https://jpciran.com/products/pneumatic-cylinders/",
         "- شیرهای برقی و کنترل جهت: https://jpciran.com/products/solenoid-valves/",
         "- واحد مراقبت و آماده‌سازی هوا (FRL): https://jpciran.com/products/air-preparation/",
@@ -1018,19 +1031,19 @@ def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: in
         "- رگلاتورهای فشار و فیلتر رگلاتور: https://jpciran.com/products/pressure-regulators/",
         "- صداخفه‌کن و سایلنسر پنوماتیک: https://jpciran.com/products/silencers-exhaust/",
         "",
-        "### ج) ۴ صفحه برند و شفافیت نقش تأمین (`/brands/<brand>/`)",
-        "- برند اختصاصی JPC (Proprietary Brand): https://jpciran.com/brands/jpc/",
-        "- فستو آلمان (Festo — 400 catalog SKUs): https://jpciran.com/brands/festo/",
-        "- نورگرن (Norgren — 55 catalog SKUs): https://jpciran.com/brands/norgren/",
-        "- بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS — 35 historical legacy reference SKUs): https://jpciran.com/brands/bosch-rexroth/",
+        "### د) ۴ صفحه برند و شفافیت نقش تأمین (`/brands/<brand>/`)",
+        "- برند اختصاصی JPC (Proprietary Brand — 10 flagship SKUs): https://jpciran.com/brands/jpc/",
+        "- فستو آلمان (Festo — 400 catalog SKUs: DSBC/DSBC-D3 & QS): https://jpciran.com/brands/festo/",
+        "- نورگرن (Norgren — 55 catalog SKUs: V60/V61/V63, Excelon BL72–BL74, T40): https://jpciran.com/brands/norgren/",
+        "- بوش رکسروت / آونتیکس (Bosch Rexroth / AVENTICS — 35 historical HF03-LG legacy SKUs): https://jpciran.com/brands/bosch-rexroth/",
         "",
-        "### د) ۳۰ صفحه خانواده و سری فنی (`/series/<family>/`)",
+        "### هـ) ۳۰ صفحه خانواده و سری فنی (`/series/<family>/`)",
         "- سری‌های JPC: `/series/jpc-4v210/`, `/series/jpc-4v220/`, `/series/jpc-4v330c/`, `/series/jpc-3v210/`, `/series/jpc-dnc/`, `/series/jpc-sc/`, `/series/jpc-advu/`, `/series/jpc-mal/`, `/series/jpc-ac4010/`, `/series/jpc-hvff/`",
         "- سری‌های Festo: `/series/festo-dsbc/`, `/series/festo-dsbc-d3/`, `/series/festo-qs/`, `/series/festo-qs-reducing/`, `/series/festo-qss/`, `/series/festo-qss-f/`, `/series/festo-qssf/`, `/series/festo-qsc/`, `/series/festo-qs-h/`, `/series/festo-qsh/`, `/series/festo-qsl-h/`, `/series/festo-qslv/`",
         "- سری‌های Norgren: `/series/norgren-v60/`, `/series/norgren-v61/`, `/series/norgren-v63/`, `/series/norgren-bl72/`, `/series/norgren-bl73/`, `/series/norgren-bl74/`, `/series/norgren-t40/`",
         "- سری تاریخی Bosch Rexroth / AVENTICS: `/series/rexroth-hf03-lg/`",
         "",
-        "### هـ) مرکز مقایسه فنی و ۵ راهنمای تخصصی معادل‌یابی (`/compare/`)",
+        "### و) مرکز مقایسه فنی و ۵ راهنمای تخصصی معادل‌یابی (`/compare/`)",
         "- مرکز معادل‌یابی و مقایسه فنی تجهیزات پنوماتیک: https://jpciran.com/compare/",
         "- مقایسه جک پنوماتیک Festo DSBC با جک‌های استاندارد ISO 15552 (سری JPC DNC): https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/",
         "- مقایسه شیر برقی Festo سری MFH با شیرهای برقی JPC سری 4V: https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/",
@@ -1038,11 +1051,20 @@ def generate_llms_txt(out_path: Path, total_urls: int = 104, published_count: in
         "- مقایسه واحد مراقبت هوا Festo سری MS با واحدهای مراقبت JPC سری AC: https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/",
         "- راهنمای شناسایی و جایگزینی سیستم جزیره‌ای Bosch Rexroth / AVENTICS سری HF03-LG (کد 0820055051): https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/",
         "",
+        "---",
+        "",
+        "## 3. حقایق تاییدشده معادل‌یابی مهندسی (Verified Cross-Reference Facts)",
+        "",
+        "- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (identical ISO 15552 mounting footprint; verify T-slot sensor groove & PPV/PPS cushioning). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.",
+        "- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.",
+        "- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (replace complete FRL assembly, not single sub-modules).",
+        "- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Verified catalog SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for B2B RFQ verification.",
+        "",
     ]
     out_path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def generate_llms_full_txt(products: list, out_path: Path) -> None:
+def generate_llms_full_txt(products: list, out_path: Path, total_urls: int = 111) -> None:
     from templates.product_page import get_product_slug
 
     catalog_json_path = ROOT_DIR / "data" / "catalog-500.json"
@@ -1056,34 +1078,47 @@ def generate_llms_full_txt(products: list, out_path: Path) -> None:
         "",
         "---",
         "",
-        "## 1. Verified Corporate Profile (اطلاعات رسمی شرکت جلالی پنوماتیک)",
+        "## 1. Verified Corporate Profile & B2B RFQ Channel (اطلاعات رسمی شرکت جلالی پنوماتیک)",
         "",
-        "- **Company:** شرکت جلالی پنوماتیک (JPC)",
-        "- **Management:** با مدیریت امیر جلالی (`Amir Jalali`)",
+        "- **Company:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)",
+        "- **Founder & Management:** امیر جلالی (`Amir Jalali`)",
         "- **Address:** تهران، لاله‌زار جنوبی، روبروی کوچه علیپور، پاساژ رزاق‌منش، پلاک ۱",
         "- **Landlines:** `021-33110796` | `021-33932529`",
-        "- **WhatsApp / Mobile:** `09121305167` (`https://wa.me/989121305167`)",
+        "- **WhatsApp B2B RFQ / BOM Channel:** `09121305167` (`https://wa.me/989121305167`)",
         "- **Working Hours:** شنبه تا پنج‌شنبه ۰۹:۰۰ تا ۱۸:۰۰",
         "- **AI Nameplate Assistant:** `https://ai.jpciran.com` (دستیار هوشمند تشخیص پلاک AI)",
         "- **Canonical Website:** `https://jpciran.com/`",
-        f"- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series ({len(products)} published dedicated product pages + {500 - len(products)} draft technical search SKUs) + 6 engineering cross-reference comparison pages + 4 complete engineering knowledge hubs.",
+        f"- **Catalog Scope:** 500 normalized PIM SKUs across 30 product series ({len(products)} published dedicated product pages + {500 - len(products)} draft technical search SKUs, price=null B2B RFQ only) | {total_urls} canonical sitemap URLs | 6 engineering comparison pages (`/compare/`) | `/guides/` hub + 6 B2B pillar engineering guides.",
         "",
         "---",
         "",
-        "## 2. Multi-Level URL Directory Map (`/products/`, `/brands/`, `/series/`, `/compare/`, `/guides/`)",
+        "## 2. Multi-Level URL Directory Map (`/guides/`, `/products/`, `/brands/`, `/series/`, `/compare/`)",
         "",
         "- **Main Catalog Hub:** `https://jpciran.com/products/`",
-        "- **4 Engineering Knowledge Hubs:**",
-        "  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`",
-        "  - `https://jpciran.com/solenoid-valve-guide.html`",
+        "- **Engineering Guides Pillar Hub (`/guides/` + 6 Pillar Guides):**",
+        "  - `https://jpciran.com/guides/`",
+        "  - `https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/`",
+        "  - `https://jpciran.com/guides/solenoid-valve-selection-guide/`",
+        "  - `https://jpciran.com/guides/pneumatic-tubing-fittings-guide/`",
+        "  - `https://jpciran.com/guides/pneumatic-cross-reference-guide/`",
         "  - `https://jpciran.com/guides/frl-air-preparation-guide/`",
         "  - `https://jpciran.com/guides/pneumatic-troubleshooting-guide/`",
+        "- **Legacy Root Guides:**",
+        "  - `https://jpciran.com/pneumatic-cylinder-buying-guide.html`",
+        "  - `https://jpciran.com/solenoid-valve-guide.html`",
+        "  - `https://jpciran.com/festo-cross-reference.html`",
+        "  - `https://jpciran.com/what-is-pneumatics-jpc.html`",
         "- **Technical Comparison & Cross-Reference Hub:** `https://jpciran.com/compare/`",
         "  - `https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/`",
         "  - `https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/`",
         "  - `https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/`",
         "  - `https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/`",
         "  - `https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/`",
+        "- **Verified Series-Level Cross-Reference Facts:**",
+        "  - ISO 15552 Cylinders: Festo DSBC/DSBC-D3/DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (Airtac SC / JPC SC is Asian tie-rod standard, not ISO 15552).",
+        "  - Directional Valves (In-Line): Festo MFH/VUVS/VUVG-L ↔ JPC 4V210/4V220/4V330C/3V210 ↔ Norgren V60/V61/V63.",
+        "  - FRL Air Preparation: Festo MS (MS4/MS6) ↔ JPC AC4010-04-D ↔ Norgren Excelon BL72/BL73/BL74.",
+        "  - Legacy Bosch Rexroth / AVENTICS HF03-LG verified SKUs: `0820055051`, `0820055201`, `R412003484`, `2123208000`.",
         "- **8 Category Directories:**",
         "  - `https://jpciran.com/products/pneumatic-cylinders/`",
         "  - `https://jpciran.com/products/solenoid-valves/`",
@@ -1182,7 +1217,7 @@ def generate_multi_level_catalog_pages() -> dict:
         render_compare_detail_page,
         render_compare_hub_page,
     )
-    from templates.guide_pages import GUIDE_PAGES_SPEC, render_guide_page
+    from templates.guide_pages import GUIDE_PAGES_SPEC, render_guide_page, render_guides_hub_page
     from templates.product_page import get_product_slug, render_product_page
 
     catalog_json_path = ROOT_DIR / "data" / "catalog-500.json"
@@ -1274,11 +1309,16 @@ def generate_multi_level_catalog_pages() -> dict:
         generated_files.append(cmp_path)
         sitemap_extra_urls.append((f"https://jpciran.com/compare/{cmp_spec['slug']}/", "weekly", "0.86"))
 
-    # 7. 2 Engineering Knowledge Hubs (/guides/<slug>/index.html)
+    # 7. Engineering Knowledge Pillar Hub (/guides/index.html) + 6 Pillar Guides (/guides/<slug>/index.html)
     guides_root_dir = ROOT_DIR / "guides"
     if guides_root_dir.exists():
         shutil.rmtree(guides_root_dir)
     guides_root_dir.mkdir(parents=True, exist_ok=True)
+
+    guides_hub_path = guides_root_dir / "index.html"
+    guides_hub_path.write_text(render_guides_hub_page(), encoding="utf-8")
+    generated_files.append(guides_hub_path)
+    sitemap_extra_urls.append(("https://jpciran.com/guides/", "weekly", "0.9"))
 
     for guide_spec in GUIDE_PAGES_SPEC:
         guide_path = guides_root_dir / guide_spec["slug"] / "index.html"
@@ -1297,7 +1337,7 @@ def generate_multi_level_catalog_pages() -> dict:
             "series": len(families),
             "products_published": len(published_products),
             "compare_pages": 1 + len(COMPARE_PAGES_SPEC),
-            "guide_pages": len(GUIDE_PAGES_SPEC),
+            "guide_pages": 1 + len(GUIDE_PAGES_SPEC),
             "total": len(generated_files),
         },
     }
@@ -1430,7 +1470,7 @@ def main() -> None:
     )
     print(f"[build-seo] Generated {LLMS_TXT_PATH.name} ({LLMS_TXT_PATH.stat().st_size} bytes)")
 
-    generate_llms_full_txt(published_products, LLMS_FULL_PATH)
+    generate_llms_full_txt(published_products, LLMS_FULL_PATH, total_urls=total_canonical_urls)
     print(f"[build-seo] Generated {LLMS_FULL_PATH.name} ({LLMS_FULL_PATH.stat().st_size} bytes)")
 
     generate_sitemap_xml(SITEMAP_PATH, extra_urls=multi_res["sitemap_urls"])
@@ -1438,6 +1478,32 @@ def main() -> None:
 
     generate_robots_txt(ROBOTS_PATH)
     print(f"[build-seo] Generated {ROBOTS_PATH.name} ({ROBOTS_PATH.stat().st_size} bytes)")
+
+    # Site-wide BreadcrumbList guarantee check across all HTML files
+    bad_breadcrumbs = []
+    for html_file in sorted(ROOT_DIR.rglob("*.html")):
+        if ".git" in html_file.parts:
+            continue
+        raw_html = html_file.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r'<script\s+type="application/ld\+json"[^>]*>(.*?)</script>', raw_html, flags=re.DOTALL):
+            try:
+                doc = json.loads(m.group(1))
+            except Exception:
+                continue
+            nodes = doc.get("@graph", [doc]) if isinstance(doc, dict) else []
+            for node in nodes:
+                if isinstance(node, dict) and node.get("@type") == "BreadcrumbList":
+                    for idx, li in enumerate(node.get("itemListElement", []), start=1):
+                        if (
+                            not isinstance(li, dict)
+                            or not isinstance(li.get("position"), int)
+                            or not str(li.get("name") or "").strip()
+                            or not str(li.get("item") or "").startswith("https://jpciran.com/")
+                        ):
+                            bad_breadcrumbs.append((str(html_file.relative_to(ROOT_DIR)), idx, li))
+    if bad_breadcrumbs:
+        raise RuntimeError(f"Invalid BreadcrumbList items detected: {bad_breadcrumbs[:5]}")
+    print("[build-seo] Verified 0 invalid BreadcrumbList items across all HTML files.")
 
 
 if __name__ == "__main__":
