@@ -1224,9 +1224,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/festo-dsbc-32-20-ppva-n3.svg",
         "fallbackSchematicType": "cylinder-iso",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_diagram_svg",
+        "imageAlt": "کارت و شماتیک فنی جک پنوماتیک فستو DSBC قطر 32 کورس 20 مدل PPVA — کد مدل DSBC-32-20-PPVA-N3 (Festo)"
       },
       "schematicType": "cylinder-iso",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -64466,9 +64467,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/festo-qs-4.svg",
         "fallbackSchematicType": "fittings-flow",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_diagram_svg",
+        "imageAlt": "کارت و شماتیک فنی رابط مستقیم دوطرفه شیلنگ فستو QS-4 — کد مدل QS-4 (Festo)"
       },
       "schematicType": "fittings-flow",
       "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
@@ -100202,9 +100204,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-4v210-08-24dc.svg",
         "fallbackSchematicType": "valve-5-2",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_diagram_svg",
+        "imageAlt": "کارت و شماتیک فنی شیر برقی ۵/۲ تک بوبین جی پی سی مدل JPC-4V210-08-24DC — کد مدل JPC-4V210-08-24DC (JPC)"
       },
       "schematicType": "valve-5-2",
       "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
@@ -101056,9 +101059,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-dnc-63-200-ppv-a.svg",
         "fallbackSchematicType": "cylinder-iso",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_diagram_svg",
+        "imageAlt": "کارت و شماتیک فنی جک استاندارد پنوماتیک جی پی سی مدل JPC-DNC-63-200-PPV-A — کد مدل JPC-DNC-63-200-PPV-A (JPC)"
       },
       "schematicType": "cylinder-iso",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -101882,9 +101886,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-ac4010-04-d.svg",
         "fallbackSchematicType": "frl-unit",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_diagram_svg",
+        "imageAlt": "کارت و شماتیک فنی واحد مراقبت ترکیبی هوای فشرده جی پی سی مدل JPC-AC4010-04-D — کد مدل JPC-AC4010-04-D (JPC)"
       },
       "schematicType": "frl-unit",
       "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
