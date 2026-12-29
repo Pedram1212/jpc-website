@@ -12,10 +12,16 @@ Zero-dependency Python 3 script (stdlib + Node.js subprocess) that validates:
   f) Performance & security checks (/guides/ & /compare/ without products-data.js, defer attribute,
      vercel.json CSP & Permissions-Policy, config.js honest RFQ settings)
   g) JS syntax checks & Node.js search normalization/matching regression test against app.js + products-data.js
+  h) Attribute types (flowRate/bore/stroke) & bore/stroke equivalence integrity (catalog, JS dataset, rendered pages)
+  i) Category-appropriate product FAQs & double punctuation
+  j) Canonical URL parity against data/canonical-baseline.json
+  k) RFQ drawer markup and WhatsApp/email/form payload generation (Node harness)
+  l) Optional Playwright E2E suite (--e2e)
 
 Exits 0 ONLY when 100% of checks pass; exits non-zero on ANY failure.
 """
 
+import argparse
 import html
 import json
 import os
@@ -42,14 +48,129 @@ FORBIDDEN_JSONLD_TYPES = {
 }
 
 LEAKED_PHRASE_PATTERNS = [
-    ("verify", re.compile(r"verify", re.IGNORECASE)),
+    ("verify", re.compile(r"\bverify\b", re.IGNORECASE)),
     ("to confirm", re.compile(r"to\s+confirm", re.IGNORECASE)),
+    ("not independently verified", re.compile(r"not\s+independently\s+verified", re.IGNORECASE)),
+    ("house-brand claim", re.compile(r"house-brand\s+claim", re.IGNORECASE)),
     ("female/male", re.compile(r"female/male", re.IGNORECASE)),
     ("pending review", re.compile(r"pending\s+review", re.IGNORECASE)),
     (r"\bTODO\b", re.compile(r"\bTODO\b", re.IGNORECASE)),
     (r"\bTBD\b", re.compile(r"\bTBD\b", re.IGNORECASE)),
     (r"\bplaceholder\b", re.compile(r"\bplaceholder\b", re.IGNORECASE)),
+    ("قبل از انتشار", re.compile(r"قبل\s+از\s+انتشار")),
+    ("پیش از انتشار", re.compile(r"پیش\s+از\s+انتشار")),
+    ("کنترل فنی", re.compile(r"کنترل\s+فنی")),
+    ("انتشار فقط بعد از", re.compile(r"انتشار\s+فقط\s+بعد\s+از")),
+    ("fake RFQ success", re.compile(r"در\s+سامانه\s+ثبت\s+گردید")),
+    ("باید بررسی شوند", re.compile(r"باید\s+بررسی\s+شوند")),
+    ("باید ثبت شوند", re.compile(r"باید\s+ثبت\s+شوند")),
+    ("باید جداگانه تأیید شوند", re.compile(r"باید\s+جداگانه\s+تأیید\s+شوند")),
+    ("راستی‌آزمایی شوند", re.compile(r"راستی‌آزمایی\s+شوند")),
+    ("ادعای سایت", re.compile(r"ادعای\s+سایت")),
 ]
+
+DOUBLE_PUNCT_RE = re.compile(r"(?<!\.)\.\.(?!\.)|؟؟|!!|،،|\.:")
+
+FLOW_VALUE_RE = re.compile(
+    r"^\s*\d+(?:\.\d+)?(?:\s*[–\-~]\s*\d+(?:\.\d+)?)?\s*(?:N?l/min|L/min|لیتر\s+بر\s+دقیقه)\s*$",
+    re.IGNORECASE,
+)
+PORT_OR_TUBE_LOOKALIKE_RE = re.compile(
+    r"(?:^[GR]\s*\d/\d|^M\d+|NPT|شیلنگ|مطابق\s+دیتاشیت)", re.IGNORECASE
+)
+
+NON_CYLINDER_VALVE_FORBIDDEN_FAQ_TERMS = [
+    ("ISO 15552", re.compile(r"ISO\s*15552", re.IGNORECASE)),
+    ("ولتاژ بوبین", re.compile(r"ولتاژ\s+(?:و\s+توان\s+)?بوبین")),
+    ("توان بوبین", re.compile(r"توان\s+بوبین")),
+    ("شیار سنسور", re.compile(r"شیار\s+سنسور")),
+    ("سنسور مگنتی", re.compile(r"سنسور\s+مگنتی")),
+    ("بوبین", re.compile(r"بوبین|\bcoil\b", re.IGNORECASE)),
+    ("ولتاژ", re.compile(r"ولتاژ|\bvoltage\b", re.IGNORECASE)),
+    ("سنسور", re.compile(r"سنسور|\bsensor\b", re.IGNORECASE)),
+]
+
+
+# ---------------------------------------------------------------------------
+# Pure Reusable Validators (tested by tests/unit/test_quality_gate_validators.py)
+# ---------------------------------------------------------------------------
+def validate_flow_rate(value) -> tuple:
+    """Validate that flowRate is either None or a flow value with valid flow units (never a port/thread size)."""
+    if value is None:
+        return True, ""
+    if not isinstance(value, str):
+        return False, f"flowRate must be null or string, got {type(value).__name__}: {value!r}"
+    s = value.strip()
+    if not s:
+        return False, "flowRate must be null instead of empty string"
+    if PORT_OR_TUBE_LOOKALIKE_RE.search(s):
+        return False, f"flowRate looks like a port/tube/placeholder value: {s!r}"
+    if not FLOW_VALUE_RE.match(s):
+        return False, f"flowRate lacks recognized flow units (L/min, Nl/min, لیتر بر دقیقه): {s!r}"
+    return True, ""
+
+
+def extract_bore_stroke(text: str):
+    """Extract (bore_mm, stroke_mm) integer tuple from cylinder model/SKU strings, or None if not present."""
+    if not text:
+        return None
+    s = str(text)
+    for pat in (
+        r"(?:DSBC|DNC|ADVU|ADN|DSNU|SDA|CQ2B|CM2B|CA2B|MCQI|CP96SDB|SC|MAL)[\s\-_]*0?(\d{2,3})[\s\-_x×/]+0?(\d{2,4})",
+        r"PRA/1820?(\d{2,3})/M/0?(\d{2,4})",
+        r"PRA[\-_]0?(\d{2,3})[\-_]0?(\d{2,4})",
+        r"RM/80(\d{2})/M/0?(\d{2,4})",
+        r"(?:Ø|سایز\s*)(\d{2,3})\s*[x×]\s*(\d{2,4})",
+    ):
+        m = re.search(pat, s, flags=re.IGNORECASE)
+        if m:
+            return (int(m.group(1)), int(m.group(2)))
+    return None
+
+
+def validate_equivalence_entry(source_product: dict, target_code_or_product) -> tuple:
+    """Validate that a cylinder equivalence does not mismatch bore or stroke."""
+    ta = source_product.get("technicalAttributes") or {}
+    src_bore = ta.get("boreMm")
+    src_stroke = ta.get("strokeMm")
+    if src_bore is not None and src_stroke is not None:
+        src_bs = (int(src_bore), int(src_stroke))
+    else:
+        src_bs = extract_bore_stroke(source_product.get("modelCode") or source_product.get("sku") or "")
+
+    if not src_bs:
+        return True, ""
+
+    if isinstance(target_code_or_product, dict):
+        tta = target_code_or_product.get("technicalAttributes") or {}
+        if tta.get("boreMm") is not None and tta.get("strokeMm") is not None:
+            tgt_bs = (int(tta["boreMm"]), int(tta["strokeMm"]))
+        else:
+            tgt_bs = extract_bore_stroke(
+                target_code_or_product.get("modelCode") or target_code_or_product.get("sku") or ""
+            )
+        target_label = target_code_or_product.get("sku") or target_code_or_product.get("modelCode") or ""
+    else:
+        target_label = str(target_code_or_product or "")
+        tgt_bs = extract_bore_stroke(target_label)
+
+    if tgt_bs and tgt_bs != src_bs:
+        return (
+            False,
+            f"{source_product.get('sku')} ({src_bs[0]}x{src_bs[1]}) mapped to mismatched target '{target_label}' ({tgt_bs[0]}x{tgt_bs[1]})",
+        )
+    return True, ""
+
+
+def validate_category_faq_text(category_id: str, faq_text: str) -> list:
+    """Return list of forbidden cylinder/valve terms appearing in non-cylinder/non-valve FAQs."""
+    if category_id in ("pneumatic-cylinders", "directional-control-valves"):
+        return []
+    hits = []
+    for label, rx in NON_CYLINDER_VALVE_FORBIDDEN_FAQ_TERMS:
+        if rx.search(faq_text or ""):
+            hits.append(label)
+    return hits
 
 
 class PageInspector(HTMLParser):
@@ -252,7 +373,7 @@ def parse_all_html_pages(html_files: list) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# (a) Leaked internal/verification phrases check
+# (a) Leaked internal/verification phrases check (HTML + llms + catalog rendered fields)
 # ---------------------------------------------------------------------------
 def check_leaked_phrases(report: GateReport, pages: dict):
     failures = []
@@ -274,11 +395,52 @@ def check_leaked_phrases(report: GateReport, pages: dict):
                     snippet = " ".join(val[max(0, m2.start() - 35) : m2.end() + 35].split())
                     failures.append(f"{rel} [{src_attr}] matched '{label}': ...{snippet}...")
 
+    # Also scan llms.txt and llms-full.txt
+    for llms_name in ("llms.txt", "llms-full.txt"):
+        llms_path = ROOT_DIR / llms_name
+        if llms_path.exists():
+            txt = llms_path.read_text(encoding="utf-8")
+            for label, rx in LEAKED_PHRASE_PATTERNS:
+                m = rx.search(txt)
+                if m:
+                    snippet = " ".join(txt[max(0, m.start() - 35) : m.end() + 35].split())
+                    failures.append(f"{llms_name} matched '{label}': ...{snippet}...")
+
+    # Also scan rendered fields in data/catalog-500.json
+    catalog_path = ROOT_DIR / "data" / "catalog-500.json"
+    if catalog_path.exists():
+        cat_doc = json.loads(catalog_path.read_text(encoding="utf-8"))
+        rendered_keys = (
+            "manufacturer",
+            "manufacturerAttribution",
+            "titleFa",
+            "shortDescriptionFa",
+            "descriptionFa",
+            "applicationsFa",
+            "verificationStatusFa",
+            "caveatsFa",
+        )
+        for prod in cat_doc.get("products", []):
+            sku = prod.get("sku", "?")
+            for k in rendered_keys:
+                val = str(prod.get(k) or "")
+                for label, rx in LEAKED_PHRASE_PATTERNS:
+                    if rx.search(val):
+                        failures.append(f"catalog-500.json[{sku}].{k} matched '{label}'")
+                        break
+            for sp in prod.get("specs") or []:
+                if isinstance(sp, dict):
+                    sval = str(sp.get("value") or "")
+                    for label, rx in LEAKED_PHRASE_PATTERNS:
+                        if rx.search(sval):
+                            failures.append(f"catalog-500.json[{sku}].specs[{sp.get('label')}] matched '{label}'")
+                            break
+
     report.record(
         "a",
-        "Leaked internal/verification phrases across public HTML",
+        "Leaked internal/editorial phrases (HTML + llms + catalog)",
         len(failures) == 0,
-        f"scanned {len(pages)} HTML files, {len(failures)} leaked phrase matches",
+        f"scanned {len(pages)} HTML files + llms*.txt + 500 catalog records, {len(failures)} matches",
         failures,
     )
 
@@ -318,14 +480,29 @@ def check_catalog_and_js_integrity(report: GateReport):
             )
 
         seen_keys = set()
+        seen_skus = set()
+        seen_ids = set()
         dups = []
+        invalid_skus = []
         for p in products:
-            key = f"{p.get('brand', '')}::{p.get('sku', '')}"
+            sku_val = str(p.get("sku") or "").strip()
+            id_val = str(p.get("id") or "").strip()
+            if not sku_val or not re.match(r"^[A-Za-z0-9._/\- ]{3,}$", sku_val):
+                invalid_skus.append(f"row={p.get('catalogRowId')} sku={sku_val!r}")
+            if sku_val in seen_skus:
+                dups.append(f"sku:{sku_val}")
+            seen_skus.add(sku_val)
+            if id_val in seen_ids:
+                dups.append(f"id:{id_val}")
+            seen_ids.add(id_val)
+            key = f"{p.get('brand', '')}::{sku_val}"
             if key in seen_keys:
                 dups.append(key)
             seen_keys.add(key)
         if dups:
-            failures.append(f"data/catalog-500.json: {len(dups)} duplicate brand::sku entries: {dups[:5]}")
+            failures.append(f"data/catalog-500.json: {len(dups)} duplicate SKU/id entries: {dups[:5]}")
+        if invalid_skus:
+            failures.append(f"data/catalog-500.json: {len(invalid_skus)} invalid SKUs: {invalid_skus[:5]}")
         cat_summary = (
             f"catalog-500.json={len(products)} SKUs ({pub_count} pub / {draft_count} draft, "
             f"{null_price_count}/{len(products)} price=null, {len(dups)} dups)"
@@ -931,7 +1108,382 @@ if (failed) process.exit(1);
     )
 
 
+# ---------------------------------------------------------------------------
+# (h) Attribute types & equivalence integrity (data + rendered product pages)
+# ---------------------------------------------------------------------------
+def check_attributes_and_equivalences(report: GateReport, pages: dict):
+    failures = []
+    catalog_path = ROOT_DIR / "data" / "catalog-500.json"
+    doc = json.loads(catalog_path.read_text(encoding="utf-8"))
+    products = doc.get("products", [])
+    by_id = {p["id"]: p for p in products}
+    by_sku = {p["sku"]: p for p in products}
+    by_slug = {}
+    for p in products:
+        slug = str((p.get("seo") or {}).get("urlSlug") or "").strip("/").replace("product/", "")
+        if slug:
+            by_slug[slug] = p
+
+    for prod in products:
+        sku = prod.get("sku", "?")
+        ta = prod.get("technicalAttributes") or {}
+
+        # 1. flowRate validation
+        ok_fr, msg_fr = validate_flow_rate(prod.get("flowRate"))
+        if not ok_fr:
+            failures.append(f"catalog[{sku}]: {msg_fr}")
+
+        # 2. Numeric attribute types (boreMm, strokeMm, flowRateLMin)
+        for num_field in ("boreMm", "strokeMm", "flowRateLMin"):
+            val = ta.get(num_field)
+            if val is not None:
+                if isinstance(val, bool) or not isinstance(val, (int, float)) or val <= 0:
+                    failures.append(f"catalog[{sku}]: technicalAttributes.{num_field} invalid numeric value {val!r}")
+
+        # 3. Equivalence bore/stroke consistency across equivalentTo, equivalentCodes, jpcAlternativeId, crossReferences
+        for code in prod.get("equivalentTo") or []:
+            ok_eq, msg_eq = validate_equivalence_entry(prod, code)
+            if not ok_eq:
+                failures.append(f"equivalentTo: {msg_eq}")
+        for code in prod.get("equivalentCodes") or []:
+            ok_eq, msg_eq = validate_equivalence_entry(prod, code)
+            if not ok_eq:
+                failures.append(f"equivalentCodes: {msg_eq}")
+        alt_id = prod.get("jpcAlternativeId")
+        if alt_id:
+            target_p = by_id.get(alt_id) or prod.get("jpcAlternativeCode") or alt_id
+            ok_eq, msg_eq = validate_equivalence_entry(prod, target_p)
+            if not ok_eq:
+                failures.append(f"jpcAlternativeId: {msg_eq}")
+        if prod.get("jpcAlternativeCode"):
+            ok_eq, msg_eq = validate_equivalence_entry(prod, prod.get("jpcAlternativeCode"))
+            if not ok_eq:
+                failures.append(f"jpcAlternativeCode: {msg_eq}")
+        for xr in prod.get("crossReferences") or []:
+            target_p = by_id.get(xr.get("targetId")) or by_sku.get(xr.get("targetSku")) or xr.get("targetModel")
+            ok_eq, msg_eq = validate_equivalence_entry(prod, target_p)
+            if not ok_eq:
+                failures.append(f"crossReferences: {msg_eq}")
+            if xr.get("tier") == "verified_direct_replacement" and not xr.get("evidenceUrl"):
+                failures.append(f"crossReferences[{sku}]: verified_direct_replacement without evidenceUrl")
+
+    # 3b. Frontend dataset must carry the same equivalence/flowRate data as the catalog
+    js_src = (ROOT_DIR / "assets" / "js" / "products-data.js").read_text(encoding="utf-8")
+    m_js = re.search(r"const\s+PRODUCTS_DATA\s*=\s*", js_src)
+    if not m_js:
+        failures.append("products-data.js: PRODUCTS_DATA not found")
+    else:
+        try:
+            js_products, _ = json.JSONDecoder().raw_decode(js_src[m_js.end():])
+        except ValueError as exc:
+            js_products = []
+            failures.append(f"products-data.js: cannot parse PRODUCTS_DATA ({exc})")
+        for jp in js_products:
+            cp = by_id.get(jp.get("id"))
+            if not cp:
+                continue
+            for key in ("flowRate", "equivalentTo", "equivalentCodes", "jpcAlternativeId", "jpcAlternativeCode", "crossReferences"):
+                if jp.get(key) != cp.get(key):
+                    failures.append(f"products-data.js[{jp.get('sku')}].{key} differs from catalog-500.json")
+
+    # 4. Rendered product-page cross-reference link check
+    checked_pdp = 0
+    for data in pages.values():
+        rel = data["rel"]
+        if not rel.startswith("product/") or not rel.endswith("/index.html"):
+            continue
+        slug = rel[len("product/") : -len("/index.html")]
+        prod = by_slug.get(slug)
+        if not prod:
+            continue
+        checked_pdp += 1
+        raw = data["raw"]
+        m_sec = re.search(
+            r'id="compatible-products".*?(?=<section\s+class="section"\s+id="product-faq")',
+            raw,
+            flags=re.DOTALL,
+        )
+        if m_sec:
+            sec_html = m_sec.group(0)
+            for m_lnk in re.finditer(r'href="/product/([^/"]+)/"', sec_html):
+                tgt_slug = m_lnk.group(1)
+                tgt_prod = by_slug.get(tgt_slug)
+                # Only cross-brand links (same-family variants intentionally list different strokes)
+                if tgt_prod and tgt_prod.get("familyId") != prod.get("familyId"):
+                    ok_eq, msg_eq = validate_equivalence_entry(prod, tgt_prod)
+                    if not ok_eq:
+                        failures.append(f"{rel} rendered cross-ref link: {msg_eq}")
+
+    report.record(
+        "h",
+        "Attribute types (flowRate/bore/stroke) & equivalence integrity",
+        len(failures) == 0,
+        f"validated 500 catalog records + {checked_pdp} rendered product pages, {len(failures)} mismatches",
+        failures,
+    )
+
+
+# ---------------------------------------------------------------------------
+# (i) Category-appropriate FAQ & double punctuation check
+# ---------------------------------------------------------------------------
+def check_faq_relevance_and_punctuation(report: GateReport, pages: dict):
+    failures = []
+    catalog_path = ROOT_DIR / "data" / "catalog-500.json"
+    doc = json.loads(catalog_path.read_text(encoding="utf-8"))
+    by_slug = {}
+    for p in doc.get("products", []):
+        slug = str((p.get("seo") or {}).get("urlSlug") or "").strip("/").replace("product/", "")
+        if slug:
+            by_slug[slug] = p
+
+    pdp_checked = 0
+    for data in pages.values():
+        rel = data["rel"]
+        insp = data["inspector"]
+        visible_text = " ".join(insp.visible_chunks)
+
+        # Double punctuation in visible text
+        m_dp = DOUBLE_PUNCT_RE.search(visible_text)
+        if m_dp:
+            snippet = " ".join(visible_text[max(0, m_dp.start() - 30) : m_dp.end() + 30].split())
+            failures.append(f"{rel} [visible text] double punctuation '{m_dp.group(0)}': ...{snippet}...")
+
+        # Double punctuation + category-appropriate FAQ in JSON-LD FAQPage
+        is_pdp = rel.startswith("product/") and rel.endswith("/index.html")
+        prod = by_slug.get(rel[len("product/") : -len("/index.html")]) if is_pdp else None
+        if prod:
+            pdp_checked += 1
+
+        for block in insp.jsonld_blocks:
+            try:
+                jdoc = json.loads(block)
+            except Exception:
+                continue
+            for obj in _iter_jsonld_objects(jdoc):
+                if "FAQPage" in _node_types(obj):
+                    for qobj in obj.get("mainEntity") or []:
+                        if not isinstance(qobj, dict):
+                            continue
+                        q_txt = str(qobj.get("name") or "")
+                        a_txt = str((qobj.get("acceptedAnswer") or {}).get("text") or "")
+                        combo = f"{q_txt} {a_txt}"
+                        m_qdp = DOUBLE_PUNCT_RE.search(combo)
+                        if m_qdp:
+                            snippet = combo[max(0, m_qdp.start() - 25) : m_qdp.end() + 25]
+                            failures.append(f"{rel} [FAQ JSON-LD] double punctuation '{m_qdp.group(0)}': ...{snippet}...")
+                        if prod:
+                            bad_terms = validate_category_faq_text(prod.get("categoryId", ""), combo)
+                            if bad_terms:
+                                failures.append(
+                                    f"{rel} [{prod.get('categoryId')}] inappropriate FAQ terms {bad_terms}: {q_txt[:60]}"
+                                )
+
+    # Category-appropriate cross-reference engineering notes
+    for p in doc.get("products", []):
+        cid = p.get("categoryId", "")
+        for xref in p.get("crossReferences") or []:
+            note = str(xref.get("engineeringNoteFa") or "")
+            bad = list(validate_category_faq_text(cid, note))
+            if cid == "pneumatic-cylinders" and "بوبین" in note:
+                bad.append("بوبین")
+            if cid == "directional-control-valves" and "شیار سنسور" in note:
+                bad.append("شیار سنسور")
+            if bad:
+                failures.append(f"catalog[{p.get('sku')}] [{cid}] inappropriate cross-reference note terms {bad}")
+
+    report.record(
+        "i",
+        "Category-appropriate FAQs & double punctuation hygiene",
+        len(failures) == 0,
+        f"checked {len(pages)} pages ({pdp_checked} product FAQs), {len(failures)} issues",
+        failures,
+    )
+
+
+# ---------------------------------------------------------------------------
+# (j) Canonical baseline parity (against data/canonical-baseline.json from main)
+# ---------------------------------------------------------------------------
+def check_canonical_baseline(report: GateReport, pages: dict):
+    failures = []
+    baseline_path = ROOT_DIR / "data" / "canonical-baseline.json"
+    if not baseline_path.exists():
+        failures.append("Missing data/canonical-baseline.json")
+    else:
+        bdoc = json.loads(baseline_path.read_text(encoding="utf-8"))
+        expected_map = bdoc.get("canonicals", {})
+        actual_map = {}
+        for data in pages.values():
+            rel = data["rel"]
+            cans = data["inspector"].canonicals
+            actual_map[rel] = cans[0] if cans else ""
+
+        for rel, exp_url in sorted(expected_map.items()):
+            if rel not in actual_map:
+                failures.append(f"Baseline page removed: {rel} ({exp_url})")
+            elif actual_map[rel] != exp_url:
+                failures.append(f"Canonical changed on {rel}: expected '{exp_url}', got '{actual_map[rel]}'")
+        for rel in sorted(set(actual_map.keys()) - set(expected_map.keys())):
+            failures.append(f"Unexpected new HTML page not in canonical baseline: {rel} ({actual_map[rel]})")
+
+    report.record(
+        "j",
+        "Canonical URL baseline parity (vs main 3d741f4)",
+        len(failures) == 0,
+        f"matched {len(pages)} pages against data/canonical-baseline.json, {len(failures)} diffs",
+        failures,
+    )
+
+
+# ---------------------------------------------------------------------------
+# (k) Static RFQ drawer & JS payload wiring check
+# ---------------------------------------------------------------------------
+RFQ_NODE_HARNESS = r"""
+const fs = require('fs');
+const vm = require('vm');
+const noop = () => {};
+const els = {};
+function makeEl(id) {
+  return { id, dataset: {}, style: {}, value: '', href: '', innerHTML: '', textContent: '',
+    classList: { add: noop, remove: noop, toggle: noop, contains: () => false },
+    setAttribute: noop, getAttribute: () => null, removeAttribute: noop, addEventListener: noop,
+    querySelector: () => null, querySelectorAll: () => [], closest: () => null,
+    appendChild: noop, removeChild: noop, scrollIntoView: noop, focus: noop, select: noop };
+}
+['rfq-whatsapp-send-btn','rfq-email-send-btn','rfq-send-whatsapp-btn','rfq-email-summary-btn',
+ 'inquiry','b2b-inquiry-form','b2b-tech-code','b2b-quantity','b2b-notes'].forEach((id) => { els[id] = makeEl(id); });
+const basket = [
+  { id: 'a', code: 'DSBC-32-200-PPVA-N3', nameFa: 'Test A', brand: 'Festo', brandFa: 'Festo', portSize: 'G1/8', qty: 5, note: '' },
+  { id: 'b', code: 'JPC-4V210-08-24DC', nameFa: 'Test B', brand: 'JPC', brandFa: 'JPC', portSize: 'G1/4', qty: 3, note: '' }
+];
+const storage = new Map([['jpc_rfq_items', JSON.stringify(basket)], ['jpc_rfq_pending_transfer', '1']]);
+const doc = { readyState: 'complete', documentElement: makeEl(), body: makeEl(),
+  getElementById: (id) => els[id] || null, querySelector: () => null, querySelectorAll: () => [],
+  createElement: () => makeEl(), addEventListener: noop, execCommand: () => true };
+const win = { location: { pathname: '/', search: '', hash: '#inquiry', href: 'https://jpciran.com/#inquiry' },
+  dataLayer: [], scrollY: 0, pageYOffset: 0, addEventListener: noop, dispatchEvent: noop,
+  crypto: { getRandomValues: (a) => a } };
+win.window = win;
+const ctx = { window: win, document: doc, navigator: {}, console, URLSearchParams,
+  setTimeout: () => 0, clearTimeout: noop,
+  CustomEvent: function () {}, FormData: function () { this.get = () => ''; },
+  localStorage: { getItem: (k) => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)), removeItem: (k) => storage.delete(k) } };
+vm.runInNewContext(fs.readFileSync('assets/js/config.js', 'utf8'), ctx);
+vm.runInNewContext(fs.readFileSync('assets/js/app.js', 'utf8'), ctx);
+const errs = [];
+function expectItems(label, text) {
+  for (const it of basket) {
+    const re1 = new RegExp(it.code + ' \\(×' + it.qty + '\\)');
+    const re2 = new RegExp(it.code + '[^\\n]*تعداد: ' + it.qty + ' عدد');
+    if (!re1.test(text) && !re2.test(text)) errs.push(label + ' missing ' + it.code + ' x' + it.qty);
+  }
+}
+for (const id of ['rfq-whatsapp-send-btn', 'rfq-send-whatsapp-btn']) {
+  const h = els[id].href || '';
+  if (!h.startsWith('https://wa.me/989121305167?text=')) errs.push(id + ' bad href ' + h.slice(0, 60));
+  else expectItems(id, decodeURIComponent(h.split('?text=')[1]));
+}
+for (const id of ['rfq-email-send-btn', 'rfq-email-summary-btn']) {
+  const h = els[id].href || '';
+  if (!h.startsWith('mailto:info@jpciran.com?subject=') || !h.includes('&body=')) errs.push(id + ' bad href ' + h.slice(0, 60));
+  else expectItems(id, decodeURIComponent(h.split('&body=')[1]));
+}
+expectItems('b2b-tech-code', els['b2b-tech-code'].value);
+expectItems('b2b-notes', els['b2b-notes'].value);
+if (!String(els['b2b-quantity'].value).includes('8')) errs.push('b2b-quantity missing total 8');
+if (errs.length) { console.log(errs.join('; ')); process.exit(1); }
+"""
+
+
+def check_rfq_static_wiring(report: GateReport, pages: dict):
+    failures = []
+    app_txt = (ROOT_DIR / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+    required_js_tokens = [
+        ("rfq-whatsapp-send-btn", "product-style WhatsApp button sync"),
+        ("rfq-send-whatsapp-btn", "homepage-style WhatsApp button sync"),
+        ("rfq-email-send-btn", "product-style email button sync"),
+        ("rfq-email-summary-btn", "summary email button sync"),
+        ("jpc_rfq_pending_transfer", "cross-page /#inquiry transfer flag"),
+        ("applyBasketToInquiryForm", "inquiry form basket auto-population"),
+        ("MAX_MAILTO_URL_LENGTH", "long mailto clipboard fallback"),
+    ]
+    for tok, desc in required_js_tokens:
+        if tok not in app_txt:
+            failures.append(f"assets/js/app.js missing {desc} ('{tok}')")
+
+    home_style = 0
+    prod_style = 0
+    for data in pages.values():
+        rel = data["rel"]
+        raw = data["raw"]
+        if 'id="rfq-drawer"' not in raw:
+            failures.append(f"{rel}: missing #rfq-drawer")
+            continue
+        if 'id="rfq-populate-form-btn"' not in raw:
+            failures.append(f"{rel}: missing #rfq-populate-form-btn")
+        has_prod_btns = 'id="rfq-whatsapp-send-btn"' in raw and 'id="rfq-email-send-btn"' in raw
+        has_home_btns = 'id="rfq-send-whatsapp-btn"' in raw
+        if has_prod_btns:
+            prod_style += 1
+        elif has_home_btns:
+            home_style += 1
+        else:
+            failures.append(f"{rel}: RFQ drawer missing recognized WhatsApp/email button IDs")
+
+        if rel.startswith("product/"):
+            m_btn = re.search(r'<button[^>]*id="pdp-add-rfq-btn"[^>]*>', raw)
+            if not m_btn:
+                failures.append(f"{rel}: missing #pdp-add-rfq-btn")
+            else:
+                for attr in ("data-product-id", "data-code"):
+                    if not re.search(rf'{attr}="[^"]+"', m_btn.group(0)):
+                        failures.append(f"{rel}: #pdp-add-rfq-btn missing {attr}")
+            if 'id="pdp-rfq-qty"' not in raw:
+                failures.append(f"{rel}: missing #pdp-rfq-qty")
+        if 'id="inquiry"' in raw:
+            for fid in ("b2b-inquiry-form", "b2b-tech-code", "b2b-quantity", "b2b-notes"):
+                if f'id="{fid}"' not in raw:
+                    failures.append(f"{rel}: inquiry form missing #{fid}")
+
+    # Execute the real RFQ payload builders in Node with a synthetic basket
+    proc = subprocess.run(["node", "-e", RFQ_NODE_HARNESS], capture_output=True, text=True, cwd=str(ROOT_DIR))
+    if proc.returncode != 0:
+        failures.append("RFQ payload harness failed: " + (proc.stdout.strip() or proc.stderr.strip())[:800])
+
+    report.record(
+        "k",
+        "RFQ drawer markup & JS payload wiring",
+        len(failures) == 0,
+        f"{home_style} homepage-style + {prod_style} product-style drawers; {len(failures)} issues (incl. Node payload harness)",
+        failures,
+    )
+
+
+# ---------------------------------------------------------------------------
+# (l) Optional Playwright E2E regression check (--e2e)
+# ---------------------------------------------------------------------------
+def check_e2e_suite(report: GateReport):
+    runner = ROOT_DIR / "scripts" / "run-e2e.sh"
+    if not runner.exists():
+        report.record("l", "Playwright E2E regression suite", False, "missing scripts/run-e2e.sh", ["scripts/run-e2e.sh not found"])
+        return
+    proc = subprocess.run(["bash", str(runner)], capture_output=True, text=True, cwd=str(ROOT_DIR))
+    ok = proc.returncode == 0
+    tail = (proc.stdout + "\n" + proc.stderr).strip().splitlines()[-10:]
+    report.record(
+        "l",
+        "Playwright E2E regression suite (--e2e)",
+        ok,
+        "scripts/run-e2e.sh passed" if ok else f"scripts/run-e2e.sh exited {proc.returncode}",
+        [] if ok else tail,
+    )
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="JPC Iran Automated Quality Gate Suite")
+    parser.add_argument("--e2e", action="store_true", help="Also run the Playwright E2E suite (scripts/run-e2e.sh)")
+    args = parser.parse_args()
+
     html_files = discover_public_html_files()
     pages = parse_all_html_pages(html_files)
 
@@ -943,6 +1495,12 @@ def main() -> int:
     check_sitemap_and_links(report, pages)
     check_performance_and_security(report, pages)
     check_js_syntax_and_search_regression(report)
+    check_attributes_and_equivalences(report, pages)
+    check_faq_relevance_and_punctuation(report, pages)
+    check_canonical_baseline(report, pages)
+    check_rfq_static_wiring(report, pages)
+    if args.e2e:
+        check_e2e_suite(report)
 
     return report.print_and_exit()
 
