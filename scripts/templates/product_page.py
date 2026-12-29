@@ -205,6 +205,9 @@ def effective_caveat_fa(product: dict) -> str:
     """
     caveat = (product.get("caveatsFa") or "").strip()
     if not is_jpc_proprietary(product):
+        # Shared legacy caveat names one specific code; hide that sentence on other codes' pages.
+        if str(product.get("code") or "") != "0820055051":
+            caveat = caveat.replace("کد 0820055051 متعلق به خانواده HF03-LG است، نه CD07.", "").strip()
         return caveat
     caveat = caveat.replace(LEGACY_THIRD_PARTY_CAVEAT_FA, "").strip()
     if JPC_PROPRIETARY_CAVEAT_FA in caveat or "شرکت جلالی پنوماتیک (JPC)" in caveat:

@@ -196,7 +196,7 @@
           "name": "آیا جک پروفیلی سری JPC-DNC بدون تغییر پایه نصبی جایگزین جک DSBC فستو یا PRA نورگرن می‌شود؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "بله؛ کلیه جک‌های پروفیلی سری JPC-DNC منطبق بر استاندارد ابعادی ISO 15552 / VDMA 24562 هستند و فواصل سوراخ‌های رزوه سر و ته جک، قطر گلویی و گام رزوه سرشفت کاملاً هم‌ابعاد با مدل‌های اروپایی DSBC، DNC و PRA است."
+            "text": "خیر؛ جایگزینی بین‌برندی بدون بررسی دیتاشیت فرض نمی‌شود. جک‌های پروفیلی ISO 15552 در صورت یکسان بودن قطر پیستون و کورس از ابعاد نصب مرجع مشترکی پیروی می‌کنند، اما پیش از سفارش باید نوع شیار سنسور مگنتی، سیستم ضربه‌گیر (PPV/PPS)، جنس آب‌بند و رزوه پورت تطبیق داده شوند."
           }
         },
         {
@@ -365,7 +365,7 @@
 <body data-page-category="cylinders">
 
   <!-- Top Technical Status Strip -->
-                                                  <!-- ===================================================================
+                                                        <!-- ===================================================================
        SECTION A — UTILITY BAR
        =================================================================== -->
   <div class="top-tech-bar">
@@ -2829,7 +2829,7 @@
           <article class="guide-card">
             <h3>۱. انطباق با استاندارد ISO 15552 (جک‌های پروفیلی DNC / DSBC)</h3>
             <p>
-              جک‌های پروفیلی سری <span class="mono">JPC-DNC</span> دارای فواصل سوراخ‌کاری، رزوه سرشفت و طول بدنه کاملاً منطبق بر استاندارد <span class="mono">ISO 15552</span> هستند و بدون نیاز به تغییر در پایه‌های نصبی (<span class="mono">LB, FA, CB</span>) جایگزین مدل‌های اروپایی سری <span class="mono">DSBC</span> و <span class="mono">PRA</span> می‌شوند.
+              استاندارد <span class="mono">ISO 15552</span> ابعاد پایه، نصب و متعلقات سیلندرهای پنوماتیک با پایه‌های جداشونده در رده ۱۰۰۰ کیلوپاسکال (۱۰ بار) را در قطرهای ۳۲ تا ۳۲۰ میلی‌متر تعریف می‌کند. در قطر و کورس یکسان، ابعاد نصب مرجع مشترک است؛ با این حال پیش از هرگونه جایگزینی بین‌برندی، تطبیق شیار سنسور مگنتی، نوع ضربه‌گیر و دیتاشیت سازنده ضروری است.
             </p>
           </article>
 
@@ -2952,7 +2952,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </summary>
             <div class="faq-answer">
-              بله؛ کلیه جک‌های پروفیلی سری <span class="mono">JPC-DNC</span> منطبق بر استاندارد ابعادی <span class="mono">ISO 15552 / VDMA 24562</span> هستند و فواصل سوراخ‌های رزوه سر و ته جک، قطر گلویی و گام رزوه سرشفت کاملاً هم‌ابعاد با مدل‌های اروپایی <span class="mono">DSBC</span>، <span class="mono">DNC</span> و <span class="mono">PRA</span> است.
+              خیر؛ جایگزینی بین‌برندی بدون بررسی دیتاشیت فرض نمی‌شود. جک‌های پروفیلی <span class="mono">ISO 15552</span> در صورت یکسان بودن قطر پیستون و کورس از ابعاد نصب مرجع مشترکی پیروی می‌کنند، اما پیش از سفارش باید نوع شیار سنسور مگنتی، سیستم ضربه‌گیر (<span class="mono">PPV/PPS</span>)، جنس آب‌بند و رزوه پورت تطبیق داده شوند.
             </div>
           </details>
 
@@ -2985,6 +2985,30 @@
               جک‌های کامپکت (سری <span class="mono">ADVU</span> و <span class="mono">SDA</span>) برای کورس‌های کوتاه (۵ تا ۱۰۰ میلی‌متر) در فیکسچرهایی که فضای طولی محدودی دارند طراحی شده‌اند. جک‌های بدون شفت (رادلس) زمانی استفاده می‌شوند که کورس حرکتی بلند (مثلاً ۵۰۰ تا ۳۰۰۰ میلی‌متر) نیاز است و فضای نصب نباید از طول کورس فراتر رود.
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Selection & ISO 15552 Sizing Guidance -->
+    <section class="section" id="iso15552-engineering-selection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">چارچوب انتخاب مهندسی و سایزینگ جک پنوماتیک</span>
+          <h2 class="section-title">الزامات استاندارد ISO 15552، محاسبه نیروی رفت و برگشت و آماده کردن استعلام فنی</h2>
+        </div>
+
+        <div class="guide-card">
+          <p style="margin-bottom: 0.85rem; line-height: 1.9;">
+            در انتخاب مهندسی عملگر خطی، نخستین گام تفکیک استاندارد ابعادی و محاسبه دقیق نیرو در فشار کاری مدار است. استاندارد <strong><span class="mono" dir="ltr">ISO 15552</span></strong> ابعاد پایه، ابعاد نصب و متعلقات سیلندرهای پنوماتیک تک‌شفت و دوشفت با پایه‌های جداشونده را در سری فشار ۱۰۰۰ کیلوپاسکال (۱۰ بار) و بازه قطر پیستون ۳۲ تا ۳۲۰ میلی‌متر پوشش می‌دهد. نیروی تئوری سیلندر از رابطه <strong><span class="mono" dir="ltr">F = p × A</span></strong> به دست می‌آید و در کورس برگشت سطح مقطع میله پیستون از مساحت پیستون کسر می‌شود. برای نمونه، در فشار کاری ۶ بار (۰٫۶ مگاپاسکال)، نیروی تئوری کورس رفت برای قطر ۳۲ میلی‌متر حدود ۴۸۳ نیوتن (برگشت با شفت ۱۲ میلی‌متر حدود ۴۱۵ نیوتن)، برای قطر ۵۰ میلی‌متر حدود ۱۱۷۸ نیوتن (برگشت با شفت ۲۰ میلی‌متر حدود ۹۹۰ نیوتن) و برای قطر ۸۰ میلی‌متر حدود ۳۰۱۶ نیوتن (برگشت با شفت ۲۵ میلی‌متر حدود ۲۷۲۱ نیوتن) است. در کاتالوگ منتشرشده این رده، مدل‌هایی مانند <a href="/product/festo-dsbc-40-100-ppva-n3/" class="mono" dir="ltr" style="color:var(--steel-accent); font-weight:700;">DSBC-40-100-PPVA-N3</a>، <a href="/product/festo-dsbc-50-250-ppva-n3/" class="mono" dir="ltr" style="color:var(--steel-accent); font-weight:700;">DSBC-50-250-PPVA-N3</a> و <a href="/product/festo-dsbc-80-200-ppva-n3/" class="mono" dir="ltr" style="color:var(--steel-accent); font-weight:700;">DSBC-80-200-PPVA-N3</a> در کنار <a href="/series/festo-dsbc-d3/" style="color:var(--steel-accent); font-weight:700;">سری DSBC-D3</a> قابل بررسی هستند.
+          </p>
+          <p style="margin-bottom: 0.9rem; line-height: 1.9;">
+            پس از تعیین قطر و کورس، برای ثبت استعلام دقیق کافی است کد کامل روی برچسب قطعه، عکس واضح پلاک، تعداد، نوع پایه نصب و تاریخ نیاز خود را آماده کنید. قیمت، وضعیت موجودی و زمان تحویل پس از بررسی استعلام اعلام می‌گردد؛ همچنین فرم این صفحه متن درخواست را برای ارسال در <a href="https://wa.me/989121305167" target="_blank" rel="noopener noreferrer" style="color:var(--steel-accent); font-weight:700;">واتساپ (09121305167)</a> یا ایمیل (<a href="mailto:info@jpciran.com" class="mono" dir="ltr" style="color:var(--steel-accent); font-weight:700;">info@jpciran.com</a>) آماده می‌کند و برای دریافت پاسخ لازم است پیام نهایی را خودتان ارسال نمایید.
+          </p>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a href="/products/pneumatic-cylinders/" class="btn btn-outline-tech btn-sm">مرور کاتالوگ دسته‌بندی جک‌ها ←</a>
+            <a href="/guides/iso-15552-pneumatic-cylinder-guide/" class="btn btn-outline-tech btn-sm">راهنمای جامع جک ISO 15552 ←</a>
+            <a href="/compare/festo-dsbc-vs-iso-15552-cylinders/" class="btn btn-outline-tech btn-sm">مقایسه فنی Festo DSBC و ISO 15552 ←</a>
+          </div>
         </div>
       </div>
     </section>
@@ -3108,7 +3132,7 @@
   </main>
 
   <!-- Footer -->
-                                                  <footer class="site-footer">
+                                                        <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
