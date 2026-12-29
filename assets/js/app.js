@@ -416,11 +416,12 @@
     return state.rfqItems.some((item) => item.id === productId);
   }
 
-  function addToRfqList(product, customNote) {
+  function addToRfqList(product, customNote, qtyToAdd) {
     if (!product) return;
+    const addQty = Math.max(1, parseInt(qtyToAdd, 10) || 1);
     const existing = state.rfqItems.find((item) => item.id === product.id);
     if (existing) {
-      existing.qty += 1;
+      existing.qty = (parseInt(existing.qty, 10) || 1) + addQty;
       if (customNote) existing.note = customNote;
     } else {
       state.rfqItems.push({
@@ -429,8 +430,8 @@
         nameFa: product.nameFa,
         brand: product.brand,
         brandFa: product.brandFa,
-        portSize: product.portSize,
-        qty: 1,
+        portSize: product.portSize || "",
+        qty: addQty,
         note: customNote || ""
       });
     }
@@ -446,6 +447,9 @@
       itemCount: state.rfqItems.length
     });
   }
+  window.jpcAddToRfq = function (product, qty, customNote) {
+    addToRfqList(product, customNote || "", qty || 1);
+  };
 
   function updateRfqItemQty(productId, newQty) {
     const qty = Math.max(1, parseInt(newQty, 10) || 1);
@@ -520,23 +524,101 @@
     return itemsText;
   }
 
+  const MAX_MAILTO_URL_LENGTH = 3600;
+  const MAX_MAILTO_TEXT_LENGTH = 1800;
+
+  function buildSafeMailtoPayload(emailAddr, subjectText, bodyText) {
+    const encodedSubject = encodeURIComponent(subjectText);
+    const encodedBody = encodeURIComponent(bodyText);
+    const fullUrl = `mailto:${emailAddr}?subject=${encodedSubject}&body=${encodedBody}`;
+    const isTooLong =
+      fullUrl.length > MAX_MAILTO_URL_LENGTH ||
+      (subjectText.length + bodyText.length) > MAX_MAILTO_TEXT_LENGTH;
+    return {
+      url: isTooLong ? `mailto:${emailAddr}?subject=${encodedSubject}` : fullUrl,
+      fullUrl,
+      isTooLong,
+      bodyText,
+      emailAddr
+    };
+  }
+
+  function applyMailtoToLink(linkEl, emailAddr, subjectText, bodyText, noticeContainer) {
+    if (!linkEl) return;
+    const payload = buildSafeMailtoPayload(emailAddr, subjectText, bodyText);
+    linkEl.href = payload.url;
+    linkEl.dataset.mailtoTooLong = payload.isTooLong ? "1" : "0";
+    linkEl.dataset.mailtoBody = bodyText;
+    linkEl.dataset.mailtoAddr = emailAddr;
+    if (!linkEl.dataset.mailtoGuardBound) {
+      linkEl.dataset.mailtoGuardBound = "1";
+      linkEl.addEventListener("click", (e) => {
+        if (linkEl.dataset.mailtoTooLong === "1") {
+          e.preventDefault();
+          const fullText = linkEl.dataset.mailtoBody || "";
+          const addr = linkEl.dataset.mailtoAddr || "info@jpciran.com";
+          copyTextToClipboard(fullText, null);
+          const msg = `متن لیست استعلام طولانی‌تر از محدودیت لینک ایمیل است. متن کامل زیر کپی شد (اگر کپی خودکار انجام نشد، آن را دستی کپی کنید) و سپس در ایمیلی به نشانی ${addr} ارسال نمایید.`;
+          const targetNotice =
+            noticeContainer ||
+            document.getElementById("rfq-mailto-length-notice");
+          if (targetNotice) {
+            targetNotice.textContent = "";
+            const label = document.createElement("div");
+            label.textContent = msg;
+            const box = document.createElement("textarea");
+            box.readOnly = true;
+            box.value = fullText;
+            box.rows = 4;
+            box.setAttribute("aria-label", "متن کامل لیست استعلام");
+            box.style.cssText = "width:100%; margin-top:0.4rem; font-size:16px; background:#FFFFFF; color:#10243A;";
+            targetNotice.appendChild(label);
+            targetNotice.appendChild(box);
+            targetNotice.style.display = "block";
+          } else {
+            showToast(msg);
+          }
+        }
+      });
+    }
+    if (!payload.isTooLong) {
+      const targetNotice =
+        noticeContainer || document.getElementById("rfq-mailto-length-notice");
+      if (targetNotice) {
+        targetNotice.style.display = "none";
+      }
+    }
+  }
+
   function updateRfqActionLinks() {
-    const waSendBtn = document.getElementById("rfq-send-whatsapp-btn");
-    const tgSendBtn = document.getElementById("rfq-send-telegram-btn");
-    const emailBtn = document.getElementById("rfq-email-summary-btn");
     const msg = formatRfqWhatsAppMessage();
-    if (waSendBtn) {
-      waSendBtn.href = buildWhatsAppUrl(null, msg);
-    }
+    const waUrl = buildWhatsAppUrl(null, msg);
+    const tgUrl = buildTelegramUrl(msg);
+    const ch = getContactChannels();
+    const subjectText =
+      state.rfqItems.length > 0
+        ? `درخواست پیش‌فاکتور تجهیزات پنوماتیک (BOM) - ${state.rfqCompany || "خریدار صنعتی"}`
+        : "درخواست استعلام قیمت تجهیزات پنوماتیک - شرکت جلالی پنوماتیک";
+
+    // Sync BOTH homepage-style drawer IDs and product-style drawer IDs
+    const waIds = ["rfq-send-whatsapp-btn", "rfq-whatsapp-send-btn"];
+    waIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = waUrl;
+    });
+
+    const tgSendBtn = document.getElementById("rfq-send-telegram-btn");
     if (tgSendBtn) {
-      tgSendBtn.href = buildTelegramUrl(msg);
+      tgSendBtn.href = tgUrl;
     }
-    if (emailBtn) {
-      const subject = encodeURIComponent(
-        `درخواست پیش‌فاکتور تجهیزات پنوماتیک (BOM) - ${state.rfqCompany || "خریدار صنعتی"}`
-      );
-      emailBtn.href = `mailto:info@jpciran.com?subject=${subject}&body=${encodeURIComponent(msg)}`;
-    }
+
+    const emailIds = ["rfq-email-summary-btn", "rfq-email-send-btn"];
+    emailIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        applyMailtoToLink(el, ch.email, subjectText, msg, null);
+      }
+    });
   }
 
   function renderRfqUI() {
@@ -555,6 +637,7 @@
     const clearBtn = document.getElementById("rfq-clear-btn");
 
     updateRfqActionLinks();
+    syncAutofilledInquiryForm();
 
     if (!drawerBody) return;
 
@@ -706,27 +789,42 @@
     });
 
     const companyInp = document.getElementById("rfq-company-input");
+    const staticCompanyInp = document.getElementById("rfq-customer-company");
+    if (staticCompanyInp && staticCompanyInp.value !== state.rfqCompany) {
+      staticCompanyInp.value = state.rfqCompany || "";
+    }
     if (companyInp) {
       companyInp.addEventListener("input", () => {
         state.rfqCompany = companyInp.value;
+        if (staticCompanyInp) staticCompanyInp.value = companyInp.value;
         saveRfqToStorage();
         updateRfqActionLinks();
       });
     }
 
     const phoneInp = document.getElementById("rfq-phone-input");
+    const staticPhoneInp = document.getElementById("rfq-customer-phone");
+    if (staticPhoneInp && staticPhoneInp.value !== state.rfqContactPhone) {
+      staticPhoneInp.value = state.rfqContactPhone || "";
+    }
     if (phoneInp) {
       phoneInp.addEventListener("input", () => {
         state.rfqContactPhone = phoneInp.value;
+        if (staticPhoneInp) staticPhoneInp.value = phoneInp.value;
         saveRfqToStorage();
         updateRfqActionLinks();
       });
     }
 
     const notesTextarea = document.getElementById("rfq-customer-notes");
+    const staticNoteInp = document.getElementById("rfq-customer-note");
+    if (staticNoteInp && staticNoteInp.value !== state.rfqCustomerNote) {
+      staticNoteInp.value = state.rfqCustomerNote || "";
+    }
     if (notesTextarea) {
       notesTextarea.addEventListener("input", () => {
         state.rfqCustomerNote = notesTextarea.value;
+        if (staticNoteInp) staticNoteInp.value = notesTextarea.value;
         saveRfqToStorage();
         updateRfqActionLinks();
         updateFloatingWhatsApp(state.selectedProduct);
@@ -738,6 +836,17 @@
       copySummaryBtn.addEventListener("click", () => {
         copyTextToClipboard(formatRfqWhatsAppMessage(), copySummaryBtn);
       });
+    }
+
+    // Ensure notice element exists in drawer footer for long mailto fallback
+    const drawerFooter = document.querySelector("#rfq-drawer .rfq-drawer-footer");
+    if (drawerFooter && !document.getElementById("rfq-mailto-length-notice")) {
+      const notice = document.createElement("div");
+      notice.id = "rfq-mailto-length-notice";
+      notice.setAttribute("role", "status");
+      notice.style.cssText =
+        "display:none; font-size:0.76rem; line-height:1.65; padding:0.5rem 0.65rem; border-radius:6px; background:#FFFBEB; color:#92400E; border:1px solid #FDE68A;";
+      drawerFooter.appendChild(notice);
     }
 
     updateFloatingWhatsApp(state.selectedProduct);
@@ -753,43 +862,110 @@
     syncOverlayOpenState();
   }
 
-  function populateMainFormFromRfq() {
-    toggleRfqDrawer(false);
+  // Keep an already auto-filled inquiry form in step with later basket edits (never touches user-edited fields).
+  function syncAutofilledInquiryForm() {
+    const techCodeInput = document.getElementById("b2b-tech-code");
+    if (!techCodeInput || !techCodeInput.dataset || techCodeInput.dataset.rfqAutofilled !== "1") return;
+    if (state.rfqItems.length === 0) {
+      ["b2b-tech-code", "b2b-quantity", "b2b-notes"].forEach((fid) => {
+        const el = document.getElementById(fid);
+        if (el && el.dataset.rfqAutofilled === "1" && el.dataset.userEdited !== "1") {
+          el.value = "";
+          delete el.dataset.rfqAutofilled;
+        }
+      });
+      const bomBanner = document.getElementById("rfq-bom-form-banner");
+      if (bomBanner) bomBanner.classList.remove("active");
+      return;
+    }
+    applyBasketToInquiryForm({ auto: true, scroll: false });
+  }
+
+  function applyBasketToInquiryForm(options) {
+    const opts = options || {};
+    const auto = Boolean(opts.auto);
+    const shouldScroll = Boolean(opts.scroll);
+
     const inquirySection = document.getElementById("inquiry");
     const reqTypeSelect = document.getElementById("b2b-request-type");
     const techCodeInput = document.getElementById("b2b-tech-code");
     const qtyInput = document.getElementById("b2b-quantity");
     const notesInput = document.getElementById("b2b-notes");
+    const companyInput = document.getElementById("b2b-company-name");
+    const phoneInput = document.getElementById("b2b-phone");
     const bomBanner = document.getElementById("rfq-bom-form-banner");
 
-    if (!inquirySection) {
-      // If on a category page without #inquiry form, redirect to /#inquiry
-      window.location.href = "/#inquiry";
-      return;
+    if (!inquirySection || state.rfqItems.length === 0) {
+      return false;
     }
 
-    if (reqTypeSelect) {
+    const basketCodesStr = state.rfqItems
+      .map((i) => `${i.code} (×${i.qty})`)
+      .join(" ، ");
+    const totalQty = state.rfqItems.reduce((acc, i) => acc + (parseInt(i.qty, 10) || 1), 0);
+    const basketQtyStr = `${state.rfqItems.length} ردیف کالا (مجموعاً ${totalQty} عدد)`;
+    const basketNotesStr =
+      `لیست اقلام انتخابی جهت پیش‌فاکتور (BOM):\n` + formatRfqForFormText();
+
+    const canWriteField = (el) => {
+      if (!el) return false;
+      const cur = String(el.value || "").trim();
+      if (!cur) return true;
+      return el.dataset.rfqAutofilled === "1" && el.dataset.userEdited !== "1";
+    };
+
+    if (reqTypeSelect && (!auto || reqTypeSelect.dataset.userEdited !== "1")) {
       reqTypeSelect.value = "سفارش عمده / تامین لیست پروژه (B2B)";
     }
+
     if (techCodeInput) {
-      techCodeInput.value = state.rfqItems
-        .map((i) => `${i.code} (×${i.qty})`)
-        .join(" ، ");
+      if (canWriteField(techCodeInput)) {
+        techCodeInput.value = basketCodesStr;
+        techCodeInput.dataset.rfqAutofilled = "1";
+      } else if (!auto) {
+        // Explicit click when user already typed custom text: preserve user text, append missing codes
+        const missing = state.rfqItems
+          .filter((i) => !techCodeInput.value.includes(i.code))
+          .map((i) => `${i.code} (×${i.qty})`);
+        if (missing.length > 0) {
+          techCodeInput.value = `${techCodeInput.value.trim()} ، ${missing.join(" ، ")}`;
+        }
+      }
     }
+
     if (qtyInput) {
-      const total = state.rfqItems.reduce((acc, i) => acc + i.qty, 0);
-      qtyInput.value = `${state.rfqItems.length} ردیف کالا (مجموعاً ${total} عدد)`;
+      if (canWriteField(qtyInput)) {
+        qtyInput.value = basketQtyStr;
+        qtyInput.dataset.rfqAutofilled = "1";
+      }
     }
+
     if (notesInput) {
-      notesInput.value =
-        `لیست اقلام انتخابی جهت پیش‌فاکتور (BOM):\n` + formatRfqForFormText();
+      if (canWriteField(notesInput)) {
+        notesInput.value = basketNotesStr;
+        notesInput.dataset.rfqAutofilled = "1";
+      } else if (!auto) {
+        // Preserve user-typed notes and append basket items if not already included
+        const anyMissing = state.rfqItems.some((i) => !notesInput.value.includes(i.code));
+        if (anyMissing) {
+          notesInput.value = `${notesInput.value.trim()}\n\n${basketNotesStr}`;
+        }
+      }
     }
+
+    if (companyInput && !String(companyInput.value || "").trim() && state.rfqCompany) {
+      companyInput.value = state.rfqCompany;
+    }
+    if (phoneInput && !String(phoneInput.value || "").trim() && state.rfqContactPhone) {
+      phoneInput.value = state.rfqContactPhone;
+    }
+
     if (bomBanner) {
       bomBanner.classList.add("active");
       bomBanner.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
           <div>
-            <strong style="color:var(--text-primary);">لیست استعلام چندقلمی (${state.rfqItems.length} ردیف کالا) به فرم منتقل شد.</strong>
+            <strong style="color:var(--text-primary);">لیست استعلام چندقلمی (${state.rfqItems.length} ردیف کالا، مجموعاً ${totalQty} عدد) به فرم منتقل شد.</strong>
             <div style="font-size:0.8rem; color:var(--text-secondary);">کدهای فنی و تعداد هر ردیف در بخش شرح اقلام درج گردید.</div>
           </div>
           <button type="button" class="btn btn-outline-tech btn-xs" id="edit-bom-drawer-btn">ویرایش لیست اقلام</button>
@@ -801,7 +977,32 @@
       }
     }
 
-    inquirySection.scrollIntoView({ behavior: "smooth" });
+    if (shouldScroll) {
+      try {
+        inquirySection.scrollIntoView({ behavior: "smooth" });
+      } catch (e) {}
+    }
+    return true;
+  }
+
+  function populateMainFormFromRfq() {
+    toggleRfqDrawer(false);
+    const inquirySection = document.getElementById("inquiry");
+
+    if (!inquirySection) {
+      // On subpages without #inquiry form: persist basket + transfer intent and navigate to /#inquiry
+      saveRfqToStorage();
+      try {
+        localStorage.setItem("jpc_rfq_pending_transfer", "1");
+      } catch (e) {}
+      window.location.href = "/#inquiry";
+      return;
+    }
+
+    try {
+      localStorage.removeItem("jpc_rfq_pending_transfer");
+    } catch (e) {}
+    applyBasketToInquiryForm({ auto: false, scroll: true });
   }
 
   /**
@@ -867,6 +1068,92 @@
     return expanded;
   }
 
+  function extractBoreStrokeFromText(text) {
+    if (!text) return null;
+    const s = String(text);
+    // Match patterns like DSBC-32-200, DNC-63-200, SC-80x150, ADVU-40-50, MAL-25x100, PRA/182063/M/200, PRA-063-0200, CP96SDB63-200, 63×200
+    let m = s.match(/(?:DSBC|DNC|ADVU|ADN|DSNU|SDA|CQ2B|CM2B|CA2B|MCQI|CP96SDB|SC|MAL)[\s\-_]*0?(\d{2,3})[\s\-_x×/]+0?(\d{2,4})/i);
+    if (m) return { bore: parseInt(m[1], 10), stroke: parseInt(m[2], 10) };
+    m = s.match(/PRA\/1820?(\d{2,3})\/M\/0?(\d{2,4})/i);
+    if (m) return { bore: parseInt(m[1], 10), stroke: parseInt(m[2], 10) };
+    m = s.match(/PRA[\-_]0?(\d{2,3})[\-_]0?(\d{2,4})/i);
+    if (m) return { bore: parseInt(m[1], 10), stroke: parseInt(m[2], 10) };
+    m = s.match(/RM\/80(\d{2})\/M\/0?(\d{2,4})/i);
+    if (m) return { bore: parseInt(m[1], 10), stroke: parseInt(m[2], 10) };
+    m = s.match(/(?:Ø|سایز\s*)(\d{2,3})\s*[x×]\s*(\d{2,4})/i);
+    if (m) return { bore: parseInt(m[1], 10), stroke: parseInt(m[2], 10) };
+    return null;
+  }
+
+  function getProductBoreStroke(prod) {
+    if (!prod) return null;
+    const ta = prod.technicalAttributes || {};
+    if (ta.boreMm != null && ta.strokeMm != null) {
+      return { bore: Number(ta.boreMm), stroke: Number(ta.strokeMm) };
+    }
+    return extractBoreStrokeFromText(prod.modelCode || prod.code || prod.sku || "");
+  }
+
+  function isSafeEquivalenceCandidate(sourceProd, targetCodeOrProd) {
+    if (!sourceProd || !targetCodeOrProd) return false;
+    const targetCode =
+      typeof targetCodeOrProd === "string"
+        ? targetCodeOrProd
+        : targetCodeOrProd.code || targetCodeOrProd.sku || targetCodeOrProd.modelCode || "";
+    const normTarget = normalizeCompact(targetCode);
+    if (!normTarget) return false;
+
+    // Never treat self-aliases as external equivalent codes
+    const selfSet = new Set(
+      [sourceProd.code, sourceProd.sku, sourceProd.modelCode, ...(sourceProd.aliases || [])]
+        .filter(Boolean)
+        .map((s) => normalizeCompact(s))
+    );
+    if (selfSet.has(normTarget)) return false;
+
+    // Cylinder bore/stroke defensive guard
+    const srcBs = getProductBoreStroke(sourceProd);
+    const tgtBs =
+      typeof targetCodeOrProd === "object"
+        ? getProductBoreStroke(targetCodeOrProd)
+        : extractBoreStrokeFromText(targetCode);
+    if (srcBs && tgtBs && (srcBs.bore !== tgtBs.bore || srcBs.stroke !== tgtBs.stroke)) {
+      return false;
+    }
+
+    // Port size guard if both objects expose an explicit single G-port
+    if (typeof targetCodeOrProd === "object") {
+      const srcPort = String((sourceProd.technicalAttributes && sourceProd.technicalAttributes.portSize) || sourceProd.portSize || "");
+      const tgtPort = String((targetCodeOrProd.technicalAttributes && targetCodeOrProd.technicalAttributes.portSize) || targetCodeOrProd.portSize || "");
+      const sp = srcPort.match(/\bG\s*1\/[248]|\bG\s*3\/8\b/i);
+      const tp = tgtPort.match(/\bG\s*1\/[248]|\bG\s*3\/8\b/i);
+      if (sp && tp && sp[0].replace(/\s+/g, "").toUpperCase() !== tp[0].replace(/\s+/g, "").toUpperCase()) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  function getSafeEquivalents(product) {
+    if (!product || !Array.isArray(product.equivalentTo)) return [];
+    return product.equivalentTo.filter((code) => isSafeEquivalenceCandidate(product, code));
+  }
+
+  function getSafeJpcAlternative(product) {
+    if (!product || product.brand === "JPC" || !product.jpcAlternativeId) return null;
+    const targetProd = findProductById(product.jpcAlternativeId);
+    const checkTarget = targetProd || product.jpcAlternativeCode;
+    if (!checkTarget || !isSafeEquivalenceCandidate(product, checkTarget)) {
+      return null;
+    }
+    return {
+      id: product.jpcAlternativeId,
+      code: (targetProd && targetProd.code) || product.jpcAlternativeCode || "مشاهده JPC",
+      product: targetProd
+    };
+  }
+
   function scoreProductMatch(item, rawQuery) {
     const normQuery = normalizeSearchText(rawQuery);
     const compactQuery = normalizeCompact(rawQuery);
@@ -880,20 +1167,27 @@
     const compactSku = normalizeCompact(item.sku || item.code);
     const normArticle = normalizeSearchText(item.articleNumber || "");
     const compactArticle = normalizeCompact(item.articleNumber || "");
-    const equivList = item.equivalentTo || [];
+    const aliasList = item.aliases || [];
+    const normAliases = aliasList.map((a) => ({
+      raw: a,
+      norm: normalizeSearchText(a),
+      compact: normalizeCompact(a)
+    }));
+    const equivList = getSafeEquivalents(item);
     const normEquivs = equivList.map((e) => ({
       raw: e,
       norm: normalizeSearchText(e),
       compact: normalizeCompact(e)
     }));
 
-    // Tier 1: Exact Normalized Code or SKU
+    // Tier 1: Exact Normalized Code, SKU, or Self-Alias
     if (
       compactQuery.length >= 2 &&
       (compactCode === compactQuery ||
         normCode === normQuery ||
         compactSku === compactQuery ||
-        normSku === normQuery)
+        normSku === normQuery ||
+        normAliases.some((a) => a.compact === compactQuery || a.norm === normQuery))
     ) {
       return {
         score: 1000,
@@ -905,7 +1199,7 @@
       };
     }
 
-    // Tier 2: Exact Manufacturer Article Number / Equivalent Cross-Reference Code
+    // Tier 2: Exact Manufacturer Article Number / Candidate Equivalent Code
     if (
       compactArticle.length >= 3 &&
       (compactArticle === compactQuery || normArticle === normQuery)
@@ -929,7 +1223,7 @@
         return {
           score: 940,
           tier: 2,
-          matchLabel: `معادل دقیق کد ${eq.raw}`,
+          matchLabel: `گزینه پیشنهادی بررسی فنی (${eq.raw})`,
           matchType: "xref",
           matchedCode: eq.raw,
           isExact: true
@@ -942,6 +1236,7 @@
       compactQuery.length >= 3 &&
       (compactCode.includes(compactQuery) ||
         compactSku.includes(compactQuery) ||
+        normAliases.some((a) => a.compact.includes(compactQuery)) ||
         (compactArticle.length >= 4 && compactArticle.includes(compactQuery)))
     ) {
       return {
@@ -963,7 +1258,7 @@
         return {
           score: 840,
           tier: 3,
-          matchLabel: `معادل کد فنی (${eq.raw})`,
+          matchLabel: `گزینه پیشنهادی بررسی فنی (${eq.raw})`,
           matchType: "xref",
           matchedCode: eq.raw,
           isExact: true
@@ -1017,7 +1312,7 @@
     const synonymCorpus = expandPersianSynonyms(
       normalizeSearchText([...(item.keywords || []), item.applicationsFa || "", item.brandFa || "", item.brand || ""].join(" "))
     );
-    const fullCorpus = `${normCode} ${normSku} ${normArticle} ${titleCorpus} ${attrCorpus} ${synonymCorpus} ${normEquivs.map((e) => e.norm).join(" ")}`;
+    const fullCorpus = `${normCode} ${normSku} ${normArticle} ${normAliases.map((a) => a.norm).join(" ")} ${titleCorpus} ${attrCorpus} ${synonymCorpus} ${normEquivs.map((e) => e.norm).join(" ")}`;
     const fullCompact = normalizeCompact(fullCorpus);
 
     // Tokenize query (ignoring trivial stop words like "به", "با", "در", "از")
@@ -1223,34 +1518,36 @@
 
         const thirdSpecValue =
           product.category === "valves"
-            ? `${product.voltage} | ${product.valveConfiguration}`
+            ? `${product.voltage || "مطابق دیتاشیت"} | ${product.valveConfiguration || ""}`
             : product.category === "cylinders"
-            ? product.boreStrokeSpec || product.cylinderType
-            : product.accessoryType || product.flowRate;
+            ? product.boreStrokeSpec || product.cylinderType || "مطابق دیتاشیت"
+            : product.accessoryType || product.flowRate || "نامشخص / از دیتاشیت سازنده";
 
-        // JPC Equivalent Cross-Reference Banner
+        // JPC Candidate Cross-Reference Banner (guarded for bore/stroke & port compatibility)
         let crossRefHtml = "";
-        if (!isJpc && product.jpcAlternativeId) {
+        const safeJpcAlt = getSafeJpcAlternative(product);
+        const safeEquivs = getSafeEquivalents(product);
+        if (!isJpc && safeJpcAlt) {
           crossRefHtml = `
             <div class="jpc-equivalent-banner">
               <span class="jpc-equivalent-text">
-                معادل ابعادی و فنی موجود در برند اختصاصی JPC
+                گزینه پیشنهادی برای بررسی فنی در برند JPC
               </span>
               <button
                 type="button"
                 class="jpc-equivalent-switch-btn js-switch-to-jpc"
-                data-target-id="${escapeHtmlStr(product.jpcAlternativeId)}"
-                title="مشاهده معادل ابعادی و فنی در برند اختصاصی JPC"
+                data-target-id="${escapeHtmlStr(safeJpcAlt.id)}"
+                title="مشاهده گزینه پیشنهادی برای بررسی فنی در برند JPC"
               >
-                ${escapeHtmlStr(product.jpcAlternativeCode || "مشاهده JPC")} ←
+                ${escapeHtmlStr(safeJpcAlt.code)} ←
               </button>
             </div>
           `;
-        } else if (isJpc && product.equivalentTo && product.equivalentTo.length > 0) {
-          const sampleEquiv = product.equivalentTo.slice(0, 3).join(" · ");
+        } else if (isJpc && safeEquivs.length > 0) {
+          const sampleEquiv = safeEquivs.slice(0, 3).join(" · ");
           crossRefHtml = `
             <div class="equivalent-codes-strip">
-              <span>کدهای هم‌ابعاد و معادل فنی:</span>
+              <span>گزینه‌های پیشنهادی برای بررسی فنی:</span>
               <span class="mono" style="font-weight:700; color:var(--steel-accent);">${escapeHtmlStr(sampleEquiv)}</span>
             </div>
           `;
@@ -1841,44 +2138,63 @@
     });
 
     const modal = document.getElementById("tech-detail-modal");
-    const body = document.getElementById("tech-detail-modal-body");
+    const body =
+      document.getElementById("tech-detail-modal-body") ||
+      document.getElementById("tech-modal-body");
     const footer = document.getElementById("tech-detail-modal-footer");
-    const title = document.getElementById("tech-detail-modal-title");
+    const title =
+      document.getElementById("tech-detail-modal-title") ||
+      document.getElementById("tech-modal-title");
+    const codeHeader = document.getElementById("tech-modal-code");
     if (!modal || !body) return;
 
     if (title) {
       title.textContent = String(product.nameFa || "");
+    }
+    if (codeHeader) {
+      codeHeader.textContent = String(product.code || "");
     }
 
     const highlightsHtml = (product.highlightsFa || [])
       .map((h) => `<li>${escapeHtmlStr(h)}</li>`)
       .join("");
 
+    const safeEquivs = getSafeEquivalents(product);
     const equivHtml =
-      product.equivalentTo && product.equivalentTo.length > 0
+      safeEquivs.length > 0
         ? `
       <div style="background: var(--bg-tertiary); border: 1px solid var(--border-strong); padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.15rem; font-size: 0.82rem;">
         <div style="font-weight: 800; color: var(--text-primary); margin-bottom: 0.3rem;">
-          کدهای فنی هم‌ابعاد و قابل معادل‌یابی (Cross-Reference):
+          گزینه‌های پیشنهادی برای بررسی فنی (نیازمند تطبیق با دیتاشیت سازنده):
         </div>
         <div class="mono" style="color: var(--steel-accent); font-weight: 700;">
-          ${escapeHtmlStr(product.equivalentTo.join(" , "))}
+          ${escapeHtmlStr(safeEquivs.join(" , "))}
         </div>
       </div>`
         : "";
 
-    const jpcSwitchBanner =
-      product.brand !== "JPC" && product.jpcAlternativeId
-        ? `
+    const safeJpcAlt = getSafeJpcAlternative(product);
+    const jpcSwitchBanner = safeJpcAlt
+      ? `
       <div class="jpc-equivalent-banner" style="margin-bottom: 1.15rem; padding: 0.75rem 1rem;">
         <span class="jpc-equivalent-text">
-          معادل ابعادی و فنی موجود در برند اختصاصی JPC (${escapeHtmlStr(product.jpcAlternativeCode)})
+          گزینه پیشنهادی برای بررسی فنی در برند JPC (${escapeHtmlStr(safeJpcAlt.code)})
         </span>
         <button type="button" class="jpc-equivalent-switch-btn" id="modal-switch-jpc-btn">
-          مشاهده معادل JPC ←
+          مشاهده گزینه پیشنهادی JPC ←
         </button>
       </div>`
-        : "";
+      : "";
+
+    const flowDisplay = product.flowRate
+      ? escapeHtmlStr(product.flowRate)
+      : "نامشخص / از دیتاشیت سازنده";
+    const tempDisplay = product.operatingTemp
+      ? escapeHtmlStr(product.operatingTemp)
+      : "مطابق دیتاشیت سازنده";
+    const matDisplay = product.bodyMaterial
+      ? escapeHtmlStr(product.bodyMaterial)
+      : "مطابق دیتاشیت سازنده";
 
     const actionsMarkup = `
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap; width: 100%;">
@@ -1927,15 +2243,15 @@
         </div>
         <div class="spec-cell">
           <span class="spec-key">دمای کاری</span>
-          <span class="spec-val mono">${escapeHtmlStr(product.operatingTemp)}</span>
+          <span class="spec-val mono">${tempDisplay}</span>
         </div>
         <div class="spec-cell spec-cell-wide">
           <span class="spec-key">جنس بدنه و ساختار آب‌بندی</span>
-          <span class="spec-val">${escapeHtmlStr(product.bodyMaterial)}</span>
+          <span class="spec-val">${matDisplay}</span>
         </div>
         <div class="spec-cell spec-cell-wide">
-          <span class="spec-key">دبی / ویژگی عملکردی</span>
-          <span class="spec-val">${escapeHtmlStr(product.flowRate)}</span>
+          <span class="spec-key">دبی اسمی (Flow Rate)</span>
+          <span class="spec-val">${flowDisplay}</span>
         </div>
       </div>
 
@@ -1967,10 +2283,9 @@
     }
 
     const switchJpcBtn = document.getElementById("modal-switch-jpc-btn");
-    if (switchJpcBtn && product.jpcAlternativeId) {
+    if (switchJpcBtn && safeJpcAlt && safeJpcAlt.product) {
       switchJpcBtn.addEventListener("click", () => {
-        const altProd = findProductById(product.jpcAlternativeId);
-        if (altProd) openTechDetailModal(altProd);
+        openTechDetailModal(safeJpcAlt.product);
       });
     }
 
@@ -2059,7 +2374,7 @@
     const ch = getContactChannels();
     const waUrl = `${ch.waBase}?text=${encodeURIComponent(rfqText)}`;
     const subject = `درخواست استعلام قیمت ${refCode} - شرکت جلالی پنوماتیک`;
-    const mailUrl = `mailto:${ch.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(rfqText)}`;
+    const mailPayload = buildSafeMailtoPayload(ch.email, subject, rfqText);
     const telUrl = `tel:${ch.phoneTel}`;
 
     feedbackEl.className = "form-feedback success rfq-dispatch-panel";
@@ -2077,9 +2392,10 @@
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline-tech btn-sm js-rfq-dispatch-copy">کپی متن استعلام</button>
           <a href="${escapeHtmlStr(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">ارسال در واتساپ (09121305167)</a>
-          <a href="${escapeHtmlStr(mailUrl)}" class="btn btn-outline-tech btn-sm">ارسال با ایمیل (${escapeHtmlStr(ch.email)})</a>
+          <a href="${escapeHtmlStr(mailPayload.url)}" class="btn btn-outline-tech btn-sm js-rfq-dispatch-email">ارسال با ایمیل (${escapeHtmlStr(ch.email)})</a>
           <a href="${escapeHtmlStr(telUrl)}" class="btn btn-outline-tech btn-sm" dir="ltr">تماس تلفنی ${escapeHtmlStr(ch.phoneDisplay)}</a>
         </div>
+        <div class="js-rfq-dispatch-mailto-notice" role="status" style="display:none; font-size:0.8rem; line-height:1.7; padding:0.5rem 0.7rem; border-radius:6px; background:#FFFBEB; color:#92400E; border:1px solid #FDE68A;"></div>
         <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.8;">
           اگر فایل لیست اقلام (BOM) به‌صورت PDF یا Excel دارید، آن را مستقیماً در همان گفتگوی واتساپ یا ایمیل پیوست کنید؛
           این وب‌سایت فایلی دریافت یا ذخیره نمی‌کند.
@@ -2094,6 +2410,11 @@
       copyBtn.addEventListener("click", () => {
         copyTextToClipboard(rfqText, copyBtn);
       });
+    }
+    const emailLink = feedbackEl.querySelector(".js-rfq-dispatch-email");
+    const noticeEl = feedbackEl.querySelector(".js-rfq-dispatch-mailto-notice");
+    if (emailLink) {
+      applyMailtoToLink(emailLink, ch.email, subject, rfqText, noticeEl);
     }
     try {
       feedbackEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -2114,18 +2435,46 @@
     const b2bFeedback = document.getElementById("b2b-form-feedback");
 
     if (b2bForm) {
+      ["b2b-tech-code", "b2b-quantity", "b2b-notes", "b2b-request-type"].forEach((fid) => {
+        const el = document.getElementById(fid);
+        if (el) {
+          el.addEventListener("input", () => {
+            el.dataset.userEdited = "1";
+          });
+          el.addEventListener("change", () => {
+            el.dataset.userEdited = "1";
+          });
+        }
+      });
+
       b2bForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const formData = new FormData(b2bForm);
+        let techCodesVal = String(formData.get("technicalCodes") || "").trim();
+        let qtyVal = String(formData.get("quantity") || "").trim();
+        let notesVal = String(formData.get("notes") || "").trim();
+
+        // Fallback if user has items in localStorage basket and technicalCodes was left blank
+        if (!techCodesVal && state.rfqItems.length > 0) {
+          techCodesVal = state.rfqItems.map((i) => `${i.code} (×${i.qty})`).join(" ، ");
+          if (!qtyVal) {
+            const total = state.rfqItems.reduce((acc, i) => acc + (parseInt(i.qty, 10) || 1), 0);
+            qtyVal = `${state.rfqItems.length} ردیف کالا (مجموعاً ${total} عدد)`;
+          }
+          if (!notesVal) {
+            notesVal = `لیست اقلام انتخابی جهت پیش‌فاکتور (BOM):\n` + formatRfqForFormText();
+          }
+        }
+
         const payload = {
           requestType: formData.get("requestType"),
           companyName: formData.get("companyName"),
           contactPerson: formData.get("contactPerson"),
           phone: formData.get("phone"),
           brandPreference: formData.get("brandPreference"),
-          technicalCodes: formData.get("technicalCodes"),
-          quantity: formData.get("quantity"),
-          notes: formData.get("notes")
+          technicalCodes: techCodesVal,
+          quantity: qtyVal,
+          notes: notesVal
         };
 
         trackJpcEvent("rfq_submitted", {
@@ -2258,12 +2607,8 @@
         .slice(0, 3)
         .map((entry) => {
           const m = entry.item;
-          const jpcAlt =
-            m.brand === "JPC"
-              ? m
-              : m.jpcAlternativeId
-              ? findProductById(m.jpcAlternativeId)
-              : null;
+          const safeAltObj = getSafeJpcAlternative(m);
+          const jpcAlt = m.brand === "JPC" ? m : safeAltObj ? safeAltObj.product : null;
           const missingParams = detectMissingParameters(rawVal, jpcAlt || m);
           const compatibilityBasis =
             m.category === "cylinders"
@@ -2283,7 +2628,7 @@
                     سایز پورت: <span class="mono" dir="ltr">${escapeHtmlStr(m.portSize)}</span> | فشار: <span class="mono" dir="ltr">${escapeHtmlStr(m.pressureRange)}</span>
                     ${
                       jpcAlt
-                        ? ` | <strong style="color:var(--amber-hover);">پیشنهاد هم‌ابعاد JPC: <span class="mono" dir="ltr">${escapeHtmlStr(jpcAlt.code)}</span></strong>`
+                        ? ` | <strong style="color:var(--amber-hover);">گزینه پیشنهادی بررسی فنی JPC: <span class="mono" dir="ltr">${escapeHtmlStr(jpcAlt.code)}</span></strong>`
                         : ""
                     }
                   </div>
@@ -2393,6 +2738,48 @@
     }
     if (rfqPopulateBtn) {
       rfqPopulateBtn.addEventListener("click", populateMainFormFromRfq);
+    }
+
+    // Bind static product-style drawer controls (102 subpages)
+    const staticCopyListBtn = document.getElementById("rfq-copy-list-btn");
+    if (staticCopyListBtn) {
+      staticCopyListBtn.addEventListener("click", () => {
+        copyTextToClipboard(formatRfqWhatsAppMessage(), staticCopyListBtn);
+      });
+    }
+    const staticCompanyInp = document.getElementById("rfq-customer-company");
+    if (staticCompanyInp) {
+      staticCompanyInp.value = state.rfqCompany || "";
+      staticCompanyInp.addEventListener("input", () => {
+        state.rfqCompany = staticCompanyInp.value;
+        const dynComp = document.getElementById("rfq-company-input");
+        if (dynComp) dynComp.value = staticCompanyInp.value;
+        saveRfqToStorage();
+        updateRfqActionLinks();
+      });
+    }
+    const staticPhoneInp = document.getElementById("rfq-customer-phone");
+    if (staticPhoneInp) {
+      staticPhoneInp.value = state.rfqContactPhone || "";
+      staticPhoneInp.addEventListener("input", () => {
+        state.rfqContactPhone = staticPhoneInp.value;
+        const dynPhone = document.getElementById("rfq-phone-input");
+        if (dynPhone) dynPhone.value = staticPhoneInp.value;
+        saveRfqToStorage();
+        updateRfqActionLinks();
+      });
+    }
+    const staticNoteInp = document.getElementById("rfq-customer-note");
+    if (staticNoteInp) {
+      staticNoteInp.value = state.rfqCustomerNote || "";
+      staticNoteInp.addEventListener("input", () => {
+        state.rfqCustomerNote = staticNoteInp.value;
+        const dynNote = document.getElementById("rfq-customer-notes");
+        if (dynNote) dynNote.value = staticNoteInp.value;
+        saveRfqToStorage();
+        updateRfqActionLinks();
+        updateFloatingWhatsApp(state.selectedProduct);
+      });
     }
 
     // Static Copy Buttons (Phone Numbers, Contacts, etc.)
@@ -2620,10 +3007,10 @@
                 : m.matchType === "xref"
                 ? "tech-ac-match-xref"
                 : "tech-ac-match-approx";
-            const jpcEquivNote =
-              p.brand !== "JPC" && p.jpcAlternativeCode
-                ? ` · معادل JPC: <span class="mono" dir="ltr" style="color:#087F8C; font-weight:700;">${escapeHtmlStr(p.jpcAlternativeCode)}</span>`
-                : "";
+            const safeAltAc = getSafeJpcAlternative(p);
+            const jpcEquivNote = safeAltAc
+              ? ` · گزینه پیشنهادی JPC: <span class="mono" dir="ltr" style="color:#087F8C; font-weight:700;">${escapeHtmlStr(safeAltAc.code)}</span>`
+              : "";
 
             return `
               <div
@@ -2951,6 +3338,18 @@
       syncFloatingVisibility();
     }
 
+    // Standalone spec quick-view triggers outside #catalog-products-grid (series/product pages)
+    document.querySelectorAll(".js-spec-trigger").forEach((btn) => {
+      if (!btn.closest("#catalog-products-grid")) {
+        btn.addEventListener("click", () => {
+          const prod = findProductById(btn.getAttribute("data-id"));
+          if (prod) {
+            openTechDetailModal(prod);
+          }
+        });
+      }
+    });
+
     // Initialize Views
     syncFilterPillsUI();
     renderCatalog();
@@ -2959,6 +3358,26 @@
     initCrossReferenceFinder();
     updateFloatingWhatsApp(null);
     initForms();
+
+    // Auto-populate homepage B2B inquiry form when arriving at /#inquiry (or after cross-page transfer)
+    const maybeAutoPopulateInquiryForm = () => {
+      if (!document.getElementById("b2b-inquiry-form")) return;
+      state.rfqItems = loadRfqFromStorage();
+      if (state.rfqItems.length === 0) return;
+      const hash = String(window.location.hash || "").toLowerCase();
+      let pending = false;
+      try {
+        pending = localStorage.getItem("jpc_rfq_pending_transfer") === "1";
+      } catch (e) {}
+      if (pending || hash === "#inquiry" || hash === "#rfq") {
+        try {
+          localStorage.removeItem("jpc_rfq_pending_transfer");
+        } catch (e) {}
+        applyBasketToInquiryForm({ auto: true, scroll: false });
+      }
+    };
+    maybeAutoPopulateInquiryForm();
+    window.addEventListener("hashchange", maybeAutoPopulateInquiryForm);
   }
 
   if (document.readyState === "loading") {

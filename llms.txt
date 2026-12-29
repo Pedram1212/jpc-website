@@ -77,9 +77,9 @@
 
 ---
 
-## 3. حقایق تاییدشده معادل‌یابی مهندسی (Verified Cross-Reference Facts)
+## 3. مراجع معادل‌یابی مهندسی در سطح سری (Series-Level Cross-Reference Candidates)
 
-- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (identical ISO 15552 mounting footprint; verify T-slot sensor groove & PPV/PPS cushioning). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.
-- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.
-- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (replace complete FRL assembly, not single sub-modules).
-- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Verified catalog SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for B2B RFQ verification.
+- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (shared ISO 15552 mounting envelope when bore and stroke match; check T-slot sensor groove, PPV/PPS cushioning, seal material, and datasheet before ordering). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.
+- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2) (candidates subject to port thread, actuation, coil voltage, and flow-rate check). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.
+- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (match port size and replace complete FRL assembly rather than single sub-modules).
+- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Catalog reference SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for engineering review.

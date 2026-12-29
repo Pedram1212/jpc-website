@@ -7,7 +7,7 @@ import html
 import json
 import urllib.parse
 
-ASSET_VERSION = "20261122"
+ASSET_VERSION = "20261228"
 SITE_DOMAIN = "https://jpciran.com"
 
 
@@ -254,7 +254,7 @@ def build_chrome_header(base_prefix: str = "", active_section: str = "products")
         </a>
 
         <a
-          href="/#rfq"
+          href="/#inquiry"
           class="btn btn-amber btn-sm header-rfq-cta"
         >
           <span>ثبت درخواست استعلام</span>
@@ -841,6 +841,7 @@ def render_full_html_page(
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(meta_description)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="{esc(canonical_url)}" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_IR" />

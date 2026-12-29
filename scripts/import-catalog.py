@@ -144,7 +144,7 @@ JPC_ENRICHMENTS = {
         "valveFunction": "3/2 نرمال بسته (3/2 NC Single Solenoid)",
         "flowRateLMin": 550,
         "standards": ["ISO 228-1 (G1/8)", "IP65"],
-        "equivalentTo": ["Festo MFH-3-1/8", "Airtac 3V210-06", "Norgren V60A413A-A2", "Norgren V60A411A-A313JB"],
+        "equivalentTo": ["Festo MFH-3-1/8", "Airtac 3V210-06", "Norgren V60A413A-A2"],
         "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
         "schematicType": "valve-3-2",
         "specs": [
@@ -260,7 +260,7 @@ JPC_ENRICHMENTS = {
         "pressureRange": "0 – 10 bar",
         "packQuantity": None,
         "packQuantityCaveatFa": "این ردیف یک مجموعه/کیت چندقطعه‌ای (Bundle) از اتصالات فشاری، شیر کنترل سرعت و شیلنگ PU است و نباید به‌عنوان یک قطعه منفرد قیمت‌گذاری شود؛ اقلام و سایزها در استعلام تفکیک می‌شوند.",
-        "standards": ["ISO 228-1 / Metric Tube OD 4..16mm"],
+        "standards": ["ISO 228-1 / Metric Tube OD 4–16mm"],
         "equivalentTo": ["Festo QS / GRLA / PUN-H", "SMC KQ2 / AS / TU", "Norgren Pneufit C"],
         "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
         "schematicType": "fittings-flow",
@@ -293,7 +293,8 @@ MANUFACTURERS_REGISTRY = [
         "legalAttribution": "شرکت جلالی پنوماتیک (JPC - Jalali Pneumatic Company)",
         "sourcingRole": "proprietary_brand",
         "isLegacy": False,
-        "disclaimerFa": "برند تجاری اختصاصی شرکت جلالی پنوماتیک؛ عرضه مستقیم از دفتر مرکزی لاله‌زار تهران با استعلام قیمت و موجودی روز.",
+        "disclaimerFa": "محصولات عرضه‌شده با نام تجاری JPC توسط شرکت جلالی پنوماتیک؛ مشخصات فنی، اصالت تأمین و موجودی روز پیش از سفارش با کارشناس JPC تطبیق داده می‌شود.",
+        "attributionStatus": "owner_confirmation_required",
         "officialSources": ["https://jpciran.com/"],
     },
     {
@@ -533,26 +534,71 @@ def resolve_product_image(sku: str, model_code: str, item_id: str, schematic_typ
     }
 
 
-def build_cross_references(row_id: int, brand_id: str, family: str, model_code: str, bore_mm, stroke_mm, port_size: str, valve_func: str):
+def sanitize_customer_facing_notes(manufacturer_id: str, manufacturer_attr: str, raw_verif: str, caveats_fa: str):
+    """Prevent internal pre-publication or unverified-OEM workflow text from leaking into catalog records."""
+    clean_attr = manufacturer_attr
+    attr_status = None
+    if manufacturer_id == "jpc" or "not independently verified" in clean_attr.lower() or "house-brand claim" in clean_attr.lower():
+        clean_attr = "محصول عرضه‌شده توسط شرکت جلالی پنوماتیک (JPC)؛ مشخصات فنی و اصالت تأمین پیش از سفارش با کارشناس JPC تطبیق داده می‌شود"
+        attr_status = "owner_confirmation_required"
+
+    if "تاریخی" in raw_verif:
+        clean_verif = "مرجع کاتالوگ تاریخی؛ وضعیت تولید، سازگاری و مشخصات را پیش از سفارش با کارشناس JPC تطبیق دهید"
+    elif "وب‌سایت JPC" in raw_verif or manufacturer_id == "jpc":
+        clean_verif = "محصول عرضه‌شده توسط شرکت جلالی پنوماتیک (JPC)؛ مشخصات فنی و جزئیات تأمین را پیش از سفارش با کارشناس JPC تطبیق دهید"
+    else:
+        clean_verif = "مرجع کاتالوگ سازنده؛ مشخصات را پیش از سفارش با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید"
+
+    clean_caveat = caveats_fa
+    replacements = [
+        ("مدل در منبع فنی درج شده است؛ قیمت، موجودی، عکس و دیتاشیت دقیق نسخه قبل از انتشار باید بررسی شوند.",
+         "مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید."),
+        ("شماره مدل در جدول سفارش کاتالوگ Festo QS ذکر شده است؛ قیمت، موجودی، تصاویر و مشخصات عملکردی محصول پیش از انتشار کنترل شود.",
+         "شماره مدل بر اساس جدول سفارش کاتالوگ Festo QS درج شده است؛ قیمت، موجودی، تصویر و مشخصات عملکردی را پیش از سفارش با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."),
+        ("خانواده دقیق، سازنده کنونی، قطع تولید و وجود محصول باید جداگانه تأیید شوند.",
+         "خانواده دقیق، وضعیت تولید فعلی و سازگاری قطعه را پیش از سفارش با کارشناس JPC تطبیق دهید."),
+        ("محتویات کیت باید ثبت شوند.",
+         "فهرست دقیق اقلام و سایزهای کیت پیش از صدور پیش‌فاکتور با کارشناس JPC مشخص و تأیید می‌شود."),
+        ("قبل از انتشار باید بررسی شوند", "را پیش از سفارش با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید"),
+        ("پیش از انتشار کنترل شود", "پیش از سفارش با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید"),
+        ("این مشخصات صرفاً از معرفی عمومی JPC آمده‌اند. تولیدکننده اصلی، موجودی، گواهی کیفیت، دیتاشیت PDF، جزئیات نصب و شرایط کاربرد باید پیش از انتشار مستقل راستی‌آزمایی شوند.",
+         "این محصول توسط شرکت جلالی پنوماتیک (JPC) عرضه می‌شود؛ مشخصات فنی نهایی، دیتاشیت، اصالت تأمین و شرایط نصب را پیش از سفارش با کارشناس JPC تطبیق دهید."),
+        ("مطابق ادعای سایت JPC", "مطابق مشخصات عرضه‌شده توسط JPC"),
+    ]
+    for old_s, new_s in replacements:
+        clean_caveat = clean_caveat.replace(old_s, new_s)
+    return clean_attr, attr_status, clean_verif, clean_caveat
+
+
+def build_cross_references(row_id: int, brand_id: str, family: str, model_code: str, bore_mm, stroke_mm, port_size: str, valve_func: str, actuation_type: str = None):
     """
-    Assign verified cross-reference tiers obeying strict engineering caveats:
-    - verified_direct_replacement
-    - conditionally_compatible
-    - functionally_similar
-    - unverified_candidate
+    Assign conservative unverified_candidate cross-references only when key physical parameters match:
+    - Cylinders: identical bore AND stroke
+    - Valves: identical port size, valve function, and single/double actuation
+    - FRL: identical port size
+    Never map single fittings to a multi-item kit or historical valve-island codes to an unrelated inline valve.
     """
     xrefs = []
     if brand_id == "jpc":
         enrich = JPC_ENRICHMENTS.get(row_id, {})
         for eq in enrich.get("equivalentTo", []):
             eq_brand = eq.split()[0] if " " in eq else "International"
-            tier = "conditionally_compatible" if family in ("DNC", "4V210", "4V220", "AC4010") else "functionally_similar"
+            if row_id == 500:
+                note = "خانواده مرجع در سطح سری برای بررسی فنی؛ این ردیف کیت چندقلمی است و تطبیق هر سایز شیلنگ و رزوه باید پیش از سفارش با کارشناس JPC انجام شود."
+            elif row_id == 499:
+                note = "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، سایز و نوع رزوه پورت، دبی عبوری، محدوده فشار کاری، دقت فیلتر، نوع تخلیه و ابعاد براکت نصب را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
+            elif row_id in (495, 496, 497, 498):
+                note = "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، قطر پیستون، کورس حرکتی، استاندارد و ابعاد نصب، سایز و نوع رزوه پورت، نوع ضربه‌گیر و شیار سنسور را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
+            elif row_id in (491, 492, 493, 494):
+                note = "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، عملکرد شیر، نوع تحریک (تک‌بوبین یا دوبوبین)، سایز و نوع رزوه پورت، ولتاژ نامی بوبین، دبی عبوری و ابعاد نصب را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
+            else:
+                note = "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، ابعاد نصب، سایز و نوع رزوه پورت و فشار کاری را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
             xrefs.append({
                 "targetSku": slugify(eq).upper(),
                 "targetModel": eq,
                 "targetBrand": eq_brand,
-                "tier": tier,
-                "engineeringNoteFa": "تطابق ابعادی/عملکردی؛ پیش از جایگزینی، سایز رزوه پورت، ولتاژ بوبین، فشار کاری و نوع شیار سنسور با دیتاشیت تطبیق داده شود.",
+                "tier": "unverified_candidate",
+                "engineeringNoteFa": note,
             })
         return xrefs
 
@@ -563,73 +609,28 @@ def build_cross_references(row_id: int, brand_id: str, family: str, model_code: 
                 "targetId": "jpc-dnc-63-200",
                 "targetModel": "JPC-DNC-63-200-PPV-A",
                 "targetBrand": "JPC",
-                "tier": "conditionally_compatible",
-                "engineeringNoteFa": "هم‌استاندارد ISO 15552 با قطر 63mm، کورس 200mm و پورت G3/8؛ نوع شیار سنسور (T-slot فستو در برابر شیار پروفیل DNC) و نوع ضربه‌گیر (PPS/PPV) قبل از جایگزینی بررسی شود.",
+                "tier": "unverified_candidate",
+                "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی با قطر اسمی 63mm، کورس 200mm و پورت G3/8 (سری ISO 15552)؛ نوع شیار سنسور، ضربه‌گیر (PPV در برابر PPS)، جنس آب‌بند و ابعاد نصب را پیش از سفارش با کارشناس JPC تطبیق دهید.",
             })
-        else:
-            xrefs.append({
-                "targetSku": "JPC-DNC-63-200-PPV-A",
-                "targetId": "jpc-dnc-63-200",
-                "targetModel": f"سری JPC-DNC (سایز {bore_mm or 63}×{stroke_mm or 200}mm)",
-                "targetBrand": "JPC",
-                "tier": "functionally_similar",
-                "engineeringNoteFa": f"خانواده جک استاندارد ISO 15552 برند JPC سری DNC در قطر {bore_mm}mm و کورس {stroke_mm}mm؛ ابعاد نصب مطابق ISO 15552 بوده و سازگاری سنسور و ضربه‌گیر در زمان استعلام بررسی می‌شود.",
-            })
-    elif brand_id == "festo" and family.startswith("QS"):
-        xrefs.append({
-            "targetSku": "JPC-HVFF-ASC-SET",
-            "targetId": "jpc-asc-flow-fitting",
-            "targetModel": "سری اتصالات فشاری JPC (PC / PL / PU)",
-            "targetBrand": "JPC",
-            "tier": "functionally_similar",
-            "engineeringNoteFa": "امکان تأمین اتصالات فشاری برنجی آبکاری نیکل JPC در سایز شیلنگ و رزوه متناظر؛ فشار و دمای کاری مدار پیش از جایگزینی کنترل شود.",
-        })
     elif brand_id == "norgren" and family in ("V60", "V61", "V63"):
-        if "5/2" in str(valve_func or "") and "G1/4" in str(port_size or ""):
+        is_single_sol = "دو سلونوئید" not in str(actuation_type or "")
+        if "5/2" in str(valve_func or "") and str(port_size or "").strip() == "G1/4" and is_single_sol:
             xrefs.append({
                 "targetSku": "JPC-4V210-08-24DC",
                 "targetId": "jpc-4v210-08",
                 "targetModel": "JPC-4V210-08-24DC",
                 "targetBrand": "JPC",
-                "tier": "functionally_similar",
-                "engineeringNoteFa": "هر دو شیر کنترل جهت 5/2 با پورت G1/4 هستند؛ الگوی سوراخ‌کاری منیفولد، دبی عبوری (L/min) و ولتاژ بوبین باید پیش از جایگزینی بررسی شود.",
+                "tier": "unverified_candidate",
+                "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی (شیر 5/2 تک‌بوبین با پورت G1/4)؛ الگوی منیفولد، دبی عبوری (L/min)، ولتاژ نامی بوبین و کانکتور را پیش از سفارش با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید.",
             })
-        elif "3/2" in str(valve_func or ""):
-            xrefs.append({
-                "targetSku": "JPC-3V210-06-24DC",
-                "targetId": "jpc-3v210-06",
-                "targetModel": "JPC-3V210-06-24DC",
-                "targetBrand": "JPC",
-                "tier": "functionally_similar",
-                "engineeringNoteFa": "عملکرد 3/2 نرمال بسته؛ سایز پورت (G1/8 در برابر G1/4) و ولتاژ بوبین باید قبل از جایگزینی کنترل شود.",
-            })
-        elif "5/3" in str(valve_func or ""):
-            xrefs.append({
-                "targetSku": "JPC-4V330C-10-24DC",
-                "targetId": "jpc-4v330c-10",
-                "targetModel": "JPC-4V330C-10-24DC",
-                "targetBrand": "JPC",
-                "tier": "functionally_similar",
-                "engineeringNoteFa": "شیر 5/3 سه حالته؛ تفاوت وضعیت مرکز (APB در برابر مرکز بسته Closed Center) و سایز پورت (G1/4 در برابر G3/8) پیش از جایگزینی بررسی شود.",
-            })
-    elif brand_id == "norgren" and family in ("BL72", "BL73", "BL74"):
-        tier = "conditionally_compatible" if family == "BL74" else "functionally_similar"
+    elif brand_id == "norgren" and family == "BL74" and str(port_size or "").strip() == "G1/2":
         xrefs.append({
             "targetSku": "JPC-AC4010-04-D",
             "targetId": "jpc-ou-frl-1-2",
-            "targetModel": "JPC-AC4010-04-D (سری AC2010..AC4010)",
-            "targetBrand": "JPC",
-            "tier": tier,
-            "engineeringNoteFa": "مجموعه فیلتر، رگلاتور و روغن‌زن (FRL) در سایز پورت متناظر؛ نوع تخلیه اتوماتیک/دستی، دقت فیلتر و ابعاد براکت نصب پیش از جایگزینی تطبیق داده شود.",
-        })
-    elif brand_id == "bosch-rexroth":
-        xrefs.append({
-            "targetSku": "JPC-ENGINEERING-REVIEW",
-            "targetId": "jpc-4v210-08",
-            "targetModel": "بررسی مهندسی سیستم جزیره شیر HF03-LG",
+            "targetModel": "JPC-AC4010-04-D",
             "targetBrand": "JPC",
             "tier": "unverified_candidate",
-            "engineeringNoteFa": "کد تاریخی سیستم جزیره شیر Rexroth/AVENTICS سری HF03-LG؛ نیازمند بررسی پلاک و نقشه مدار توسط واحد فنی JPC پیش از پیشنهاد جایگزین.",
+            "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی (واحد مراقبت FRL با پورت G1/2)؛ نوع تخلیه (دستی/اتوماتیک)، دقت فیلتر، دبی عبوری و ابعاد براکت نصب را پیش از سفارش با کارشناس JPC تطبیق دهید.",
         })
 
     return xrefs
@@ -768,7 +769,7 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
         if extra_code and extra_code not in aliases:
             aliases.append(extra_code)
 
-    # Cross-references
+    # Cross-references (only physically compatible candidates; never include self-aliases in equivalentTo)
     cross_refs = build_cross_references(
         row_id=row_id,
         brand_id=manufacturer_id,
@@ -778,18 +779,14 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
         stroke_mm=stroke_mm,
         port_size=port_size,
         valve_func=valve_function,
+        actuation_type=actuation_type,
     )
-    equivalent_to = list(aliases)
-    for xr in cross_refs:
-        if xr["targetModel"] not in equivalent_to:
-            equivalent_to.append(xr["targetModel"])
-        if xr["targetSku"] not in equivalent_to:
-            equivalent_to.append(xr["targetSku"])
+    equivalent_to = [xr["targetModel"] for xr in cross_refs]
 
     jpc_alt_id = None
     jpc_alt_code = None
     if manufacturer_id != "jpc" and cross_refs:
-        first_jpc = next((x for x in cross_refs if x.get("targetBrand") == "JPC" and x.get("tier") != "unverified_candidate"), None)
+        first_jpc = next((x for x in cross_refs if x.get("targetBrand") == "JPC" and x.get("targetId")), None)
         if first_jpc:
             jpc_alt_id = first_jpc.get("targetId")
             jpc_alt_code = first_jpc.get("targetModel")
@@ -806,6 +803,10 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
     else:
         verification_status = "manufacturer_catalog_verified_pending_final_qa"
 
+    manufacturer_attr, attr_status, clean_verif_fa, caveats_fa = sanitize_customer_facing_notes(
+        manufacturer_id, manufacturer_attr, raw_verif, caveats_fa
+    )
+
     legacy_flag_text = str(raw.get("وضعیت برند تاریخی / Legacy flag", "")).strip()
     is_legacy = legacy_flag_text.startswith("بله") or manufacturer_id == "bosch-rexroth"
 
@@ -813,6 +814,8 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
     title_en = str(raw.get("Product Title (EN)", "")).strip()
     short_desc_fa = str(raw.get("شرح کوتاه (FA)", "")).strip()
     desc_fa = str(raw.get("شرح فنی و کاربرد (FA)", "")).strip()
+    _, _, _, desc_fa = sanitize_customer_facing_notes(manufacturer_id, "", "", desc_fa)
+    _, _, _, short_desc_fa = sanitize_customer_facing_notes(manufacturer_id, "", "", short_desc_fa)
     source_url = str(raw.get("لینک منبع / Source URL", "")).strip()
     reviewed_on = str(raw.get("زمان بررسی / Reviewed on", "2026-11-22")).strip()
 
@@ -907,7 +910,7 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
         "boreStrokeSpec": bore_stroke_spec,
         "supportedBores": [f"{bore_mm}mm"] if bore_mm else [],
         "accessoryType": accessory_type,
-        "flowRate": f"{flow_rate} L/min" if flow_rate else ( f"شیلنگ {tube_od_mm}mm" if tube_od_mm else port_size ),
+        "flowRate": f"{flow_rate} L/min" if flow_rate is not None else None,
         "standards": standards,
         "technicalAttributes": {
             "boreMm": bore_mm,
@@ -954,11 +957,13 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
         "datasheetUrl": enrich.get("datasheetUrl") or cat_info["datasheetUrl"],
         "publicationStatus": publication_status,
         "verificationStatus": verification_status,
-        "verificationStatusFa": raw_verif,
+        "verificationStatusFa": clean_verif_fa,
         "sourceUrl": source_url,
         "caveatsFa": caveats_fa,
         "reviewedOn": reviewed_on,
     }
+    if attr_status:
+        record["attributionStatus"] = attr_status
 
     # Safe update-vs-insert merge: preserve any custom manual fields from existing JSON
     prev = existing_by_sku.get(canonical_sku)

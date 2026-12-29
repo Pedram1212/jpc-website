@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JPC">
+  <defs>
+    <linearGradient id="jpcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10243A"/>
+      <stop offset="100%" stop-color="#19344F"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="url(#jpcBg)" stroke="#F28C28" stroke-width="3"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="800" font-size="23" letter-spacing="1" fill="#F28C28">JPC</text>
+</svg>
