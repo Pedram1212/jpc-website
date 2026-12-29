@@ -28,7 +28,7 @@ LLMS_FULL_PATH = ROOT_DIR / "llms-full.txt"
 SITEMAP_PATH = ROOT_DIR / "sitemap.xml"
 ROBOTS_PATH = ROOT_DIR / "robots.txt"
 
-ASSET_VERSION = "20261122"
+ASSET_VERSION = "20261228"
 
 ALL_HTML_PAGES = [
     "index.html",
@@ -157,6 +157,34 @@ def get_schematic_svg(schematic_type: str) -> str:
           </svg>"""
 
 
+def _extract_bore_stroke_card(text: str):
+    if not text:
+        return None
+    s = str(text)
+    for pat in (
+        r"(?:DSBC|DNC|ADVU|ADN|DSNU|SDA|CQ2B|CM2B|CA2B|MCQI|CP96SDB|SC|MAL)[\s\-_]*0?(\d{2,3})[\s\-_x×/]+0?(\d{2,4})",
+        r"PRA/1820?(\d{2,3})/M/0?(\d{2,4})",
+        r"PRA[\-_]0?(\d{2,3})[\-_]0?(\d{2,4})",
+        r"(?:Ø|سایز\s*)(\d{2,3})\s*[x×]\s*(\d{2,4})",
+    ):
+        m = re.search(pat, s, flags=re.IGNORECASE)
+        if m:
+            return (int(m.group(1)), int(m.group(2)))
+    return None
+
+
+def _is_safe_card_equiv(product: dict, target_code: str) -> bool:
+    if not target_code:
+        return False
+    ta = product.get("technicalAttributes") or {}
+    if ta.get("boreMm") is not None and ta.get("strokeMm") is not None:
+        src_bs = (int(ta["boreMm"]), int(ta["strokeMm"]))
+        tgt_bs = _extract_bore_stroke_card(target_code)
+        if tgt_bs and tgt_bs != src_bs:
+            return False
+    return True
+
+
 def render_product_card_html(product: dict) -> str:
     is_jpc = product.get("brand") == "JPC"
     badge_class = "badge-jpc" if is_jpc else "badge-euro"
@@ -169,37 +197,40 @@ def render_product_card_html(product: dict) -> str:
     cat = product.get("category")
     if cat == "valves":
         third_label = "ولتاژ بوبین / آرایش"
-        third_val = f"{product.get('voltage', '')} | {product.get('valveConfiguration', '')}"
+        third_val = f"{product.get('voltage') or 'مطابق دیتاشیت'} | {product.get('valveConfiguration') or ''}"
     elif cat == "cylinders":
         third_label = "مشخصات کورس و سیلندر"
-        third_val = product.get("boreStrokeSpec") or product.get("cylinderType", "")
+        third_val = product.get("boreStrokeSpec") or product.get("cylinderType") or "مطابق دیتاشیت"
     else:
         third_label = "مشخصات فنی / دبی"
-        third_val = product.get("accessoryType") or product.get("flowRate", "")
+        third_val = product.get("accessoryType") or product.get("flowRate") or "نامشخص / از دیتاشیت سازنده"
 
     cross_ref_html = ""
-    if not is_jpc and product.get("jpcAlternativeId"):
+    alt_code_raw = product.get("jpcAlternativeCode") or ""
+    if not is_jpc and product.get("jpcAlternativeId") and _is_safe_card_equiv(product, alt_code_raw):
         alt_id = html.escape(product["jpcAlternativeId"])
-        alt_code = html.escape(product.get("jpcAlternativeCode", "مشاهده JPC"))
+        alt_code = html.escape(alt_code_raw or "مشاهده JPC")
         cross_ref_html = f"""
             <div class="jpc-equivalent-banner">
               <span class="jpc-equivalent-text">
-                معادل ابعادی و فنی موجود در برند اختصاصی JPC
+                گزینه پیشنهادی برای بررسی فنی در برند JPC
               </span>
               <button
                 type="button"
                 class="jpc-equivalent-switch-btn js-switch-to-jpc"
                 data-target-id="{alt_id}"
-                title="مشاهده معادل ابعادی و فنی در برند اختصاصی JPC"
+                title="مشاهده گزینه پیشنهادی برای بررسی فنی در برند JPC"
               >
                 <span class="mono" dir="ltr">{alt_code}</span> ←
               </button>
             </div>"""
     elif is_jpc and product.get("equivalentTo"):
-        sample_equiv = " · ".join(product["equivalentTo"][:3])
-        cross_ref_html = f"""
+        safe_eqs = [e for e in product["equivalentTo"] if _is_safe_card_equiv(product, e)]
+        if safe_eqs:
+            sample_equiv = " · ".join(safe_eqs[:3])
+            cross_ref_html = f"""
             <div class="equivalent-codes-strip">
-              <span>کدهای هم‌ابعاد و معادل فنی:</span>
+              <span>گزینه‌های پیشنهادی برای بررسی فنی:</span>
               <span class="mono" dir="ltr" style="font-weight:700; color:var(--steel-accent);">{html.escape(sample_equiv)}</span>
             </div>"""
 
@@ -907,6 +938,16 @@ def sync_page_chrome_and_assets(html_path: Path) -> None:
             content,
         )
 
+    # 3b. Ensure SVG favicon link is present idempotently in <head>
+    if 'href="/favicon.svg"' not in content:
+        content = re.sub(
+            r'(<link\s+rel="canonical"[^>]*>)',
+            '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n  \\1',
+            content,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+
     # 4. Sanitize JSON-LD so امیر جلالی appears only once (inside Organization.founder)
     content = sanitize_jsonld_amir_jalali(content)
 
@@ -1053,12 +1094,12 @@ def generate_llms_txt(out_path: Path, total_urls: int = 111, published_count: in
         "",
         "---",
         "",
-        "## 3. حقایق تاییدشده معادل‌یابی مهندسی (Verified Cross-Reference Facts)",
+        "## 3. مراجع معادل‌یابی مهندسی در سطح سری (Series-Level Cross-Reference Candidates)",
         "",
-        "- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (identical ISO 15552 mounting footprint; verify T-slot sensor groove & PPV/PPS cushioning). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.",
-        "- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.",
-        "- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (replace complete FRL assembly, not single sub-modules).",
-        "- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Verified catalog SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for B2B RFQ verification.",
+        "- **ISO 15552 Cylinders:** Festo `DSBC` / `DSBC-D3` / `DNC` ↔ `JPC DNC` ↔ SMC `CP96` ↔ Norgren `PRA` ↔ Airtac `DNC` (shared ISO 15552 mounting envelope when bore and stroke match; check T-slot sensor groove, PPV/PPS cushioning, seal material, and datasheet before ordering). Note: Airtac `SC` / `JPC SC` uses Asian tie-rod spacing, NOT ISO 15552.",
+        "- **In-Line Directional Solenoid Valves (5/2, 5/3, 3/2):** Festo `MFH` / `VUVS` / `VUVG-L` (in-line) ↔ `JPC 4V210` / `4V220` / `4V330C` / `3V210` ↔ Norgren `V60` (G1/8) / `V61` (G1/4) / `V63` (G1/2) (candidates subject to port thread, actuation, coil voltage, and flow-rate check). Manifold sub-bases (`VTUG`, `PAL`, `HF03-LG`) are NOT cross-brand interchangeable.",
+        "- **Air Preparation (FRL):** Festo `MS` (`MS4` / `MS6`) ↔ `JPC AC4010-04-D` (G1/2) ↔ Norgren Excelon `BL72` (G1/4) / `BL73` (G3/8) / `BL74` (G1/2) ↔ SMC `AC40` ↔ Airtac `BC4000` (match port size and replace complete FRL assembly rather than single sub-modules).",
+        "- **Bosch Rexroth / AVENTICS Legacy HF03-LG:** Catalog reference SKUs `0820055051`, `0820055201`, `R412003484`, and `2123208000` belong to the historical `HF03-LG` valve island family (NOT CD07). Send nameplate photo via `https://ai.jpciran.com` or WhatsApp `https://wa.me/989121305167` for engineering review.",
         "",
     ]
     out_path.write_text("\n".join(lines), encoding="utf-8")
@@ -1078,7 +1119,7 @@ def generate_llms_full_txt(products: list, out_path: Path, total_urls: int = 111
         "",
         "---",
         "",
-        "## 1. Verified Corporate Profile & B2B RFQ Channel (اطلاعات رسمی شرکت جلالی پنوماتیک)",
+        "## 1. Corporate Profile & B2B RFQ Channel (اطلاعات رسمی شرکت جلالی پنوماتیک)",
         "",
         "- **Company:** شرکت جلالی پنوماتیک (JPC – Jalali Pneumatic Company)",
         "- **Founder & Management:** امیر جلالی (`Amir Jalali`)",
@@ -1114,11 +1155,11 @@ def generate_llms_full_txt(products: list, out_path: Path, total_urls: int = 111
         "  - `https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/`",
         "  - `https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/`",
         "  - `https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/`",
-        "- **Verified Series-Level Cross-Reference Facts:**",
-        "  - ISO 15552 Cylinders: Festo DSBC/DSBC-D3/DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (Airtac SC / JPC SC is Asian tie-rod standard, not ISO 15552).",
-        "  - Directional Valves (In-Line): Festo MFH/VUVS/VUVG-L ↔ JPC 4V210/4V220/4V330C/3V210 ↔ Norgren V60/V61/V63.",
-        "  - FRL Air Preparation: Festo MS (MS4/MS6) ↔ JPC AC4010-04-D ↔ Norgren Excelon BL72/BL73/BL74.",
-        "  - Legacy Bosch Rexroth / AVENTICS HF03-LG verified SKUs: `0820055051`, `0820055201`, `R412003484`, `2123208000`.",
+        "- **Series-Level Cross-Reference Candidates (Unverified — Check Datasheet Before Ordering):**",
+        "  - ISO 15552 Cylinders: Festo DSBC/DSBC-D3/DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (same bore & stroke required; Airtac SC / JPC SC is Asian tie-rod standard, not ISO 15552).",
+        "  - Directional Valves (In-Line): Festo MFH/VUVS/VUVG-L ↔ JPC 4V210/4V220/4V330C/3V210 ↔ Norgren V60/V61/V63 (same port size, valve function, actuation & coil voltage required).",
+        "  - FRL Air Preparation: Festo MS (MS4/MS6) ↔ JPC AC4010-04-D (G1/2) ↔ Norgren Excelon BL72/BL73/BL74 (match port size).",
+        "  - Legacy Bosch Rexroth / AVENTICS HF03-LG catalog SKUs: `0820055051`, `0820055201`, `R412003484`, `2123208000`.",
         "- **8 Category Directories:**",
         "  - `https://jpciran.com/products/pneumatic-cylinders/`",
         "  - `https://jpciran.com/products/solenoid-valves/`",
@@ -1169,7 +1210,7 @@ def generate_llms_full_txt(products: list, out_path: Path, total_urls: int = 111
 
     for p in products:
         p_slug = get_product_slug(p)
-        equivs = ", ".join(p.get("equivalentCodes", []) or p.get("equivalentTo", [])[:5])
+        equivs = ", ".join(p.get("equivalentCodes", []) or []) or "استعلام بررسی مهندسی از واحد فنی JPC"
         keywords = "، ".join(p.get("keywords", []))
         lines.extend(
             [
@@ -1183,8 +1224,8 @@ def generate_llms_full_txt(products: list, out_path: Path, total_urls: int = 111
                 f"- **Category:** {p['categoryTitleFa']} / {p.get('subCategory', '')}",
                 f"- **Port Size:** `{p['portSize']}`",
                 f"- **Working Pressure:** `{p['pressureRange']}`",
-                f"- **Cross-Reference / Compatible Codes:** `{equivs}`",
-                f"- **Verification & Caveats:** {p.get('caveatsFa', '')}",
+                f"- **Cross-Reference Candidates (Subject to Technical Check):** `{equivs}`",
+                f"- **Technical Notes & Caveats:** {p.get('caveatsFa', '')}",
                 f"- **Keywords:** {keywords}",
                 "",
             ]
