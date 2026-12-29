@@ -31,8 +31,49 @@ XREF_TIER_BADGES = {
     "verified_direct_replacement": ("جایگزین مستقیم تأییدشده", "#0D9488", "#CCFBF1"),
     "conditionally_compatible": ("جایگزین مشروط به بررسی پارامترها", "#B45309", "#FEF3C7"),
     "functionally_similar": ("مشابه عملکردی", "#1D4ED8", "#DBEAFE"),
-    "unverified_candidate": ("نامزد بررسی مهندسی", "#475569", "#F1F5F9"),
+    "unverified_candidate": ("گزینه پیشنهادی برای بررسی فنی", "#475569", "#F1F5F9"),
 }
+
+
+def _extract_bore_stroke_from_code(text: str):
+    import re as _re
+    if not text:
+        return None
+    s = str(text)
+    for pat in (
+        r"(?:DSBC|DNC|ADVU|ADN|DSNU|SDA|CQ2B|CM2B|CA2B|MCQI|CP96SDB|SC|MAL)[\s\-_]*0?(\d{2,3})[\s\-_x×/]+0?(\d{2,4})",
+        r"PRA/1820?(\d{2,3})/M/0?(\d{2,4})",
+        r"PRA[\-_]0?(\d{2,3})[\-_]0?(\d{2,4})",
+        r"RM/80(\d{2})/M/0?(\d{2,4})",
+        r"(?:Ø|سایز\s*)(\d{2,3})\s*[x×]\s*(\d{2,4})",
+    ):
+        m = _re.search(pat, s, flags=_re.IGNORECASE)
+        if m:
+            return (int(m.group(1)), int(m.group(2)))
+    return None
+
+
+def _is_safe_xref_for_product(product: dict, xr: dict, target_prod: dict = None) -> bool:
+    """Defensive template guard: never render a cylinder link/card if bore or stroke differ."""
+    ta = product.get("technicalAttributes") or {}
+    src_bore = ta.get("boreMm")
+    src_stroke = ta.get("strokeMm")
+    if src_bore is not None and src_stroke is not None:
+        src_bs = (int(src_bore), int(src_stroke))
+        if target_prod:
+            tta = target_prod.get("technicalAttributes") or {}
+            if tta.get("boreMm") is not None and tta.get("strokeMm") is not None:
+                if (int(tta["boreMm"]), int(tta["strokeMm"])) != src_bs:
+                    return False
+        for field in (xr.get("targetSku"), xr.get("targetModel")):
+            tgt_bs = _extract_bore_stroke_from_code(field or "")
+            if tgt_bs and tgt_bs != src_bs:
+                return False
+    return True
+
+
+def _strip_end_dot(text: str) -> str:
+    return str(text or "").strip().rstrip(".۔")
 
 
 def get_product_slug(product: dict) -> str:
@@ -131,11 +172,11 @@ LEGACY_THIRD_PARTY_CAVEAT_FA = (
     "مشخصات و انتساب برند از سایت JPC گرفته شده‌اند و مستقل از تولیدکننده اصلی تأیید نشده‌اند."
 )
 JPC_PROPRIETARY_CAVEAT_FA = (
-    "این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ "
-    "ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد."
+    "این محصول توسط شرکت جلالی پنوماتیک (JPC) عرضه می‌شود؛ "
+    "ابعاد نهایی، مشخصات فنی و اصالت تأمین پیش از ارسال و صدور پیش‌فاکتور با کارشناس JPC تطبیق داده می‌شود."
 )
 JPC_PROPRIETARY_FAQ_CHECK_FA = (
-    "تأیید ابعاد نهایی و مشخصات فنی سری اختصاصی JPC توسط شرکت جلالی پنوماتیک پیش از ارسال"
+    "ابعاد نهایی، مشخصات فنی و جزئیات تأمین را پیش از سفارش با کارشناس شرکت جلالی پنوماتیک (JPC) تطبیق دهید"
 )
 
 
@@ -166,7 +207,7 @@ def effective_caveat_fa(product: dict) -> str:
     if not is_jpc_proprietary(product):
         return caveat
     caveat = caveat.replace(LEGACY_THIRD_PARTY_CAVEAT_FA, "").strip()
-    if JPC_PROPRIETARY_CAVEAT_FA in caveat:
+    if JPC_PROPRIETARY_CAVEAT_FA in caveat or "شرکت جلالی پنوماتیک (JPC)" in caveat:
         return caveat
     return f"{caveat} {JPC_PROPRIETARY_CAVEAT_FA}".strip()
 
@@ -235,10 +276,57 @@ def build_product_faqs(product: dict) -> list:
             f"مدل {model} متعلق به خانواده {fam} از برند {brand_disp} در گروه «{product['subCategory']}» با پورت/اتصال {port} و فشار کاری {press} است. {product.get('shortDescriptionFa', '')}"
         ))
 
-    faqs.append((
-        f"پیش از جایگزینی کد {model} با برند اختصاصی JPC یا برندهای دیگر چه مواردی باید کنترل شود؟",
-        f"علاوه بر تطابق عملکردی در فشار کاری ({press})، واحد مهندسی JPC چهار پارامتر کلیدی را قبل از هرگونه جایگزینی بین‌برندی کنترل می‌کند: ۱) استاندارد ابعادی نصب و فاصله پیچ‌ها (مانند ISO 15552 یا الگوی منیفولد)، ۲) سایز و نوع رزوه پورت ({port} — موازی G در برابر مخروطی R/NPT)، ۳) ولتاژ و توان بوبین یا نوع شیار سنسور مگنتی، و ۴) {faq_check_item or 'شرایط دمای محیط و نوع سیال'}."
-    ))
+    cat_id = product.get("categoryId", "")
+    check_item_clean = _strip_end_dot(faq_check_item) or "شرایط دمای محیط و نوع سیال"
+
+    if bore and stroke:
+        # Cylinder-specific replacement checklist FAQ
+        faqs.append((
+            f"پیش از جایگزینی جک {model} با مدل مشابه چه پارامترهایی باید کنترل شود؟",
+            f"برای جایگزینی ایمن جک پنوماتیک {model} در فشار کاری ({press})، واحد مهندسی JPC چهار محور را بررسی می‌کند: ۱) تطابق دقیق قطر پیستون ({bore}mm)، کورس حرکتی ({stroke}mm) و استاندارد ابعادی نصب (فاصله پیچ‌های کله‌گی و رزوه سرشفت)، ۲) سایز و نوع رزوه پورت ({port} — موازی G در برابر مخروطی R/NPT)، ۳) نوع ضربه‌گیر انتهایی ({cush or 'استاندارد'}) و نوع شیار سنسور مگنتی روی پروفیل، و ۴) جنس آب‌بندها و دمای کاری محیط. {check_item_clean}."
+        ))
+    elif vfunc:
+        # Solenoid / directional valve replacement checklist FAQ
+        faqs.append((
+            f"پیش از جایگزینی شیر کنترل جهت {model} چه پارامترهایی باید کنترل شود؟",
+            f"پیش از جایگزینی شیر کنترل جهت {model} در فشار کاری ({press})، تطابق چهار پارامتر الزامی است: ۱) آرایش دقیق شیر ({vfunc}) و نوع تحریک (تک‌بوبین برگشت فنر در برابر دوبوبین حافظه‌دار)، ۲) سایز و نوع رزوه پورت ({port} — موازی G در برابر R/NPT) و نصب خطی یا منیفولدی (الگوی سوراخ‌کاری زیرشیر بین برندها مشترک نیست)، ۳) دبی اسمی عبوری (Qn / Cv) متناسب با سرعت عملگر، و ۴) ولتاژ نامی بوبین و استاندارد سوکت برق DIN. {check_item_clean}."
+        ))
+    elif cat_id == "pneumatic-fittings":
+        # Push-in / threaded fittings & tubing FAQ (no coil voltage, no ISO 15552, no magnetic sensors)
+        tube_note = f"قطر خارجی شیلنگ (Tube OD = {tube} mm)" if tube else "قطر خارجی شیلنگ سازگار (PU / PA)"
+        faqs.append((
+            f"در انتخاب و جایگزینی اتصال پنوماتیک {model} به چه نکات فنی باید توجه کرد؟",
+            f"برای انتخاب یا جایگزینی صحیح اتصال {model} بدون نشتی هوای فشرده، کنترل چهار مورد الزامی است: ۱) تطابق دقیق {tube_note} و جنس شیلنگ (پلی‌یورتان PU یا پلی‌آمید PA)، ۲) نوع و سایز رزوه اتصال ({port} — تمایز رزوه موازی BSPP G با واشر در برابر رزوه مخروطی BSPT R یا NPT و نر/ماده بودن)، ۳) محدوده فشار و دمای کاری مدار ({press}) و سازگاری جنس اورینگ آب‌بندی، و ۴) تأیید تعداد در بسته (Pack Quantity). {check_item_clean}."
+        ))
+    elif cat_id == "silencers-exhaust":
+        # Pneumatic silencer / exhaust muffler FAQ
+        faqs.append((
+            f"در انتخاب و جایگزینی سایلنسر پنوماتیک {model} چه مواردی باید کنترل شود؟",
+            f"پیش از سفارش یا جایگزینی صداخفه‌کن اگزوز {model}، سه پارامتر فنی کنترل می‌شود: ۱) سایز و استاندارد رزوه پورت تخلیه ({port} — رزوه موازی BSPP G در برابر مخروطی BSPT R یا NPT)، ۲) ظرفیت دبی تخلیه و افت فشار برگشتی (Back-pressure) تا سرعت بازگشت عملگرها کاهش نیابد، و ۳) جنس بدنه و المان متخلخل (برنز زینترشده در برابر پلیمری) متناسب با رطوبت، روغن و دمای محیط. {check_item_clean}."
+        ))
+    elif cat_id == "air-preparation-frl":
+        # Air preparation FRL FAQ
+        faqs.append((
+            f"پیش از انتخاب یا جایگزینی واحد مراقبت هوای فشرده (FRL) مدل {model} چه مواردی باید کنترل شود؟",
+            f"در انتخاب یا جایگزینی مجموعه واحد مراقبت {model} (فیلتر، رگلاتور یا روغن‌زن)، چهار مورد فنی بررسی می‌شود: ۱) سایز و نوع رزوه پورت ورودی و خروجی ({port})، ۲) دبی عبوری مورد نیاز خط (L/min) و محدوده فشار کاری ({press}) برای جلوگیری از افت فشار اضافی، ۳) دقت فیلتراسیون (میکرون) و نوع تخلیه کندانس (دستی، نیمه‌اتوماتیک یا اتوماتیک)، و ۴) جنس کاسه و وجود گارد محافظ فلزی (همچنین در جایگزینی بین‌برندی معمولاً کل مجموعه FRL به‌صورت یکجا تعویض می‌شود نه تک‌ماژول). {check_item_clean}."
+        ))
+    elif cat_id == "valve-manifold-accessories":
+        # Valve manifold / island accessory FAQ
+        faqs.append((
+            f"پیش از سفارش یا جایگزینی قطعه منیفولد {model} چه مواردی باید کنترل شود؟",
+            f"قطعات جانبی و صفحات اتصال سیستم‌های جزیره شیر (Valve Island) اختصاصی هر خانواده هستند؛ بنابراین پیش از سفارش {model} باید سه مورد کنترل شود: ۱) تطابق دقیق کد خانواده جزیره شیر ({fam}) روی پلاک تجهیز، ۲) الگوی مکانیکی اتصال، کانال‌های هوا و واشرهای آب‌بندی صفحه زیرین، و ۳) سایز پورت و محدوده فشار کاری ({press}). {check_item_clean}."
+        ))
+    elif cat_id == "pneumatic-kits":
+        # Multi-item pneumatic fittings / flow-control kit FAQ
+        faqs.append((
+            f"پیش از سفارش کیت اتصالات و کنترل جریان {model} چه مواردی باید مشخص شود؟",
+            f"از آنجا که {model} یک مجموعه چندقلمی است، پیش از صدور پیش‌فاکتور سه مورد تعیین می‌گردد: ۱) فهرست دقیق اقلام مورد نیاز (انواع اتصالات فشاری مستقیم/زانویی/سه‌راهی، فلوکنترل سرسیلندری یا بین‌راهی و متراژ شیلنگ PU)، ۲) قطر خارجی شیلنگ‌ها (Tube OD) و سایز/نوع رزوه پورت‌های مدار ({port})، و ۳) محدوده فشار و دمای کاری سیستم ({press}). {check_item_clean}."
+        ))
+    else:
+        faqs.append((
+            f"پیش از انتخاب یا جایگزینی قطعه {model} چه مواردی باید کنترل شود؟",
+            f"پیش از سفارش یا جایگزینی مدل {model}، تطابق سایز و نوع رزوه اتصال ({port})، محدوده فشار کاری ({press})، ابعاد مکانیکی نصب را با دیتاشیت سازنده یا کارشناس JPC بررسی نمایید. {check_item_clean}."
+        ))
 
     faqs.append((
         f"نحوه استعلام قیمت و زمان تحویل {model} از فروشگاه لاله‌زار تهران چگونه است؟",
@@ -461,20 +549,22 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
           این ردیف از کاتالوگ تاریخی سیستم‌های پنوماتیک Rexroth / AVENTICS سری <span dir="ltr" class="mono">{esc(product['family'])}</span> استخراج شده است و به‌منظور شناسایی قطعات ماشین‌آلات موجود، بررسی امکان تأمین یا پیشنهاد جایگزین مهندسی ارائه می‌شود. پیش از هرگونه سفارش، مشخصات مکانیکی/الکتریکی و وضعیت تولید فعلی باید توسط واحد فنی JPC بررسی گردد.
         </div>"""
 
-    # Section I Cross-Reference & Same-Family Variants HTML
+    # Section I Cross-Reference & Same-Family Variants HTML (with defensive bore/stroke guard)
     xref_cards_html = ""
     for xr in product.get("crossReferences", []):
+        target_prod = pub_by_id.get(xr.get("targetId")) or pub_by_sku.get(xr.get("targetSku"))
+        if not _is_safe_xref_for_product(product, xr, target_prod):
+            continue
         tier_key = xr.get("tier", "unverified_candidate")
         tier_label, tier_color, tier_bg = XREF_TIER_BADGES.get(
-            tier_key, ("نامزد بررسی مهندسی", "#475569", "#F1F5F9")
+            tier_key, ("گزینه پیشنهادی برای بررسی فنی", "#475569", "#F1F5F9")
         )
-        target_prod = pub_by_id.get(xr.get("targetId")) or pub_by_sku.get(xr.get("targetSku"))
         target_link_html = ""
         if target_prod:
             t_slug = get_product_slug(target_prod)
             target_link_html = f"""
               <a href="/product/{esc(t_slug)}/" class="btn btn-outline-tech btn-xs" style="margin-top: 0.55rem;">
-                مشاهده صفحه فنی {esc(target_prod['modelCode'])} ←
+                مشاهده صفحه فنی {esc(target_prod['modelCode'])} (نیازمند بررسی فنی) ←
               </a>"""
         xref_cards_html += f"""
           <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 10px; padding: 1rem;">
@@ -487,6 +577,30 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
             <div style="font-size: 0.78rem; color: #64748B; margin-bottom: 0.35rem;">برند هدف: <strong>{esc(xr['targetBrand'])}</strong></div>
             <p style="font-size: 0.82rem; color: #334155; line-height: 1.75; margin: 0;">{esc(xr['engineeringNoteFa'])}</p>
             {target_link_html}
+          </div>"""
+
+    if not xref_cards_html:
+        size_hint = (
+            f"سایز {ta['boreMm']}×{ta['strokeMm']}mm"
+            if (ta.get("boreMm") is not None and ta.get("strokeMm") is not None)
+            else f"مدل {model_code}"
+        )
+        xref_cards_html = f"""
+          <div style="background: #F8FAFC; border: 1px solid #CBD5E1; border-right: 4px solid #087F8C; border-radius: 10px; padding: 1.05rem;">
+            <div style="font-size: 0.88rem; font-weight: 800; color: #10243A; margin-bottom: 0.4rem;">
+              بررسی فنی و استعلام گزینه جایگزین برای <span class="mono" dir="ltr">{esc(model_code)}</span>
+            </div>
+            <p style="font-size: 0.82rem; color: #334155; line-height: 1.8; margin: 0 0 0.75rem;">
+              برای {esc(size_hint)} در حال حاضر گزینه جایگزین هم‌مشخصات در کاتالوگ ثبت نشده است. برای بررسی امکان تأمین کد اصلی یا معرفی گزینه پیشنهادی دقیق در برند JPC، کد فنی یا عکس پلاک قطعه را برای کارشناسان مهندسی فروش ارسال فرمایید.
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="{esc(wa_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-xs">
+                بررسی مهندسی در واتساپ (09121305167)
+              </a>
+              <a href="https://ai.jpciran.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-tech btn-xs">
+                تشخیص پلاک با دستیار AI
+              </a>
+            </div>
           </div>"""
 
     variants_html = ""
@@ -709,6 +823,11 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
                   type="button"
                   id="pdp-add-rfq-btn"
                   data-product-id="{esc(product['id'])}"
+                  data-code="{esc(product.get('code') or model_code)}"
+                  data-name-fa="{esc(product.get('nameFa') or product['titleFa'])}"
+                  data-brand="{esc(product.get('brand') or '')}"
+                  data-brand-fa="{esc(product.get('brandFa') or '')}"
+                  data-port-size="{esc(ta.get('portSize') or product.get('portSize') or '')}"
                   class="btn btn-amber"
                   style="width: 100%; justify-content: center; font-weight: 800;"
                 >
@@ -940,7 +1059,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     </section>
 """
 
-    # Inline script wiring the PDP Quantity + Technical Note + Add-to-RFQ button directly into localStorage RFQ basket
+    # Inline script wiring the PDP Quantity + Technical Note + Add-to-RFQ button directly into app.js RFQ basket
     pdp_inline_script = f"""  <script>
     document.addEventListener("DOMContentLoaded", function () {{
       var addBtn = document.getElementById("pdp-add-rfq-btn");
@@ -959,7 +1078,22 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
             break;
           }}
         }}
-        if (!prod) return;
+        if (!prod) {{
+          prod = {{
+            id: pid,
+            code: addBtn.getAttribute("data-code") || "{esc(model_code)}",
+            nameFa: addBtn.getAttribute("data-name-fa") || "{esc(product['titleFa'])}",
+            brand: addBtn.getAttribute("data-brand") || "{esc(product['brand'])}",
+            brandFa: addBtn.getAttribute("data-brand-fa") || "{esc(product['brandFa'])}",
+            portSize: addBtn.getAttribute("data-port-size") || ""
+          }};
+        }}
+        if (typeof window.jpcAddToRfq === "function") {{
+          window.jpcAddToRfq(prod, qty, note);
+          var openDrawerBtn = document.querySelector(".js-open-rfq-drawer");
+          if (openDrawerBtn) openDrawerBtn.click();
+          return;
+        }}
         try {{
           var raw = localStorage.getItem("jpc_rfq_items");
           var list = raw ? JSON.parse(raw) : [];
@@ -981,7 +1115,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
               nameFa: prod.nameFa,
               brand: prod.brand,
               brandFa: prod.brandFa,
-              portSize: prod.portSize,
+              portSize: prod.portSize || "",
               qty: qty,
               note: note
             }});
@@ -990,10 +1124,7 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
           if (note) {{
             localStorage.setItem("jpc_rfq_note", note);
           }}
-          var openDrawerBtn = document.querySelector(".js-open-rfq-drawer");
-          if (openDrawerBtn) {{
-            window.location.reload();
-          }}
+          window.location.reload();
         }} catch (e) {{}}
       }});
     }});
