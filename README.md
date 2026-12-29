@@ -21,8 +21,29 @@
 - `frl-accessories.html` — صفحه تخصصی واحد مراقبت هوا و اتصالات پنوماتیک
 
 ## بروزرسانی پیش‌رندر استاتیک و ایندکس هوش مصنوعی (SEO Build Script)
-پس از هرگونه ویرایش در فایل محصولات (`assets/js/products-data.js`)، دستور زیر را اجرا کنید تا کارت‌های HTML استاتیک، اسکیماهای JSON-LD محصولات و فایل `llms-full.txt` به‌صورت خودکار بازتولید شوند:
+منبع اصلی داده‌های کاتالوگ فایل `data/catalog-500.json` است (فایل‌های CSV و XLSX در پوشه `data/` صرفاً منبع خام اولیه هستند و نباید مستقیم تغییر داده شوند). پس از هرگونه ویرایش در `data/catalog-500.json`، دستورات زیر را اجرا کنید:
 
 ```bash
+python3 scripts/import-catalog.py --from-json
 python3 scripts/build-seo.py
 ```
+
+## کنترل کیفیت خودکار و تست‌های رگرسیون مرورگر (Quality Gate & E2E)
+برای بررسی سلامت داده‌ها، معادل‌یابی، سئو، ساختار JSON-LD و لینک‌های داخلی:
+
+```bash
+python3 scripts/quality-gate.py
+python3 -m unittest discover -s tests/unit -v
+```
+
+برای اجرای تست‌های خودکار مرورگر (Playwright E2E — شامل سبد استعلام RFQ، انتقال به `/#inquiry`، لینک‌های واتساپ/ایمیل کشو و گارد معادل‌یابی):
+
+```bash
+bash scripts/run-e2e.sh
+# یا روی آدرس استقراریافته (بدون ارسال پیام واقعی):
+bash scripts/run-e2e.sh --base-url https://jpciran.com
+# یا اجرای یکپارچه همراه با Quality Gate:
+python3 scripts/quality-gate.py --e2e
+```
+
+جزئیات بیشتر در [tests/e2e/README.md](tests/e2e/README.md) ثبت شده است.
