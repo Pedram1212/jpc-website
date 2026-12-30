@@ -23,6 +23,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -106,26 +107,269 @@ def is_branded_query(query: str) -> bool:
     return any(term in q for term in BRANDED_TERMS)
 
 
-def parse_gsc_export(raw: dict) -> dict:
+GSC_WINDOW_PARTS = ("total", "query", "page", "date")
+
+
+class WindowMismatchError(ValueError):
+    """Raised when baseline and current GSC exports do not cover the same date window."""
+
+
+def _window_span(date_block) -> tuple:
+    """Return (start, end, inclusive_calendar_days, rows_with_data) from a GSC date-dimension block."""
+    rows = date_block.get("rows") if isinstance(date_block, dict) else None
+    dates = sorted(str(r["keys"][0]) for r in (rows or []) if isinstance(r, dict) and r.get("keys"))
+    if not dates:
+        return None, None, 0, 0
+    start, end = dates[0], dates[-1]
+    try:
+        span = (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+    except ValueError:
+        span = len(dates)
+    return start, end, span, len(dates)
+
+
+def list_gsc_windows(raw: dict) -> list:
     """
-    Normalize either baseline raw format ("d28:total", "d28:query", "d28:page", "d28:date")
-    or clean bundle format ({"total": ..., "query": ..., "page": ..., "date": ...} or nested "d28").
+    Find every Search Analytics window stored in a GSC export.
+
+    Recognised layouts:
+      - prefixed raw export: "d28:total", "m3:query", ... (window key = prefix)
+      - nested bundle: {"d28": {"total": ...}, "m3": {...}} (window key = outer key)
+      - clean bundle: {"total": ..., "query": ..., "page": ..., "date": ...} (window key = None)
+    Each window dict has: key, label, total, query, page, date, start, end, span_days, date_row_count.
     """
     if not isinstance(raw, dict):
         raise ValueError("GSC export JSON must be a JSON object")
 
-    def _pick(name: str):
-        for key in (f"d28:{name}", name):
-            if key in raw and isinstance(raw[key], dict):
-                return raw[key]
-        if isinstance(raw.get("d28"), dict) and isinstance(raw["d28"].get(name), dict):
-            return raw["d28"][name]
-        return {}
+    windows = []
+    seen = set()
 
-    total_block = _pick("total")
-    query_block = _pick("query")
-    page_block = _pick("page")
-    date_block = _pick("date")
+    note = str(raw.get("note") or "")
+
+    def _add(key, blocks):
+        if key in seen:
+            return
+        seen.add(key)
+        start, end, span, n = _window_span(blocks.get("date"))
+        nominal = _nominal_days(key, note, start)
+        # A declared length only applies when the observed data nearly fills it (e.g. the last
+        # day has no data yet). Otherwise the observed inclusive span is the window length.
+        if nominal and not (nominal - 3 <= span <= nominal):
+            nominal = None
+        label = key if key is not None else "unprefixed"
+        cumulative = _is_cumulative(key, note, start, nominal if nominal else span)
+        windows.append(
+            {
+                "note": note,
+                "nominal_days": nominal,
+                "length": nominal if nominal else span,
+                "cumulative": cumulative,
+                "key": key,
+                "label": label,
+                "total": blocks.get("total") if isinstance(blocks.get("total"), dict) else {},
+                "query": blocks.get("query") if isinstance(blocks.get("query"), dict) else {},
+                "page": blocks.get("page") if isinstance(blocks.get("page"), dict) else {},
+                "date": blocks.get("date") if isinstance(blocks.get("date"), dict) else {},
+                "start": start,
+                "end": end,
+                "span_days": span,
+                "date_row_count": n,
+            }
+        )
+
+    # Prefixed raw export ("<prefix>:<part>")
+    prefixes = []
+    for k, v in raw.items():
+        if isinstance(k, str) and ":" in k and isinstance(v, dict):
+            prefix, _, part = k.partition(":")
+            if part in GSC_WINDOW_PARTS and prefix and prefix not in prefixes:
+                prefixes.append(prefix)
+    for prefix in prefixes:
+        _add(prefix, {part: raw.get(prefix + ":" + part) for part in GSC_WINDOW_PARTS})
+
+    # Clean unprefixed bundle
+    if any(isinstance(raw.get(part), dict) for part in GSC_WINDOW_PARTS):
+        _add(None, {part: raw.get(part) for part in GSC_WINDOW_PARTS})
+
+    # Nested bundle ({"m3": {"total": {...}}})
+    for k, v in raw.items():
+        if (
+            isinstance(k, str)
+            and ":" not in k
+            and k not in GSC_WINDOW_PARTS
+            and isinstance(v, dict)
+            and any(isinstance(v.get(part), dict) for part in GSC_WINDOW_PARTS)
+        ):
+            _add(k, {part: v.get(part) for part in GSC_WINDOW_PARTS})
+
+    return windows
+
+
+CUMULATIVE_START = "2026-11-15"
+_NOTE_RANGE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})\s*(?:\.\.|→|->|–|—|to)\s*(\d{4}-\d{2}-\d{2})")
+_NOTE_NDAY_RE = re.compile(r"(\d+)\s*-\s*day", re.IGNORECASE)
+_KEY_DNUM_RE = re.compile(r"^d(\d+)$", re.IGNORECASE)
+
+
+def _nominal_days(key, note: str, start):
+    """
+    Declared window length, when the export states it: a 'dNN' key (d28 -> 28), an 'NN-day'
+    phrase in the bundle note, or an explicit requested date range in the note.
+    Returns None when nothing is declared (callers then use the observed inclusive span).
+    """
+    if key:
+        m = _KEY_DNUM_RE.match(str(key))
+        if m:
+            return int(m.group(1))
+    if note:
+        m = _NOTE_RANGE_RE.search(note)
+        if m:
+            try:
+                a = dt.date.fromisoformat(m.group(1))
+                b = dt.date.fromisoformat(m.group(2))
+                if b >= a and (start is None or a.isoformat() == str(start)):
+                    return (b - a).days + 1
+            except ValueError:
+                pass
+        m = _NOTE_NDAY_RE.search(note)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def _is_cumulative(key, note: str, start, length) -> bool:
+    """Open-ended cumulative totals: key/naming like 'm3'/'since', or a start fixed at 2026-11-15."""
+    k = str(key or "").lower()
+    if k in ("m3", "since") or k.startswith("since") or "cumulative" in k:
+        return True
+    if note and re.search(r"\bsince\b|cumulative", note, re.IGNORECASE) and str(start) == CUMULATIVE_START:
+        return True
+    if str(start) == CUMULATIVE_START and (length or 0) > 28:
+        return True
+    return False
+
+
+def window_length_text(observed, nominal) -> str:
+    if nominal and observed and nominal != observed:
+        return str(observed) + "d/" + str(nominal) + "d"
+    return str(nominal or observed) + "d"
+
+
+def describe_window(w: dict) -> str:
+    if not w.get("start"):
+        return w.get("label", "?") + ": no date rows"
+    return (
+        str(w["start"]) + "→" + str(w["end"]) + " (" + window_length_text(w.get("span_days"), w.get("nominal_days"))
+        + ", key '" + str(w.get("label")) + "'" + (", cumulative" if w.get("cumulative") else "") + ")"
+    )
+
+
+def describe_gsc_windows(windows: list) -> str:
+    if not windows:
+        return "none"
+    parts = []
+    for w in windows:
+        span = (w["start"] + " → " + w["end"] + " (" + str(w["span_days"]) + " days)") if w["start"] else "no date rows"
+        parts.append(w["label"] + ": " + span)
+    return "; ".join(parts)
+
+
+def select_gsc_window(raw: dict, window_key=None, prefer_key: str = "d28"):
+    """Pick one window from an export. Explicit window_key wins; otherwise prefer 'd28', else the first."""
+    windows = list_gsc_windows(raw)
+    if not windows:
+        return None
+    if window_key is not None:
+        for w in windows:
+            if w["key"] == window_key:
+                return w
+        raise WindowMismatchError(
+            "GSC window '" + str(window_key) + "' not found in export. Available windows: " + describe_gsc_windows(windows)
+        )
+    for w in windows:
+        if w["key"] == prefer_key:
+            return w
+    return windows[0]
+
+
+def match_baseline_window(baseline_raw: dict, current_raw: dict) -> tuple:
+    """
+    Choose the baseline window to compare with the current window.
+
+    Rule (lead decision 2026-12-30): compare only windows of EQUAL LENGTH (d28 vs d28,
+    7d vs 7d); any date shift is allowed. Length is the declared length when the export
+    states it (dNN key, note), otherwise the inclusive span of the date rows.
+
+    Returns (baseline_window_or_None, current_window, mode) where mode is "compare" or
+    "cumulative". Cumulative (open-ended since-15-Nov) windows are never compared as
+    deltas; they are reported as totals only. Raises WindowMismatchError when the current
+    export is ambiguous or no baseline window has the same length.
+    """
+    cur_windows = list_gsc_windows(current_raw)
+    base_windows = list_gsc_windows(baseline_raw)
+    if not cur_windows:
+        raise WindowMismatchError(
+            "Current GSC export contains no recognisable Search Analytics window "
+            "(expected 'total'/'query'/'page'/'date' blocks, optionally prefixed like 'd28:' or 'm3:')."
+        )
+    if len(cur_windows) > 1:
+        raise WindowMismatchError(
+            "Current GSC export contains more than one window ("
+            + describe_gsc_windows(cur_windows)
+            + "); pass a single-window bundle so the comparison window is unambiguous."
+        )
+    cur = cur_windows[0]
+    if not cur["start"] or not cur["end"]:
+        raise WindowMismatchError(
+            "Current GSC window (" + cur["label"] + ") has no date-dimension rows, so its window length cannot be verified "
+            "against the baseline. Include the 'date' dimension export."
+        )
+    if cur.get("cumulative"):
+        cum = [w for w in base_windows if w.get("cumulative") and w["start"]]
+        return (cum[0] if cum else None), cur, "cumulative"
+    if not base_windows:
+        raise WindowMismatchError("Baseline GSC export contains no recognisable Search Analytics window.")
+
+    candidates = [w for w in base_windows if w["start"] and w["end"] and not w.get("cumulative")]
+    matches = [w for w in candidates if w["length"] == cur["length"]]
+    if not matches:
+        raise WindowMismatchError(
+            "Window length mismatch: current window " + describe_window(cur) + " has length " + str(cur["length"])
+            + " days, but no baseline window has the same length. Baseline windows: "
+            + "; ".join(describe_window(w) for w in base_windows)
+            + ". Refusing to compare windows of different lengths (only equal-length windows are compared, e.g. d28 vs d28)."
+        )
+    if len(matches) > 1:
+        same_key = [w for w in matches if w["key"] == cur["key"]]
+        if len(same_key) == 1:
+            return same_key[0], cur, "compare"
+        raise WindowMismatchError(
+            "Several baseline windows have length " + str(cur["length"]) + " days ("
+            + "; ".join(describe_window(w) for w in matches) + "); cannot choose one unambiguously."
+        )
+    return matches[0], cur, "compare"
+
+
+def parse_gsc_export(raw: dict, window_key=None) -> dict:
+    """
+    Normalize either baseline raw format ("d28:total", "m3:total", ...) or clean bundle format
+    ({"total": ..., "query": ..., "page": ..., "date": ...} or nested "d28"/"m3").
+
+    When window_key is given, that window is used. Otherwise, when an export holds several
+    windows, "d28" is preferred (legacy single-period behaviour); comparisons instead select
+    the baseline window via match_baseline_window().
+    """
+    if not isinstance(raw, dict):
+        raise ValueError("GSC export JSON must be a JSON object")
+
+    win = select_gsc_window(raw, window_key)
+    if win is None:
+        total_block = query_block = page_block = date_block = {}
+        win_label, win_key = None, None
+    else:
+        total_block, query_block, page_block, date_block = win["total"], win["query"], win["page"], win["date"]
+        win_label, win_key = win["label"], win["key"]
+    win_meta = win or {}
 
     first_incomplete = None
     for blk in (date_block, total_block, page_block, query_block):
@@ -137,6 +381,11 @@ def parse_gsc_export(raw: dict) -> dict:
         first_incomplete = str(raw["firstIncompleteDate"])
 
     return {
+        "window_key": win_key,
+        "window_label": win_label,
+        "window_nominal_days": win_meta.get("nominal_days"),
+        "window_cumulative": bool(win_meta.get("cumulative")),
+        "window_note": win_meta.get("note") or "",
         "total_rows": list(total_block.get("rows") or []),
         "query_rows": list(query_block.get("rows") or []),
         "page_rows": list(page_block.get("rows") or []),
@@ -229,9 +478,9 @@ def parse_leads_csv(csv_path: Path) -> dict:
     }
 
 
-def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None) -> dict:
+def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None, gsc_window_key=None) -> dict:
     """Compute all structured metrics for a single reporting period (baseline or current)."""
-    gsc = parse_gsc_export(gsc_raw) if gsc_raw is not None else None
+    gsc = parse_gsc_export(gsc_raw, gsc_window_key) if gsc_raw is not None else None
     insp = parse_inspection_export(insp_raw) if insp_raw is not None else None
     leads = parse_leads_csv(leads_path)
 
@@ -295,6 +544,24 @@ def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None) -> dict:
         d28["start"] = date_rows[0]["keys"][0] if date_rows else None
         d28["end"] = date_rows[-1]["keys"][0] if date_rows else None
         d28["days"] = len(date_rows)
+        if d28["start"] and d28["end"]:
+            try:
+                d28["span_days"] = (
+                    dt.date.fromisoformat(str(d28["end"])) - dt.date.fromisoformat(str(d28["start"]))
+                ).days + 1
+            except ValueError:
+                d28["span_days"] = len(date_rows)
+        else:
+            d28["span_days"] = 0
+        d28["window_key"] = gsc.get("window_key")
+        d28["window_label"] = gsc.get("window_label")
+        d28["nominal_days"] = gsc.get("window_nominal_days")
+        d28["cumulative"] = gsc.get("window_cumulative")
+        # Re-evaluate cumulative on the analysed dates (covers exports parsed without window metadata).
+        if not d28["cumulative"] and d28["start"]:
+            d28["cumulative"] = _is_cumulative(
+                d28["window_key"], gsc.get("window_note") or "", d28["start"], d28["nominal_days"] or d28["span_days"]
+            )
 
         # Weekly trend grouped by Monday PT date
         weeks_map = defaultdict(list)
@@ -401,6 +668,98 @@ def _fmt_pos(val) -> str:
     return f"{val:.1f}" if val is not None else "—"
 
 
+def format_window_label(traffic) -> str:
+    """Human label for a period's main GSC window, derived from its actual dates."""
+    if not traffic:
+        return "GSC window"
+    blk = traffic["d28"]
+    if blk.get("start") and blk.get("end"):
+        n = blk.get("span_days") or blk.get("days") or 0
+        return str(blk["start"]) + " → " + str(blk["end"]) + ", " + str(n) + (" day" if n == 1 else " days")
+    return "GSC window (dates unavailable)"
+
+
+def _blk_len_text(blk) -> str:
+    return window_length_text(blk.get("span_days"), blk.get("nominal_days"))
+
+
+def comparison_label(b_tr, c_tr) -> str:
+    """Side-by-side label with both windows' real dates, e.g.
+    'baseline 2026-12-02→2026-12-29 (28d) vs current 2026-12-03→2026-12-29 (27d/28d)'."""
+    def one(tr):
+        if not tr:
+            return "n/a"
+        blk = tr["d28"]
+        if not blk.get("start"):
+            return "dates unavailable"
+        return str(blk["start"]) + "→" + str(blk["end"]) + " (" + _blk_len_text(blk) + ")"
+    return "baseline " + one(b_tr) + " vs current " + one(c_tr)
+
+
+def window_overlap(b_blk, c_blk) -> tuple:
+    """Return (overlap_days, overlap_fraction) of two inclusive date windows; fraction of the shorter window."""
+    try:
+        bs, be = dt.date.fromisoformat(str(b_blk["start"])), dt.date.fromisoformat(str(b_blk["end"]))
+        cs, ce = dt.date.fromisoformat(str(c_blk["start"])), dt.date.fromisoformat(str(c_blk["end"]))
+    except (TypeError, ValueError):
+        return 0, 0.0
+    lo, hi = max(bs, cs), min(be, ce)
+    ov = (hi - lo).days + 1 if hi >= lo else 0
+    shorter = min((be - bs).days + 1, (ce - cs).days + 1)
+    return ov, (ov / shorter if shorter else 0.0)
+
+
+def _length_of(blk) -> int:
+    return blk.get("nominal_days") or blk.get("span_days") or 0
+
+
+def check_comparable_windows(baseline_data: dict, current_data: dict) -> None:
+    """Raise WindowMismatchError unless both periods' main GSC windows have the same length."""
+    b_tr = baseline_data.get("traffic")
+    c_tr = current_data.get("traffic")
+    if not b_tr or not c_tr:
+        return
+    b, c = b_tr["d28"], c_tr["d28"]
+    if not b.get("start") or not c.get("start") or _length_of(b) != _length_of(c):
+        raise WindowMismatchError(
+            "Window length mismatch: " + comparison_label(b_tr, c_tr)
+            + ". Refusing to compare windows of different lengths."
+        )
+
+
+def _cumulative_rows(data) -> list:
+    """Cumulative windows stored on a period (set by main), as (label, traffic-like dict)."""
+    return (data or {}).get("cumulative") or []
+
+
+def render_cumulative_section(lines: list, baseline_data: dict, current_data: dict, baseline_date: str, cur_lbl: str) -> None:
+    rows = []
+    for side, data, when in (("Baseline", baseline_data, baseline_date), ("Later results", current_data, cur_lbl)):
+        for w in _cumulative_rows(data):
+            rows.append((side, when, w))
+    if not rows:
+        return
+    lines.extend(
+        [
+            "## Cumulative (since 2026-11-15) — totals only",
+            "",
+            "Open-ended cumulative windows are shown as totals only and are **not** compared as baseline-vs-current deltas.",
+            "",
+            "| Measurement | Window (dates PT) | Clicks | Impressions | CTR | Impression-weighted position |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for side, when, w in rows:
+        blk = w["traffic"]["d28"]
+        lines.append(
+            "| " + side + " (" + str(when) + "), key " + chr(96) + str(blk.get("window_label")) + chr(96) + " | "
+            + str(blk["start"]) + " → " + str(blk["end"]) + " (" + _blk_len_text(blk) + ") | "
+            + str(blk["clicks"]) + " | " + str(blk["impressions"]) + " | " + _fmt_pct(blk["ctr"]) + " | "
+            + _fmt_pos(blk["position"]) + " |"
+        )
+    lines.append("")
+
+
 def _render_period_sections(lines: list, data: dict) -> None:
     # 1. Indexed canonical URLs by section
     lines.append("### Indexed canonical URLs by section")
@@ -451,12 +810,15 @@ def _render_period_sections(lines: list, data: dict) -> None:
         else:
             lines.append("- `firstIncompleteDate`: not reported in export metadata.")
         lines.append("")
-        lines.append("| Window | Dates (PT) | Days | Clicks | Impressions | CTR | Impression-weighted position |")
+        lines.append("| Window | Dates (PT) | Days with data | Clicks | Impressions | CTR | Impression-weighted position |")
         lines.append("|---|---|---:|---:|---:|---:|---:|")
+        full_label = "Full window (" + format_window_label(tr) + ")"
+        if tr["d28"].get("window_label"):
+            full_label += " [key " + chr(96) + str(tr["d28"]["window_label"]) + chr(96) + "]"
         for label, blk in (
             ("Last 7 days", tr["last7"]),
             ("Previous 7 days", tr["prev7"]),
-            ("28 days", tr["d28"]),
+            (full_label, tr["d28"]),
         ):
             drange = f"{blk['start']} → {blk['end']}" if blk["start"] and blk["end"] else "—"
             lines.append(
@@ -482,7 +844,8 @@ def _render_period_sections(lines: list, data: dict) -> None:
             lines.append("")
 
     # 3. Non-branded vs branded queries
-    lines.append("### Non-branded vs branded queries (28 days)")
+    win_lbl = format_window_label(data["traffic"])
+    lines.append("### Non-branded vs branded queries (" + win_lbl + ")")
     lines.append("")
     qs = data["queries"]
     if qs is None:
@@ -490,7 +853,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
         lines.append("")
     elif not qs["has_query_rows"]:
         lines.append(
-            f"No disclosed query rows in this export. Total 28-day traffic: **{qs['total_clicks']} clicks**, **{qs['total_impressions']} impressions** (100% anonymized or query dimension omitted)."
+            f"No disclosed query rows in this export. Total traffic in this window: **{qs['total_clicks']} clicks**, **{qs['total_impressions']} impressions** (100% anonymized or query dimension omitted)."
         )
         lines.append("")
     else:
@@ -514,7 +877,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
             f"| Anonymized (not disclosed by Google) | — | {qs['anonymized_clicks']} | {qs['anonymized_impressions']} | — | — |"
         )
         lines.append(
-            f"| **Total (28 days)** | **{qs['nonbranded_count'] + qs['branded_count']} disclosed** | **{qs['total_clicks']}** | **{qs['total_impressions']}** | "
+            f"| **Total ({win_lbl})** | **{qs['nonbranded_count'] + qs['branded_count']} disclosed** | **{qs['total_clicks']}** | **{qs['total_impressions']}** | "
             f"**{_fmt_pct(qs['total_clicks'] / qs['total_impressions'] if qs['total_impressions'] else 0.0)}** | — |"
         )
         lines.append("")
@@ -531,7 +894,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
         lines.append("")
 
     # 4. Commercial landing pages
-    lines.append("### Six priority commercial landing pages (28 days, apex/www & `/index.html` merged)")
+    lines.append("### Six priority commercial landing pages (" + format_window_label(data["traffic"]) + ", apex/www & `/index.html` merged)")
     lines.append("")
     cp = data["commercial_pages"]
     if cp is None:
@@ -612,11 +975,55 @@ def render_markdown_report(
         )
         _render_period_sections(lines, current_data)
 
-        # Comparison section
+        # Comparison section: only equal-length windows may be compared; cumulative windows
+        # are reported separately as totals only.
+        cumulative_mode = bool(baseline_data.get("cumulative_mode") or current_data.get("cumulative_mode"))
+        if cumulative_mode:
+            lines.extend(
+                [
+                    f"## Comparison (Baseline {baseline_date} vs Later results {cur_lbl})",
+                    "",
+                    "The current GSC export is a cumulative since-2026-11-15 window, so no baseline-vs-current traffic deltas are computed. See the Cumulative section below.",
+                    "",
+                ]
+            )
+            b_idx = baseline_data["index"]
+            c_idx = current_data["index"]
+            if b_idx and c_idx:
+                d_ind = c_idx["total_indexed"] - b_idx["total_indexed"]
+                lines.extend(["| Metric | Baseline | Later results | Delta |", "|---|---:|---:|---:|"])
+                lines.append(
+                    f"| Indexed canonical URLs | {b_idx['total_indexed']}/{b_idx['total_urls']} | "
+                    f"{c_idx['total_indexed']}/{c_idx['total_urls']} | {d_ind:+d} |"
+                )
+                lines.append("")
+            render_cumulative_section(lines, baseline_data, current_data, baseline_date, cur_lbl)
+            return "\n".join(lines)
+
+        check_comparable_windows(baseline_data, current_data)
+        cmp_lbl = comparison_label(baseline_data["traffic"], current_data["traffic"])
         lines.extend(
             [
                 f"## Comparison (Baseline {baseline_date} vs Later results {cur_lbl})",
                 "",
+                "Windows compared: " + cmp_lbl + ".",
+                "",
+            ]
+        )
+        b_tr0 = baseline_data["traffic"]
+        c_tr0 = current_data["traffic"]
+        if b_tr0 and c_tr0:
+            ov_days, ov_frac = window_overlap(b_tr0["d28"], c_tr0["d28"])
+            if ov_frac > 0.5:
+                lines.extend(
+                    [
+                        "> ⚠️ **overlapping windows, change not independent** (overlap " + str(ov_days)
+                        + " days, " + f"{ov_frac * 100:.1f}" + "% of the shorter window).",
+                        "",
+                    ]
+                )
+        lines.extend(
+            [
                 "| Metric | Baseline | Later results | Delta |",
                 "|---|---:|---:|---:|",
             ]
@@ -632,11 +1039,11 @@ def render_markdown_report(
         b_tr = baseline_data["traffic"]
         c_tr = current_data["traffic"]
         if b_tr and c_tr:
-            for lbl, key in (("28d impressions", "d28"), ("Last 7d impressions", "last7")):
+            for lbl, key in (("Impressions (" + cmp_lbl + ")", "d28"), ("Last 7d impressions", "last7")):
                 bv = b_tr[key]["impressions"]
                 cv = c_tr[key]["impressions"]
                 lines.append(f"| {lbl} | {bv} | {cv} | {cv - bv:+d} |")
-            for lbl, key in (("28d clicks", "d28"), ("Last 7d clicks", "last7")):
+            for lbl, key in (("Clicks (" + cmp_lbl + ")", "d28"), ("Last 7d clicks", "last7")):
                 bv = b_tr[key]["clicks"]
                 cv = c_tr[key]["clicks"]
                 lines.append(f"| {lbl} | {bv} | {cv} | {cv - bv:+d} |")
@@ -645,7 +1052,7 @@ def render_markdown_report(
         if b_q and c_q:
             bv = b_q["nonbranded"]["impressions"]
             cv = c_q["nonbranded"]["impressions"]
-            lines.append(f"| Non-branded disclosed impressions (28d) | {bv} | {cv} | {cv - bv:+d} |")
+            lines.append(f"| Non-branded disclosed impressions ({cmp_lbl}) | {bv} | {cv} | {cv - bv:+d} |")
         b_l = len(baseline_data["leads"]["rows"]) - baseline_data["leads"]["by_status"].get("spam_or_test", 0)
         c_l = len(current_data["leads"]["rows"]) - current_data["leads"]["by_status"].get("spam_or_test", 0)
         if baseline_data["leads"]["rows"]:
@@ -658,7 +1065,7 @@ def render_markdown_report(
             c_map = {r["path"]: r for r in current_data["commercial_pages"]}
             lines.extend(
                 [
-                    "### Commercial landing pages delta (28 days)",
+                    "### Commercial landing pages delta (" + cmp_lbl + ")",
                     "",
                     "| Canonical Path | Baseline Impr | Current Impr | Delta Impr | Baseline Clicks | Current Clicks | Delta Clicks | Current Index State |",
                     "|---|---:|---:|---:|---:|---:|---:|---|",
@@ -671,6 +1078,11 @@ def render_markdown_report(
                     f"{brow['clicks']} | {crow['clicks']} | {crow['clicks'] - brow['clicks']:+d} | {crow['index_state']} |"
                 )
             lines.append("")
+
+    if current_data is not None:
+        render_cumulative_section(lines, baseline_data, current_data, baseline_date, current_date or "unspecified date")
+    else:
+        render_cumulative_section(lines, baseline_data, None, baseline_date, "")
 
     return "\n".join(lines)
 
@@ -693,11 +1105,41 @@ def main(argv=None) -> int:
     base_gsc = json.loads(Path(args.baseline_gsc).read_text(encoding="utf-8"))
     base_insp = json.loads(Path(args.baseline_inspection).read_text(encoding="utf-8"))
     base_leads = Path(args.baseline_leads) if args.baseline_leads else None
-    baseline_data = analyze_period(base_gsc, base_insp, base_leads)
+    baseline_window_key = None
+    matched_note = None
+    mode = "baseline-only"
+    base_cum_win = None
+    cur_cum_win = None
 
     current_data = None
     if args.current_gsc or args.current_inspection:
         cur_gsc = json.loads(Path(args.current_gsc).read_text(encoding="utf-8")) if args.current_gsc else None
+        if cur_gsc is not None:
+            base_win, cur_win, mode = match_baseline_window(base_gsc, cur_gsc)
+            if mode == "compare":
+                baseline_window_key = base_win["key"]
+                matched_note = (
+                    "[weekly-report] Comparing equal-length windows (" + str(cur_win["length"]) + " days): baseline "
+                    + describe_window(base_win) + "; current " + describe_window(cur_win)
+                )
+            else:
+                base_cum_win = base_win
+                cur_cum_win = cur_win
+                # Keep the baseline period on its regular (non-cumulative) window when one exists.
+                regular = [w for w in list_gsc_windows(base_gsc) if not w.get("cumulative")]
+                if regular:
+                    pref = [w for w in regular if w["key"] == "d28"] or regular
+                    baseline_window_key = pref[0]["key"]
+                matched_note = (
+                    "[weekly-report] Current window is cumulative (" + describe_window(cur_win)
+                    + "); reporting cumulative totals only, no baseline-vs-current deltas"
+                )
+    if mode in ("baseline-only", "compare"):
+        base_cums = [w for w in list_gsc_windows(base_gsc) if w.get("cumulative") and w["start"]]
+        base_cum_win = base_cums[0] if base_cums else None
+    baseline_data = analyze_period(base_gsc, base_insp, base_leads, baseline_window_key)
+
+    if args.current_gsc or args.current_inspection:
         cur_insp = json.loads(Path(args.current_inspection).read_text(encoding="utf-8")) if args.current_inspection else None
         cur_leads = Path(args.leads) if args.leads else None
         current_data = analyze_period(cur_gsc, cur_insp, cur_leads)
@@ -705,6 +1147,30 @@ def main(argv=None) -> int:
         # If --leads is passed in baseline-only mode, attach it to baseline_data
         baseline_data = analyze_period(base_gsc, base_insp, Path(args.leads))
 
+    if mode == "cumulative":
+        current_data["cumulative_mode"] = True
+        baseline_data["cumulative_mode"] = True
+        current_data["cumulative"] = [{"traffic": current_data["traffic"]}] if current_data.get("traffic") else []
+    baseline_data["cumulative"] = []
+    if base_cum_win is not None and not (
+        baseline_data.get("traffic") and baseline_data["traffic"]["d28"].get("window_key") == base_cum_win["key"]
+    ):
+        cum_data = analyze_period(base_gsc, None, None, base_cum_win["key"])
+        if cum_data.get("traffic"):
+            baseline_data["cumulative"].append({"traffic": cum_data["traffic"]})
+    if current_data is not None:
+        current_data.setdefault("cumulative", [])
+        if mode != "cumulative":
+            cur_windows = list_gsc_windows(cur_gsc) if cur_gsc is not None else []
+            for w in cur_windows:
+                if w.get("cumulative") and w["start"] and current_data.get("traffic") and \
+                        current_data["traffic"]["d28"].get("window_key") != w["key"]:
+                    cd = analyze_period(cur_gsc, None, None, w["key"])
+                    if cd.get("traffic"):
+                        current_data["cumulative"].append({"traffic": cd["traffic"]})
+
+    if matched_note:
+        print(matched_note)
     md = render_markdown_report(
         baseline_data=baseline_data,
         baseline_date=args.baseline_date,
@@ -718,5 +1184,13 @@ def main(argv=None) -> int:
     return 0
 
 
+def _cli(argv=None) -> int:
+    try:
+        return main(argv)
+    except WindowMismatchError as exc:
+        print("[weekly-report] ERROR: " + str(exc), file=sys.stderr)
+        return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_cli())
