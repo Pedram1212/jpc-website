@@ -870,6 +870,17 @@ def check_performance_and_security(report: GateReport, pages: dict):
             failures.append("vercel.json: missing Content-Security-Policy header on '/(.*)'")
         if not root_headers.get("Permissions-Policy"):
             failures.append("vercel.json: missing Permissions-Policy header on '/(.*)'")
+        # /data/* and /reports/* must be served with X-Robots-Tag: noindex
+        for noindex_source in ("/data/(.*)", "/reports/(.*)"):
+            values = [
+                str(h.get("value", ""))
+                for rule in vj.get("headers", [])
+                if rule.get("source") == noindex_source
+                for h in rule.get("headers", [])
+                if str(h.get("key", "")).lower() == "x-robots-tag"
+            ]
+            if not any("noindex" in v.lower() for v in values):
+                failures.append(f"vercel.json: missing 'X-Robots-Tag: noindex' header on '{noindex_source}'")
     except Exception as exc:
         failures.append(f"vercel.json invalid JSON: {exc}")
 
@@ -899,7 +910,7 @@ def check_performance_and_security(report: GateReport, pages: dict):
         "f",
         "Performance & security checks",
         len(failures) == 0,
-        f"{guides_compare_count} /guides/+/compare/ pages skip products-data.js; {products_data_pages} deferred loads; vercel.json CSP+Permissions-Policy OK; config.js OK",
+        f"{guides_compare_count} /guides/+/compare/ pages skip products-data.js; {products_data_pages} deferred loads; vercel.json CSP+Permissions-Policy OK; /data+/reports X-Robots-Tag noindex OK; config.js OK",
         failures,
     )
 
