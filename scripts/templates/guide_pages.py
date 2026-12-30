@@ -203,12 +203,12 @@ GUIDE_PAGES_SPEC = [
                     "آرایش شیر (Function)",
                     "رفتار هنگام قطع برق بوبین",
                     "کاربرد صنعتی رایج",
-                    "مدل‌های تاییدشده در کاتالوگ JPC و Norgren",
+                    "مدل‌های ثبت‌شده در کاتالوگ JPC و Norgren",
                 ],
                 "tableRows": [
                     ("3/2 نرمال بسته (NC)", "مسیر هوا قطع و پورت خروجی تخلیه می‌شود", "جک‌های یک‌طرفه، شیرهای پایلوتی، دمش هوا و کلاچ بادی", "JPC-3V210-06-24DC (G1/8) · Norgren V61B413A-A213JH (G1/4)"),
                     ("5/2 تک‌بوبین برگشت فنری (Monostable)", "به موقعیت اولیه (Home) بازمی‌گردد", "پرکاربردترین شیر برای جک‌های دوطرفه در خطوط بسته‌بندی و مونتاژ", "JPC-4V210-08-24DC (G1/4) · Norgren V60A513A-A213JB (G1/8) · Norgren V61B513A-A213JB (G1/4) · Norgren V63D513A-A213JB (G1/2)"),
-                    ("5/2 دوبوبین حافظه‌دار (Bistable)", "در آخرین وضعیت فرمان‌داده‌شده باقی می‌ماند", "گیره‌ها و فیکسچرهایی که با قطع برق نباید قطعه کار را رها کنند", "JPC-4V220-08-220AC (G1/4 — موجود در 24V DC و 220V AC)"),
+                    ("5/2 دوبوبین حافظه‌دار (Bistable)", "در آخرین وضعیت فرمان‌داده‌شده باقی می‌ماند", "گیره‌ها و فیکسچرهایی که با قطع برق نباید قطعه کار را رها کنند", "JPC-4V220-08-220AC (G1/4 — ولتاژ بوبین در زمان استعلام تأیید می‌شود)"),
                     ("5/3 مرکز بسته (Closed Center)", "هر دو پورت A و B مسدود شده و جک در میانه کورس می‌ایستد", "توقف میانی تقریبی جک و قفل هوا در دو سمت پیستون", "JPC-4V330C-10-24DC (G3/8 — دبی 1680 L/min)"),
                     ("5/3 مرکز تحت فشار (APB / Pressurized)", "پورت‌های کاری مطابق منطق APB در مرکز کنترل می‌شوند", "مدارهای ایمنی و جابه‌جایی‌های خاص نیازمند کنترل وضعیت میانی", "Norgren V61B611A-A213JB (G1/4 — سری V61)"),
                 ],
@@ -415,7 +415,7 @@ GUIDE_PAGES_SPEC = [
         "hubBadge": "جدول جامع معادل‌یابی",
         "hubCode": "Festo ↔ SMC ↔ Norgren ↔ JPC",
         "titleSeo": "جدول و راهنمای جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ Norgren ↔ Bosch Rexroth/AVENTICS ↔ Airtac ↔ JPC)",
-        "metaDesc": "جدول مهندسی و تاییدشده معادل‌یابی سری‌های پنوماتیک بین Festo، SMC، Norgren، Bosch Rexroth/AVENTICS، Airtac و برند اختصاصی JPC شامل جک‌های ISO 15552، شیرهای ۵/۲ و ۵/۳، واحد مراقبت FRL و کدهای تاریخی HF03-LG.",
+        "metaDesc": "جدول مهندسی و مرجع معادل‌یابی سری‌های پنوماتیک بین Festo، SMC، Norgren، Bosch Rexroth/AVENTICS، Airtac و برند اختصاصی JPC شامل جک‌های ISO 15552، شیرهای ۵/۲ و ۵/۳، واحد مراقبت FRL و کدهای تاریخی HF03-LG.",
         "h1Fa": "جدول و راهنمای جامع معادل‌یابی پنوماتیک (Festo ↔ SMC ↔ Norgren ↔ Bosch Rexroth/AVENTICS ↔ Airtac ↔ JPC)",
         "eyebrowFa": "مرجع مهندسی معادل‌یابی بین‌برندی · استانداردهای ISO 15552 / ISO 6432 / ISO 228-1",
         "activeSection": "all",
@@ -426,14 +426,14 @@ GUIDE_PAGES_SPEC = [
             ("معادل‌های استاندارد ISO 15552 (جک پروفیلی):", "Festo DSBC / DNC ↔ JPC DNC ↔ SMC CP96 ↔ Norgren PRA ↔ Airtac DNC (توجه: سری Airtac SC / JPC SC استاندارد چهارمیل آسیایی دارد و فاصله پیچ کله‌گی آن با ISO 15552 متفاوت است)."),
             ("معادل‌های شیر برقی ۵/۲ و ۵/۳ خطی:", "Festo MFH / VUVG (نسخه خطی) ↔ JPC 4V210 / 4V220 / 4V330C ↔ Norgren V60 / V61 / V63 ↔ Airtac 4V210 / 4V310 (منیفولدهای هر برند اختصاصی هستند و قابل جابه‌جایی مستقیم نیستند)."),
             ("معادل‌های واحد مراقبت هوای فشرده (FRL):", "Festo MS (MS4 / MS6) ↔ JPC AC4010 (و سری AC2010–AC4010) ↔ Norgren Excelon BL72 / BL73 / BL74 ↔ SMC AC40 ↔ Airtac BC4000."),
-            ("کدهای تاریخی Bosch Rexroth / AVENTICS HF03-LG:", "کدهای ۱۰ رقمی تاییدشده در مخزن JPC شامل 0820055051، 0820055201، R412003484 و 2123208000 متعلق به جزیره شیر HF03-LG هستند و برای جایگزینی اسلایس تکی نیازمند بررسی پلاک و نقشه مدار توسط واحد فنی هستند."),
+            ("کدهای تاریخی Bosch Rexroth / AVENTICS HF03-LG:", "کدهای ۱۰ رقمی ثبت‌شده در فهرست مرجع JPC شامل 0820055051، 0820055201، R412003484 و 2123208000 متعلق به جزیره شیر HF03-LG هستند و برای جایگزینی اسلایس تکی نیازمند بررسی پلاک و نقشه مدار توسط واحد فنی هستند."),
         ],
         "sections": [
             {
                 "id": "master-cross-reference-table",
                 "eyebrow": "۱. ماتریس جامع معادل‌یابی در سطح سری (Series-Level Cross-Reference Candidates)",
                 "title": "جدول مرجع معادل‌یابی سری‌های پنوماتیک (Festo ↔ SMC ↔ Norgren ↔ Rexroth/AVENTICS ↔ Airtac ↔ JPC)",
-                "intro": "تمام سری‌های درج‌شده در جدول زیر بر اساس استانداردهای مهندسی ISO و داده‌های راستی‌آزمایی‌شده کاتالوگ ۵۰۰ کد فنی جلالی پنوماتیک تفکیک شده‌اند تا از هرگونه خطای ابعادی یا عملکردی در خط تولید جلوگیری شود:",
+                "intro": "سری‌های درج‌شده در جدول زیر به‌عنوان گزینه‌های مرجع در سطح خانواده و بر پایه استانداردهای ISO و داده‌های ساختاردهی‌شده کاتالوگ ۵۰۰ کد فنی جلالی پنوماتیک دسته‌بندی شده‌اند و پیش از سفارش نیازمند تطبیق دیتاشیت هستند:",
                 "tableHeaders": [
                     "گروه تجهیز",
                     "Festo",
@@ -456,10 +456,10 @@ GUIDE_PAGES_SPEC = [
             },
             {
                 "id": "rexroth-aventics-verified-skus",
-                "eyebrow": "۲. کدهای مرجع تاییدشده Bosch Rexroth / AVENTICS در مخزن JPC",
+                "eyebrow": "۲. کدهای مرجع تاریخی Bosch Rexroth / AVENTICS در مخزن JPC",
                 "title": "راهنمای شناسایی و معادل‌یابی کدهای تاریخی Bosch Rexroth / AVENTICS (سری HF03-LG)",
                 "intro": "بخش پنوماتیک Bosch Rexroth در گذر زمان تحت نام Rexroth Pneumatics و سپس AVENTICS فعالیت داشته است. در کاتالوگ جلالی پنوماتیک، ۳۵ کد مرجع تاریخی از سیستم جزیره شیر HF03-LG ثبت شده که ۴ کد شاخص منتشرشده آن عبارتند از:",
-                "tableHeaders": ["کد فنی تاییدشده در مخزن", "نقش قطعه در سیستم HF03-LG", "امکان جایگزینی مستقیم اسلایس", "مسیر پیشنهادی مهندسی در JPC"],
+                "tableHeaders": ["کد فنی ثبت‌شده در فهرست مرجع", "نقش قطعه در سیستم HF03-LG", "امکان جایگزینی مستقیم اسلایس", "مسیر پیشنهادی مهندسی در JPC"],
                 "tableRows": [
                     ("0820055051", "شیر کنترل جهت ماژولار سری HF03-LG", "خیر — پروفیل زیرشیری اختصاصی HF03-LG است", "استعلام کد مرجع یا بازطراحی ایستگاه با منیفولد 4V / Norgren V60-V61"),
                     ("0820055201", "شیر کنترل جهت ماژولار سری HF03-LG", "خیر — نیازمند تطابق با بلوک جزیره موجود", "بررسی پلاک با دستیار AI (ai.jpciran.com) و مشاوره فنی لاله‌زار"),
@@ -905,7 +905,7 @@ def render_guides_hub_page() -> str:
           مرکز جامع راهنماهای مهندسی و خرید پنوماتیک صنعتی | جلالی پنوماتیک (<span class="mono" dir="ltr" style="color: #F28C28;">JPC</span>)
         </h1>
         <p style="font-size: 0.94rem; color: #CBD5E1; max-width: 880px; line-height: 1.9; margin-bottom: 1.25rem;">
-          مجموعه‌ای از راهنماهای عملی، جداول محاسباتی و چک‌لیست‌های خرید کارخانه‌ای برای مهندسان طراح، واحدهای نگهداری و تعمیرات (PM) و مدیران تدارکات صنعتی. تمامی داده‌ها، استانداردها (<span class="mono" dir="ltr">ISO 15552 · ISO 8573-1 · ISO 1219</span>) و کدهای معادل بر پایه بانک ۵۰۰ کد فنی شرکت جلالی پنوماتیک در لاله‌زار جنوبی تهران راستی‌آزمایی شده‌اند.
+          مجموعه‌ای از راهنماهای عملی، جداول محاسباتی و چک‌لیست‌های خرید کارخانه‌ای برای مهندسان طراح، واحدهای نگهداری و تعمیرات (PM) و مدیران تدارکات صنعتی. داده‌ها، استانداردها (<span class="mono" dir="ltr">ISO 15552 · ISO 8573-1 · ISO 1219</span>) و گزینه‌های مرجع معادل‌یابی بر پایه بانک ۵۰۰ کد فنی شرکت جلالی پنوماتیک در لاله‌زار جنوبی تهران ساختاردهی شده‌اند؛ پیش از سفارش، مشخصات نهایی هر کد را با دیتاشیت سازنده تطبیق دهید.
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
           <a href="/products/" class="btn btn-amber btn-sm">بانک ۵۰۰ کد فنی کاتالوگ (/products/) ←</a>
@@ -925,7 +925,7 @@ def render_guides_hub_page() -> str:
           <ul style="margin: 0; padding-right: 1.15rem; color: #1E293B; font-size: 0.88rem; line-height: 1.9;">
             <li><strong>خرید و محاسبه جک استاندارد:</strong> از <a href="/guides/iso-15552-pneumatic-cylinder-guide/" style="color: #087F8C; font-weight: 800;">راهنمای ISO 15552 (Festo DSBC و JPC DNC)</a> و <a href="/series/festo-dsbc/" style="color: #087F8C; font-weight: 700;">جدول ۲۲۸ کد DSBC</a> استفاده کنید.</li>
             <li><strong>انتخاب شیر برقی ۵/۲ و ۵/۳:</strong> تفاوت سری‌های VUVG، VUVS، MFH، Norgren V60/V61 و JPC 4V را در <a href="/guides/solenoid-valve-selection-guide/" style="color: #087F8C; font-weight: 800;">راهنمای انتخاب شیر برقی</a> ببینید.</li>
-            <li><strong>معادل‌یابی بین‌برندی:</strong> جدول تاییدشده <a href="/guides/pneumatic-cross-reference-guide/" style="color: #087F8C; font-weight: 800;">Festo ↔ SMC ↔ Norgren ↔ Rexroth/AVENTICS ↔ Airtac ↔ JPC</a> را مطالعه کنید.</li>
+            <li><strong>معادل‌یابی بین‌برندی:</strong> جدول مرجع سری‌محور <a href="/guides/pneumatic-cross-reference-guide/" style="color: #087F8C; font-weight: 800;">Festo ↔ SMC ↔ Norgren ↔ Rexroth/AVENTICS ↔ Airtac ↔ JPC</a> را مطالعه کنید.</li>
             <li><strong>کاهش نشتی و آماده‌سازی هوا:</strong> <a href="/guides/pneumatic-tubing-fittings-guide/" style="color: #087F8C; font-weight: 800;">راهنمای شیلنگ PUN و اتصالات QS</a> و <a href="/guides/frl-air-preparation-guide/" style="color: #087F8C; font-weight: 800;">راهنمای واحد مراقبت FRL</a> را بررسی کنید.</li>
           </ul>
         </div>

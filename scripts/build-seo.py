@@ -30,6 +30,16 @@ ROBOTS_PATH = ROOT_DIR / "robots.txt"
 
 ASSET_VERSION = "20261228"
 
+# Explicit lastmod overrides for manually edited root HTML pages whose content
+# changed outside the template generator (preserves existing lastmod on all
+# untouched pages in sitemap.xml).
+SITEMAP_LASTMOD_OVERRIDES = {
+    "https://jpciran.com/pneumatic-cylinders.html": "2026-12-29",
+    "https://jpciran.com/solenoid-valves.html": "2026-12-29",
+    "https://jpciran.com/pneumatics-lalehzar-tehran.html": "2026-12-29",
+    "https://jpciran.com/what-is-pneumatics-jpc.html": "2026-12-29",
+}
+
 ALL_HTML_PAGES = [
     "index.html",
     "solenoid-valves.html",
@@ -1384,8 +1394,57 @@ def generate_multi_level_catalog_pages() -> dict:
     }
 
 
-def generate_sitemap_xml(out_path: Path, extra_urls: list = None) -> None:
+def read_existing_sitemap_lastmod(sitemap_path: Path) -> dict:
+    """Read existing <loc> -> <lastmod> mapping from sitemap.xml if present."""
+    if not sitemap_path.exists():
+        return {}
+    import xml.etree.ElementTree as ET
+    try:
+        root_el = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    mapping = {}
+    for url_el in root_el.findall(".//sm:url", ns) or root_el.findall(".//url"):
+        loc_el = url_el.find("sm:loc", ns)
+        if loc_el is None:
+            loc_el = url_el.find("loc")
+        lm_el = url_el.find("sm:lastmod", ns)
+        if lm_el is None:
+            lm_el = url_el.find("lastmod")
+        if loc_el is not None and loc_el.text and lm_el is not None and lm_el.text:
+            mapping[loc_el.text.strip()] = lm_el.text.strip()
+    return mapping
+
+
+def _snapshot_html_hashes() -> dict:
+    """Map canonical URL -> SHA-256 of whitespace-normalized HTML content on disk."""
+    import hashlib
+    hashes = {}
+    for p in ROOT_DIR.rglob("*.html"):
+        if ".git" in p.parts:
+            continue
+        rel = p.relative_to(ROOT_DIR).as_posix()
+        if rel == "index.html":
+            loc = "https://jpciran.com/"
+        elif rel.endswith("/index.html"):
+            loc = f"https://jpciran.com/{rel[:-len('index.html')]}"
+        else:
+            loc = f"https://jpciran.com/{rel}"
+        norm = " ".join(p.read_text(encoding="utf-8", errors="ignore").split()).encode("utf-8")
+        hashes[loc] = hashlib.sha256(norm).hexdigest()
+    return hashes
+
+
+def generate_sitemap_xml(
+    out_path: Path,
+    extra_urls: list = None,
+    existing_lastmods: dict = None,
+    changed_urls: set = None,
+) -> None:
     today = date.today().isoformat()
+    existing_lastmods = existing_lastmods or {}
+    changed_urls = changed_urls or set()
     urls = [
         ("https://jpciran.com/", "weekly", "1.0"),
         ("https://jpciran.com/solenoid-valves.html", "weekly", "0.9"),
@@ -1405,11 +1464,17 @@ def generate_sitemap_xml(out_path: Path, extra_urls: list = None) -> None:
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for loc, changefreq, priority in urls:
+        if loc in changed_urls:
+            lm = today
+        else:
+            lm = existing_lastmods.get(loc) or SITEMAP_LASTMOD_OVERRIDES.get(loc, today)
+            # ISO dates sort lexically; an override may only move lastmod forward.
+            lm = max(lm, SITEMAP_LASTMOD_OVERRIDES.get(loc, lm))
         xml_lines.extend(
             [
                 "  <url>",
                 f"    <loc>{loc}</loc>",
-                f"    <lastmod>{today}</lastmod>",
+                f"    <lastmod>{lm}</lastmod>",
                 f"    <changefreq>{changefreq}</changefreq>",
                 f"    <priority>{priority}</priority>",
                 "  </url>",
@@ -1477,6 +1542,9 @@ Sitemap: https://jpciran.com/sitemap.xml
 
 
 def main() -> None:
+    existing_lastmods = read_existing_sitemap_lastmod(SITEMAP_PATH)
+    before_hashes = _snapshot_html_hashes()
+
     products = parse_products_from_js(PRODUCTS_JS_PATH)
     published_products = [p for p in products if p.get("publicationStatus", "published") == "published"]
     draft_count = len(products) - len(published_products)
@@ -1514,8 +1582,19 @@ def main() -> None:
     generate_llms_full_txt(published_products, LLMS_FULL_PATH, total_urls=total_canonical_urls)
     print(f"[build-seo] Generated {LLMS_FULL_PATH.name} ({LLMS_FULL_PATH.stat().st_size} bytes)")
 
-    generate_sitemap_xml(SITEMAP_PATH, extra_urls=multi_res["sitemap_urls"])
-    print(f"[build-seo] Generated {SITEMAP_PATH.name} ({SITEMAP_PATH.stat().st_size} bytes, {9 + len(multi_res['sitemap_urls'])} URLs)")
+    after_hashes = _snapshot_html_hashes()
+    changed_urls = {
+        loc for loc, h in after_hashes.items()
+        if before_hashes.get(loc) != h
+    }
+
+    generate_sitemap_xml(
+        SITEMAP_PATH,
+        extra_urls=multi_res["sitemap_urls"],
+        existing_lastmods=existing_lastmods,
+        changed_urls=changed_urls,
+    )
+    print(f"[build-seo] Generated {SITEMAP_PATH.name} ({SITEMAP_PATH.stat().st_size} bytes, {9 + len(multi_res['sitemap_urls'])} URLs, {len(changed_urls)} newly modified)")
 
     generate_robots_txt(ROBOTS_PATH)
     print(f"[build-seo] Generated {ROBOTS_PATH.name} ({ROBOTS_PATH.stat().st_size} bytes)")

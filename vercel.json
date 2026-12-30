@@ -1,6 +1,58 @@
 {
   "cleanUrls": false,
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products/index.html",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/products/:slug/index.html",
+      "destination": "/products/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/brands/:slug/index.html",
+      "destination": "/brands/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/series/:slug/index.html",
+      "destination": "/series/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/product/:slug/index.html",
+      "destination": "/product/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/index.html",
+      "destination": "/compare/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/:slug/index.html",
+      "destination": "/compare/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/index.html",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug/index.html",
+      "destination": "/guides/:slug/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/favicon.ico",

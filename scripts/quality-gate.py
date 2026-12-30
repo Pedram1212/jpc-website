@@ -17,6 +17,7 @@ Zero-dependency Python 3 script (stdlib + Node.js subprocess) that validates:
   j) Canonical URL parity against data/canonical-baseline.json
   k) RFQ drawer markup and WhatsApp/email/form payload generation (Node harness)
   l) Optional Playwright E2E suite (--e2e)
+  m) Vercel /index.html permanent redirects, cleanUrls hygiene, & zero index.html internal links
 
 Exits 0 ONLY when 100% of checks pass; exits non-zero on ANY failure.
 """
@@ -1479,6 +1480,164 @@ def check_e2e_suite(report: GateReport):
     )
 
 
+# ---------------------------------------------------------------------------
+# (m) Vercel /index.html permanent redirects & internal link hygiene
+# ---------------------------------------------------------------------------
+_VERCEL_PARAM_RE = re.compile(r":([A-Za-z_][A-Za-z0-9_]*)")
+_INDEX_HTML_REF_RE = re.compile(r"(?:^|/|['\"(\s])index\.html(?:[?#]|['\")\s]|$)", re.IGNORECASE)
+
+
+def compile_vercel_path_pattern(pattern: str) -> re.Pattern:
+    """Compile Vercel path-to-regexp subset (:param and (.*)) into a regex."""
+    tokens = re.split(r"(:[A-Za-z_][A-Za-z0-9_]*|\(\.\*\))", pattern)
+    parts = ["^"]
+    for tok in tokens:
+        if not tok:
+            continue
+        if tok == "(.*)":
+            parts.append("(.*)")
+        elif tok.startswith(":"):
+            parts.append(f"(?P<{tok[1:]}>[^/]+)")
+        else:
+            parts.append(re.escape(tok))
+    parts.append("$")
+    return re.compile("".join(parts))
+
+
+def match_vercel_redirect(path: str, redirect_rules: list):
+    """Return (rule, resolved_destination) for the first matching Vercel redirect rule, or None."""
+    for rule in redirect_rules:
+        src = rule.get("source", "")
+        dest = rule.get("destination", "")
+        rx = compile_vercel_path_pattern(src)
+        m = rx.match(path)
+        if m:
+            gd = m.groupdict()
+            resolved = _VERCEL_PARAM_RE.sub(lambda pm: gd[pm.group(1)], dest)
+            return rule, resolved
+    return None
+
+
+def validate_vercel_redirects(vercel_config: dict, sitemap_urls: list) -> list:
+    """
+    Pure validator for vercel.json redirect configuration against sitemap URLs.
+    Returns list of error strings (empty list means pass).
+    """
+    errors = []
+    if vercel_config.get("cleanUrls") is not False:
+        errors.append(f"vercel.json: cleanUrls must be false, got {vercel_config.get('cleanUrls')!r}")
+
+    redirects = vercel_config.get("redirects")
+    if not isinstance(redirects, list) or len(redirects) == 0:
+        errors.append("vercel.json: missing non-empty 'redirects' array")
+        return errors
+
+    # No redirect rule may target a .html destination
+    for idx, rule in enumerate(redirects):
+        dest = str(rule.get("destination") or "")
+        if dest.endswith(".html"):
+            errors.append(f"vercel.json redirects[{idx}]: destination targets .html page ({dest!r})")
+
+    dir_paths = []
+    legacy_paths = []
+    all_canonical_paths = []
+    for full_url in sitemap_urls:
+        p = urlparse(full_url).path or "/"
+        all_canonical_paths.append(p)
+        if p.endswith("/"):
+            dir_paths.append(p)
+        else:
+            legacy_paths.append(p)
+
+    # 1. Every directory-style sitemap URL must have a permanent redirect from its /index.html form to clean path
+    for clean_path in dir_paths:
+        idx_path = "/index.html" if clean_path == "/" else f"{clean_path}index.html"
+        hit = match_vercel_redirect(idx_path, redirects)
+        if not hit:
+            errors.append(f"Missing redirect for {idx_path} -> {clean_path}")
+            continue
+        rule, resolved_dest = hit
+        is_perm = rule.get("permanent") is True or rule.get("statusCode") in (301, 308)
+        if not is_perm:
+            errors.append(f"Redirect for {idx_path} is not permanent (rule={rule!r})")
+        if resolved_dest != clean_path:
+            errors.append(f"Redirect for {idx_path} resolves to {resolved_dest!r}, expected {clean_path!r}")
+
+    # 2. No redirect may match any canonical URL (including legacy .html pages) as source
+    for canon_path in all_canonical_paths:
+        hit = match_vercel_redirect(canon_path, redirects)
+        if hit:
+            rule, resolved_dest = hit
+            errors.append(
+                f"Canonical URL {canon_path!r} is matched as redirect source by {rule.get('source')!r} -> {resolved_dest!r}"
+            )
+
+    # 3. No redirect may match legacy .html pages (explicit check even if not in canonical list)
+    for leg_path in legacy_paths:
+        hit = match_vercel_redirect(leg_path, redirects)
+        if hit:
+            rule, _ = hit
+            errors.append(f"Legacy page {leg_path!r} is matched by redirect rule {rule.get('source')!r}")
+
+    return errors
+
+
+def check_redirects_and_index_links(report: GateReport, pages: dict):
+    failures = []
+    vercel_path = ROOT_DIR / "vercel.json"
+    sitemap_path = ROOT_DIR / "sitemap.xml"
+
+    dir_count = 0
+    try:
+        vj = json.loads(vercel_path.read_text(encoding="utf-8"))
+        root = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = root.findall(".//sm:loc", ns) or root.findall(".//loc")
+        sitemap_urls = [el.text.strip() for el in locs if el.text and el.text.strip()]
+        dir_count = sum(1 for u in sitemap_urls if (urlparse(u).path or "/").endswith("/"))
+        failures.extend(validate_vercel_redirects(vj, sitemap_urls))
+    except Exception as exc:
+        failures.append(f"Failed validating vercel.json redirects: {exc}")
+
+    # Verify zero internal href/src pointing to index.html across HTML files
+    for data in pages.values():
+        rel = data["rel"]
+        for tag, attr, ref in data["inspector"].internal_refs:
+            if not ref or ref.startswith("#"):
+                continue
+            low = ref.lower()
+            if low.startswith(("mailto:", "tel:", "javascript:", "data:")):
+                continue
+            if low.startswith(("http://", "https://", "//")):
+                if not (ref.startswith(f"{SITE_ORIGIN}/") or ref == SITE_ORIGIN):
+                    continue
+            ref_path = urlparse(ref).path
+            if ref_path == "index.html" or ref_path.endswith("/index.html"):
+                failures.append(f"{rel}: internal {tag}[{attr}] points to index.html ({ref!r})")
+
+    # Verify zero references to index.html in JS files
+    for js_file in sorted((ROOT_DIR / "assets" / "js").glob("*.js")):
+        txt = js_file.read_text(encoding="utf-8", errors="ignore")
+        if _INDEX_HTML_REF_RE.search(txt):
+            failures.append(f"{js_file.relative_to(ROOT_DIR).as_posix()}: contains reference to index.html")
+
+    # Verify zero references to index.html in sitemap.xml, llms.txt, llms-full.txt
+    for fname in ("sitemap.xml", "llms.txt", "llms-full.txt"):
+        fpath = ROOT_DIR / fname
+        if fpath.exists():
+            txt = fpath.read_text(encoding="utf-8", errors="ignore")
+            if _INDEX_HTML_REF_RE.search(txt):
+                failures.append(f"{fname}: contains reference to index.html")
+
+    report.record(
+        "m",
+        "Vercel /index.html permanent redirects & internal link hygiene",
+        len(failures) == 0,
+        f"verified {dir_count} directory-style URLs have permanent /index.html -> clean redirects, cleanUrls=false, 0 index.html links",
+        failures,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="JPC Iran Automated Quality Gate Suite")
     parser.add_argument("--e2e", action="store_true", help="Also run the Playwright E2E suite (scripts/run-e2e.sh)")
@@ -1499,6 +1658,7 @@ def main() -> int:
     check_faq_relevance_and_punctuation(report, pages)
     check_canonical_baseline(report, pages)
     check_rfq_static_wiring(report, pages)
+    check_redirects_and_index_links(report, pages)
     if args.e2e:
         check_e2e_suite(report)
 

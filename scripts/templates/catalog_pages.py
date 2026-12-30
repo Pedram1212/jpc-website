@@ -14,6 +14,7 @@ from .common import (
     get_schematic_svg,
     render_full_html_page,
 )
+from .commercial_content import get_commercial_section
 from .product_page import get_product_slug
 
 # ---------------------------------------------------------------------------
@@ -100,11 +101,11 @@ CATEGORY_PAGES_SPEC = [
         "uiCategory": "frl-accessories",
         "h1Fa": "شیرهای کنترل جریان، فلوکنترل سرسیلندری و بین‌راهی پنوماتیک",
         "titleSeo": "شیر کنترل جریان و فلوکنترل پنوماتیک (سرسیلندری SL و بین‌راهی HVFF/ASC) | JPC",
-        "metaDesc": "راهنمای انتخاب و استعلام قیمت شیر کنترل سرعت و جریان پنوماتیک (فلوکنترل سرسیلندری، بین‌راهی سری ASC و HVFF برند JPC و اتصالات کنترل مسیر فستو) در لاله‌زار تهران.",
-        "introFa": "کنترل دقیق سرعت حرکت پیستون جک‌های پنوماتیک و جلوگیری از کوبش در انتهای کورس، توسط شیرهای کنترل جریان یک‌طرفه (One-way Flow Control Valves) انجام می‌شود. مجموعه فلوکنترل‌های سرسیلندری (Meter-out)، شیرهای کنترل سرعت بین‌راهی شیلنگی (HVFF) و فلوکنترل‌های تابلویی سری ASC برند JPC به همراه اتصالات زانویی و پنلی مرتبط در این صفحه قابل بررسی و استعلام هستند.",
+        "metaDesc": "راهنمای انتخاب و استعلام قیمت شیر کنترل سرعت و جریان پنوماتیک (سری ASC و HVFF برند JPC و اتصالات زانویی و پنلی مرتبط فستو QSLV/QSL-H/QSSF) در لاله‌زار تهران.",
+        "introFa": "کنترل دقیق سرعت حرکت پیستون جک‌های پنوماتیک و جلوگیری از کوبش در انتهای کورس، توسط شیرهای کنترل جریان یک‌طرفه (One-way Flow Control Valves) انجام می‌شود. در کاتالوگ آنلاین فعلی، کیت اتصالات و کنترل جریان JPC (مدل JPC-HVFF-ASC-SET) در این بخش آمده است. سری‌های فستو QSLV، QSL-H و QSSF که در کنار آن فهرست شده‌اند اتصال فشاری هستند، نه شیر کنترل جریان.",
         "matchCategoryIds": ["pneumatic-kits"],
         "matchFamilies": ["jpc-hvff", "festo-qslv", "festo-qsl-h", "festo-qssf"],
-        "subcategoriesFa": ["فلوکنترل سرسیلندری (SL / GRLA)", "فلوکنترل بین‌راهی شیلنگی (HVFF)", "شیر کنترل جریان خطی (ASC)", "اتصالات زانویی گردان سرسیلندری (QSLV)"],
+        "subcategoriesFa": ["کیت کنترل جریان و اتصالات بین‌راهی (JPC-HVFF-ASC-SET)", "زانویی رزوه‌ای (Festo QSLV)", "زانویی شیلنگ (Festo QSL-H)", "رابط پنلی رزوه‌دار (Festo QSSF)"],
         "faqs": [
             ("چرا در جک‌های پنوماتیک دوکاره از روش کنترل خروجی (Meter-Out) استفاده می‌شود؟", "در روش Meter-Out، هوای در حال تخلیه از جلوی پیستون محدود می‌شود؛ این کار یک پشت‌بند هوایی ایجاد کرده و حرکت پیستون را حتی در برابر تغییرات ناگهانی بار کاملاً یکنواخت و بدون پرش (Stick-Slip) نگه می‌دارد."),
             ("آیا امکان سفارش جداگانه فلوکنترل‌های سری SL و ASC از مجموعه JPC وجود دارد؟", "بله؛ کد JPC-HVFF-ASC-SET نماینده خانواده اتصالات و کنترل جریان JPC است و هر یک از سایزها (M5 تا G1/2 و شیلنگ ۴ تا ۱۲ میلی‌متر) به‌صورت مجزا در سبد استعلام قابل سفارش هستند."),
@@ -115,7 +116,7 @@ CATEGORY_PAGES_SPEC = [
         "uiCategory": "frl-accessories",
         "h1Fa": "رگلاتورهای فشار، فیلتر رگلاتور و واحدهای تثبیت فشار پنوماتیک",
         "titleSeo": "رگلاتور فشار هوا و فیلتر رگلاتور پنوماتیک (JPC و Norgren Excelon) | استعلام قیمت",
-        "metaDesc": "بررسی مشخصات و استعلام قیمت رگلاتور فشار و فیلتر رگلاتور پنوماتیک برند JPC (سری AR / AW / AC4010) و واحدهای Excelon نورگرن (BL72، BL73، BL74) با گیج فشار.",
+        "metaDesc": "بررسی مشخصات و استعلام قیمت رگلاتور فشار و فیلتر رگلاتور در واحدهای مراقبت ترکیبی JPC (سری AC4010) و Norgren Excelon (BL72، BL73، BL74) در سایزهای G1/4 تا G1/2.",
         "introFa": "تثبیت فشار کاری مدار پنوماتیک در مقدار بهینه (معمولاً ۶ بار) علاوه بر جلوگیری از آسیب به قطعات و پکینگ‌ها، مصرف انرژی کمپرسور را به شکل چشمگیری کاهش می‌دهد. در این بخش، واحدهای فیلتر رگلاتور و مجموعه‌های تنظیم فشار JPC و سری‌های صنعتی Norgren Excelon در سایزهای G1/4، G3/8 و G1/2 همراه با راهنمای انتخاب ارائه شده‌اند.",
         "matchCategoryIds": ["air-preparation-frl"],
         "matchFamilies": ["jpc-ac4010", "norgren-bl72", "norgren-bl73", "norgren-bl74"],
@@ -623,7 +624,7 @@ def render_category_directory_page(cat_spec: dict, all_products: list, families:
         </div>
       </div>
     </section>
-
+{get_commercial_section(f"/products/{slug}/")}
     <section class="section" style="padding: 1rem 0 2.25rem;">
       <div class="container">
         <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.25rem, 3vw, 1.85rem);">
@@ -1289,7 +1290,7 @@ def render_series_page(family: dict, all_products: list) -> str:
         </div>
       </div>
     </section>
-{dsbc_guide_section_html}
+{dsbc_guide_section_html}{get_commercial_section(f"/series/{fam_id}/")}
     <section class="section" style="padding: 2rem 0 1.25rem;">
       <div class="container">
         <div style="background: #FFFFFF; border: 1px solid #E1E7EE; border-radius: 14px; padding: clamp(1.15rem, 3vw, 1.75rem);">
