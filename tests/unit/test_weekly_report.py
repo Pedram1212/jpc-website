@@ -372,5 +372,57 @@ class TestWeeklyReportEqualLengthRule(unittest.TestCase):
         )
 
 
+class TestWeeklyReportMissingDaysNote(unittest.TestCase):
+    _run_cli = TestWeeklyReportWindows._run_cli
+
+    def _base(self):
+        base = _baseline_d28_and_m3()
+        base["d28:date"]["rows"] = _daily_rows("2026-12-02", 28, 0, 5)
+        return base
+
+    def _current(self):
+        current = _bundle("2026-12-03", 28, 8, 134)
+        current["note"] = "28-day window 2026-12-03..2026-12-30, dataState=all"
+        return current
+
+    def _report(self, base, current):
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            return out.read_text(encoding="utf-8")
+
+    def test_note_present_when_latest_days_missing(self):
+        current = self._current()
+        current["date"]["rows"] = current["date"]["rows"][:27]
+        self.assertIn("- Current: rows present 27/28 days; latest 1 days missing (GSC data lag)", self._report(self._base(), current))
+        current["date"]["rows"] = current["date"]["rows"][:25]
+        text = self._report(self._base(), current)
+        self.assertIn("- Full window: rows present 25/28 days; latest 3 days missing (GSC data lag)", text)
+        self.assertNotIn("- Baseline: rows present", text)
+
+    def test_note_absent_when_window_complete(self):
+        text = self._report(self._base(), self._current())
+        self.assertNotIn("rows present", text)
+
+    def test_note_lists_dates_when_internal_days_missing(self):
+        current = self._current()
+        current["date"]["rows"] = [r for r in current["date"]["rows"] if r["keys"][0] not in ("2026-12-05", "2026-12-10")]
+        text = self._report(self._base(), current)
+        self.assertIn("- Current: rows present 26/28 days; missing dates: 2026-12-05, 2026-12-10", text)
+        self.assertNotIn("GSC data lag)", text)
+
+    def test_note_lists_dates_for_mixed_internal_and_latest_gaps(self):
+        current = self._current()
+        current["date"]["rows"] = [r for r in current["date"]["rows"][:27] if r["keys"][0] != "2026-12-05"]
+        text = self._report(self._base(), current)
+        self.assertIn("- Current: rows present 26/28 days; missing dates: 2026-12-05, 2026-12-30", text)
+
+    def test_cumulative_section_shows_missing_days(self):
+        base = self._base()
+        base["m3:date"]["rows"] = [r for r in base["m3:date"]["rows"] if r["keys"][0] != "2026-11-20"]
+        text = self._report(base, self._current())
+        self.assertIn("rows present 44/45 days; missing dates: 2026-11-20", text[text.index("## Cumulative"):])
+
+
 if __name__ == "__main__":
     unittest.main()

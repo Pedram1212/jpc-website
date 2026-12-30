@@ -478,6 +478,28 @@ def parse_leads_csv(csv_path: Path) -> dict:
     }
 
 
+def missing_days_note(start, end, dates, nominal_days=None):
+    """Describe daily rows missing from a window, or return None when every day is present."""
+    if not start or not end:
+        return None
+    try:
+        first = dt.date.fromisoformat(str(start))
+        last = dt.date.fromisoformat(str(end))
+    except ValueError:
+        return None
+    if nominal_days:
+        last = max(last, first + dt.timedelta(days=int(nominal_days) - 1))
+    expected = [(first + dt.timedelta(days=i)).isoformat() for i in range((last - first).days + 1)]
+    present = set(dates)
+    missing = [d for d in expected if d not in present]
+    if not missing:
+        return None
+    prefix = "rows present " + str(len(expected) - len(missing)) + "/" + str(len(expected)) + " days; "
+    if missing == expected[-len(missing):]:
+        return prefix + "latest " + str(len(missing)) + " days missing (GSC data lag)"
+    return prefix + "missing dates: " + ", ".join(missing)
+
+
 def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None, gsc_window_key=None) -> dict:
     """Compute all structured metrics for a single reporting period (baseline or current)."""
     gsc = parse_gsc_export(gsc_raw, gsc_window_key) if gsc_raw is not None else None
@@ -553,6 +575,9 @@ def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None, gsc_window_
                 d28["span_days"] = len(date_rows)
         else:
             d28["span_days"] = 0
+        d28["coverage_note"] = missing_days_note(
+            d28["start"], d28["end"], [str(r["keys"][0]) for r in date_rows], gsc.get("window_nominal_days")
+        )
         d28["window_key"] = gsc.get("window_key")
         d28["window_label"] = gsc.get("window_label")
         d28["nominal_days"] = gsc.get("window_nominal_days")
@@ -758,6 +783,14 @@ def render_cumulative_section(lines: list, baseline_data: dict, current_data: di
             + _fmt_pos(blk["position"]) + " |"
         )
     lines.append("")
+    notes = []
+    for side, when, w in rows:
+        blk = w["traffic"]["d28"]
+        if blk.get("coverage_note"):
+            notes.append("- " + side + " (" + str(when) + "), key " + chr(96) + str(blk.get("window_label")) + chr(96)
+                         + ": " + blk["coverage_note"])
+    if notes:
+        lines.extend(notes + [""])
 
 
 def _render_period_sections(lines: list, data: dict) -> None:
@@ -826,6 +859,8 @@ def _render_period_sections(lines: list, data: dict) -> None:
                 f"{_fmt_pct(blk['ctr'])} | {_fmt_pos(blk['position'])} |"
             )
         lines.append("")
+        if tr["d28"].get("coverage_note"):
+            lines.extend(["- Full window: " + tr["d28"]["coverage_note"], ""])
 
         lines.append("#### Weekly trend (weeks starting Monday, PT)")
         lines.append("")
@@ -1010,6 +1045,13 @@ def render_markdown_report(
                 "",
             ]
         )
+        coverage = []
+        for side, period in (("Baseline", baseline_data), ("Current", current_data)):
+            period_tr = period.get("traffic")
+            if period_tr and period_tr["d28"].get("coverage_note"):
+                coverage.append("- " + side + ": " + period_tr["d28"]["coverage_note"])
+        if coverage:
+            lines.extend(coverage + [""])
         b_tr0 = baseline_data["traffic"]
         c_tr0 = current_data["traffic"]
         if b_tr0 and c_tr0:
