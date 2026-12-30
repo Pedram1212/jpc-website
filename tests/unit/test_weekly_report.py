@@ -125,7 +125,13 @@ class TestWeeklyReport(unittest.TestCase):
             "property": "sc-domain:jpciran.com",
             "collectedAt": "2027-01-05",
             "total": {"rows": [{"clicks": 12, "impressions": 260, "ctr": 12 / 260, "position": 9.5}]},
-            "date": {"rows": [{"keys": ["2027-01-05"], "clicks": 3, "impressions": 30, "ctr": 0.1, "position": 8.0}]},
+            # Same date window as the synthetic baseline (2026-12-01..2026-12-14): comparisons must be like-for-like.
+            "date": {
+                "rows": [
+                    {"keys": [f"2026-12-{d:02d}"], "clicks": 1, "impressions": 20, "ctr": 0.05, "position": 8.0}
+                    for d in range(1, 15)
+                ]
+            },
             "query": {"rows": []},  # Gracefully handle missing/empty query rows
             "page": {"rows": [{"keys": ["https://jpciran.com/products/pneumatic-cylinders/"], "clicks": 5, "impressions": 60, "ctr": 5 / 60, "position": 15.0}]},
         }
@@ -156,6 +162,154 @@ class TestWeeklyReport(unittest.TestCase):
             self.assertIn("`whatsapp`: 1", md)
             self.assertIn("`quoted`: 1", md)
 
+
+import subprocess
+import sys
+
+
+def _daily_rows(start: str, n: int, clicks: int, impr: int):
+    d0 = __import__("datetime").date.fromisoformat(start)
+    out = []
+    for i in range(n):
+        ds = (d0 + __import__("datetime").timedelta(days=i)).isoformat()
+        out.append({"keys": [ds], "clicks": clicks, "impressions": impr, "ctr": clicks / impr, "position": 10.0})
+    return out
+
+
+def _baseline_d28_and_m3():
+    """Baseline raw export holding both a 28-day window (d28) and a since-15-Nov window (m3)."""
+    base = _synthetic_baseline_gsc()  # d28:* -> 2026-12-01..2026-12-14
+    base.update(
+        {
+            "m3:total": {"rows": [{"clicks": 17, "impressions": 238, "ctr": 17 / 238, "position": 15.9}]},
+            "m3:date": {"rows": _daily_rows("2026-11-15", 45, 0, 5), "metadata": {"firstIncompleteDate": "2026-12-28"}},
+            "m3:query": {"rows": [{"keys": ["جک پنوماتیک"], "clicks": 0, "impressions": 22, "ctr": 0, "position": 26.7}]},
+            "m3:page": {
+                "rows": [
+                    {"keys": ["https://jpciran.com/products/pneumatic-cylinders/"], "clicks": 0, "impressions": 22, "ctr": 0, "position": 56.0}
+                ]
+            },
+        }
+    )
+    return base
+
+
+def _bundle(start: str, n: int, clicks: int, impr: int):
+    return {
+        "property": "sc-domain:jpciran.com",
+        "collectedAt": "2026-12-30",
+        "total": {"rows": [{"clicks": clicks, "impressions": impr, "ctr": clicks / impr, "position": 15.9}]},
+        "date": {"rows": _daily_rows(start, n, 0, 5)},
+        "query": {"rows": [{"keys": ["جک پنوماتیک"], "clicks": 0, "impressions": 22, "ctr": 0, "position": 26.7}]},
+        "page": {
+            "rows": [
+                {"keys": ["https://jpciran.com/products/pneumatic-cylinders/"], "clicks": 0, "impressions": 22, "ctr": 0, "position": 56.0}
+            ]
+        },
+    }
+
+
+class TestWeeklyReportWindows(unittest.TestCase):
+    def _run_cli(self, baseline_gsc, current_gsc, td):
+        td = Path(td)
+        b = td / "baseline.json"
+        c = td / "current.json"
+        insp = td / "insp.json"
+        out = td / "report.md"
+        b.write_text(json.dumps(baseline_gsc, ensure_ascii=False), encoding="utf-8")
+        c.write_text(json.dumps(current_gsc, ensure_ascii=False), encoding="utf-8")
+        insp.write_text(json.dumps(_synthetic_inspection_raw(), ensure_ascii=False), encoding="utf-8")
+        proc = subprocess.run(
+            [
+                sys.executable, str(WEEKLY_REPORT_PATH),
+                "--baseline-gsc", str(b), "--baseline-inspection", str(insp), "--baseline-date", "2026-12-29",
+                "--current-gsc", str(c), "--current-inspection", str(insp), "--current-date", "2026-12-30",
+                "--out", str(out),
+            ],
+            capture_output=True, text=True,
+        )
+        return proc, out
+
+    def test_list_windows_finds_d28_and_m3(self):
+        wins = {w["label"]: w for w in wr.list_gsc_windows(_baseline_d28_and_m3())}
+        self.assertEqual(set(wins), {"d28", "m3"})
+        self.assertEqual((wins["d28"]["start"], wins["d28"]["end"]), ("2026-12-01", "2026-12-14"))
+        self.assertEqual((wins["m3"]["start"], wins["m3"]["end"], wins["m3"]["span_days"]), ("2026-11-15", "2026-12-29", 45))
+
+    def test_baseline_with_d28_and_m3_uses_matching_m3_window(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-11-15", 45, 17, 240)  # since-15-Nov bundle, unprefixed keys
+        base_win, cur_win = wr.match_baseline_window(base, current)
+        self.assertEqual(base_win["key"], "m3")
+        base_data = wr.analyze_period(base, _synthetic_inspection_raw(), gsc_window_key=base_win["key"])
+        cur_data = wr.analyze_period(current, _synthetic_inspection_raw())
+        self.assertEqual(base_data["traffic"]["d28"]["impressions"], 238)
+        self.assertEqual(base_data["traffic"]["d28"]["clicks"], 17)
+        md = wr.render_markdown_report(base_data, "2026-12-29", cur_data, "2026-12-30")
+        self.assertIn("| Impressions (2026-11-15 → 2026-12-29, 45 days) | 238 | 240 | +2 |", md)
+        self.assertIn("| Clicks (2026-11-15 → 2026-12-29, 45 days) | 17 | 17 | +0 |", md)
+        self.assertNotIn("+104", md)
+        # Commercial pages come from the m3 page block, not d28.
+        self.assertIn("| " + chr(96) + "/products/pneumatic-cylinders/" + chr(96) + " | 22 | 22 | +0 |", md)
+
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn("baseline key 'm3'", proc.stdout)
+            text = out.read_text(encoding="utf-8")
+            self.assertIn("| Impressions (2026-11-15 → 2026-12-29, 45 days) | 238 | 240 | +2 |", text)
+
+    def test_baseline_with_d28_and_m3_uses_matching_d28_window(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-12-01", 14, 21, 210)
+        base_win, _ = wr.match_baseline_window(base, current)
+        self.assertEqual(base_win["key"], "d28")
+
+    def test_mismatched_windows_raise_and_cli_fails_loudly(self):
+        base = _baseline_d28_and_m3()
+        # Rolling 28-day window shifted by one day: 2026-12-02..2026-12-15 matches neither baseline window.
+        current = _bundle("2026-12-02", 14, 8, 134)
+        with self.assertRaises(wr.WindowMismatchError) as ctx:
+            wr.match_baseline_window(base, current)
+        msg = str(ctx.exception)
+        self.assertIn("No baseline GSC window matches the current window 2026-12-02 → 2026-12-15", msg)
+        self.assertIn("d28: 2026-12-01 → 2026-12-14", msg)
+        self.assertIn("m3: 2026-11-15 → 2026-12-29", msg)
+
+        # Rendering a comparison of mismatched windows directly is refused too.
+        base_data = wr.analyze_period(base, _synthetic_inspection_raw())
+        cur_data = wr.analyze_period(current, _synthetic_inspection_raw())
+        with self.assertRaises(wr.WindowMismatchError):
+            wr.render_markdown_report(base_data, "2026-12-29", cur_data, "2026-12-30")
+
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("[weekly-report] ERROR: No baseline GSC window matches", proc.stderr)
+            self.assertFalse(out.exists(), "no report must be written for mismatched windows")
+
+    def test_window_labels_reflect_actual_dates(self):
+        base = _baseline_d28_and_m3()
+        m3_data = wr.analyze_period(base, _synthetic_inspection_raw(), gsc_window_key="m3")
+        self.assertEqual(wr.format_window_label(m3_data["traffic"]), "2026-11-15 → 2026-12-29, 45 days")
+        md = wr.render_markdown_report(m3_data, "2026-12-29")
+        self.assertIn("| Full window (2026-11-15 → 2026-12-29, 45 days) [key " + chr(96) + "m3" + chr(96) + "] | 2026-11-15 → 2026-12-29 | 45 |", md)
+        self.assertIn("### Non-branded vs branded queries (2026-11-15 → 2026-12-29, 45 days)", md)
+        self.assertIn("| **Total (2026-11-15 → 2026-12-29, 45 days)** |", md)
+        self.assertIn("### Six priority commercial landing pages (2026-11-15 → 2026-12-29, 45 days,", md)
+        self.assertNotIn("(28 days)", md)
+        self.assertNotIn("| 28 days |", md)
+
+        d28_data = wr.analyze_period(_synthetic_baseline_gsc(), _synthetic_inspection_raw())
+        md28 = wr.render_markdown_report(d28_data, "2026-12-29")
+        self.assertIn("### Non-branded vs branded queries (2026-12-01 → 2026-12-14, 14 days)", md28)
+        self.assertNotIn("28 days", md28)
+
+    def test_baseline_only_m3_without_d28_is_read(self):
+        base = {k: v for k, v in _baseline_d28_and_m3().items() if k.startswith("m3:")}
+        data = wr.analyze_period(base, _synthetic_inspection_raw())
+        self.assertEqual(data["traffic"]["d28"]["impressions"], 238)
+        self.assertEqual(data["traffic"]["d28"]["window_key"], "m3")
 
 if __name__ == "__main__":
     unittest.main()

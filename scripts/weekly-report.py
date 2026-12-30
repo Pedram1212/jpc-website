@@ -106,26 +106,188 @@ def is_branded_query(query: str) -> bool:
     return any(term in q for term in BRANDED_TERMS)
 
 
-def parse_gsc_export(raw: dict) -> dict:
+GSC_WINDOW_PARTS = ("total", "query", "page", "date")
+
+
+class WindowMismatchError(ValueError):
+    """Raised when baseline and current GSC exports do not cover the same date window."""
+
+
+def _window_span(date_block) -> tuple:
+    """Return (start, end, inclusive_calendar_days, rows_with_data) from a GSC date-dimension block."""
+    rows = date_block.get("rows") if isinstance(date_block, dict) else None
+    dates = sorted(str(r["keys"][0]) for r in (rows or []) if isinstance(r, dict) and r.get("keys"))
+    if not dates:
+        return None, None, 0, 0
+    start, end = dates[0], dates[-1]
+    try:
+        span = (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+    except ValueError:
+        span = len(dates)
+    return start, end, span, len(dates)
+
+
+def list_gsc_windows(raw: dict) -> list:
     """
-    Normalize either baseline raw format ("d28:total", "d28:query", "d28:page", "d28:date")
-    or clean bundle format ({"total": ..., "query": ..., "page": ..., "date": ...} or nested "d28").
+    Find every Search Analytics window stored in a GSC export.
+
+    Recognised layouts:
+      - prefixed raw export: "d28:total", "m3:query", ... (window key = prefix)
+      - nested bundle: {"d28": {"total": ...}, "m3": {...}} (window key = outer key)
+      - clean bundle: {"total": ..., "query": ..., "page": ..., "date": ...} (window key = None)
+    Each window dict has: key, label, total, query, page, date, start, end, span_days, date_row_count.
     """
     if not isinstance(raw, dict):
         raise ValueError("GSC export JSON must be a JSON object")
 
-    def _pick(name: str):
-        for key in (f"d28:{name}", name):
-            if key in raw and isinstance(raw[key], dict):
-                return raw[key]
-        if isinstance(raw.get("d28"), dict) and isinstance(raw["d28"].get(name), dict):
-            return raw["d28"][name]
-        return {}
+    windows = []
+    seen = set()
 
-    total_block = _pick("total")
-    query_block = _pick("query")
-    page_block = _pick("page")
-    date_block = _pick("date")
+    def _add(key, blocks):
+        if key in seen:
+            return
+        seen.add(key)
+        start, end, span, n = _window_span(blocks.get("date"))
+        windows.append(
+            {
+                "key": key,
+                "label": key if key is not None else "unprefixed",
+                "total": blocks.get("total") if isinstance(blocks.get("total"), dict) else {},
+                "query": blocks.get("query") if isinstance(blocks.get("query"), dict) else {},
+                "page": blocks.get("page") if isinstance(blocks.get("page"), dict) else {},
+                "date": blocks.get("date") if isinstance(blocks.get("date"), dict) else {},
+                "start": start,
+                "end": end,
+                "span_days": span,
+                "date_row_count": n,
+            }
+        )
+
+    # Prefixed raw export ("<prefix>:<part>")
+    prefixes = []
+    for k, v in raw.items():
+        if isinstance(k, str) and ":" in k and isinstance(v, dict):
+            prefix, _, part = k.partition(":")
+            if part in GSC_WINDOW_PARTS and prefix and prefix not in prefixes:
+                prefixes.append(prefix)
+    for prefix in prefixes:
+        _add(prefix, {part: raw.get(prefix + ":" + part) for part in GSC_WINDOW_PARTS})
+
+    # Clean unprefixed bundle
+    if any(isinstance(raw.get(part), dict) for part in GSC_WINDOW_PARTS):
+        _add(None, {part: raw.get(part) for part in GSC_WINDOW_PARTS})
+
+    # Nested bundle ({"m3": {"total": {...}}})
+    for k, v in raw.items():
+        if (
+            isinstance(k, str)
+            and ":" not in k
+            and k not in GSC_WINDOW_PARTS
+            and isinstance(v, dict)
+            and any(isinstance(v.get(part), dict) for part in GSC_WINDOW_PARTS)
+        ):
+            _add(k, {part: v.get(part) for part in GSC_WINDOW_PARTS})
+
+    return windows
+
+
+def describe_gsc_windows(windows: list) -> str:
+    if not windows:
+        return "none"
+    parts = []
+    for w in windows:
+        span = (w["start"] + " → " + w["end"] + " (" + str(w["span_days"]) + " days)") if w["start"] else "no date rows"
+        parts.append(w["label"] + ": " + span)
+    return "; ".join(parts)
+
+
+def select_gsc_window(raw: dict, window_key=None, prefer_key: str = "d28"):
+    """Pick one window from an export. Explicit window_key wins; otherwise prefer 'd28', else the first."""
+    windows = list_gsc_windows(raw)
+    if not windows:
+        return None
+    if window_key is not None:
+        for w in windows:
+            if w["key"] == window_key:
+                return w
+        raise WindowMismatchError(
+            "GSC window '" + str(window_key) + "' not found in export. Available windows: " + describe_gsc_windows(windows)
+        )
+    for w in windows:
+        if w["key"] == prefer_key:
+            return w
+    return windows[0]
+
+
+def match_baseline_window(baseline_raw: dict, current_raw: dict) -> tuple:
+    """
+    Choose the baseline window that covers exactly the same dates as the current window.
+
+    Returns (baseline_window, current_window). Raises WindowMismatchError when the current
+    export is ambiguous or no baseline window has the same start and end dates, so that
+    mismatched windows are never compared silently.
+    """
+    cur_windows = list_gsc_windows(current_raw)
+    base_windows = list_gsc_windows(baseline_raw)
+    if not cur_windows:
+        raise WindowMismatchError(
+            "Current GSC export contains no recognisable Search Analytics window "
+            "(expected 'total'/'query'/'page'/'date' blocks, optionally prefixed like 'd28:' or 'm3:')."
+        )
+    if len(cur_windows) > 1:
+        raise WindowMismatchError(
+            "Current GSC export contains more than one window ("
+            + describe_gsc_windows(cur_windows)
+            + "); pass a single-window bundle so the comparison window is unambiguous."
+        )
+    cur = cur_windows[0]
+    if not cur["start"] or not cur["end"]:
+        raise WindowMismatchError(
+            "Current GSC window (" + cur["label"] + ") has no date-dimension rows, so its date range cannot be verified "
+            "against the baseline. Include the 'date' dimension export."
+        )
+    if not base_windows:
+        raise WindowMismatchError("Baseline GSC export contains no recognisable Search Analytics window.")
+
+    dated = [w for w in base_windows if w["start"] and w["end"]]
+    matches = [w for w in dated if w["start"] == cur["start"] and w["end"] == cur["end"]]
+    cur_desc = cur["start"] + " → " + cur["end"]
+    if not matches:
+        raise WindowMismatchError(
+            "No baseline GSC window matches the current window " + cur_desc + " (" + str(cur["span_days"])
+            + " days, current key '" + cur["label"] + "'). Baseline windows: " + describe_gsc_windows(base_windows)
+            + ". Refusing to compare different date windows; collect a baseline/current pair with identical start and end dates."
+        )
+    if len(matches) > 1:
+        same_key = [w for w in matches if w["key"] == cur["key"]]
+        if len(same_key) == 1:
+            return same_key[0], cur
+        raise WindowMismatchError(
+            "Several baseline windows cover " + cur_desc + " (" + describe_gsc_windows(matches)
+            + "); cannot choose one unambiguously."
+        )
+    return matches[0], cur
+
+
+def parse_gsc_export(raw: dict, window_key=None) -> dict:
+    """
+    Normalize either baseline raw format ("d28:total", "m3:total", ...) or clean bundle format
+    ({"total": ..., "query": ..., "page": ..., "date": ...} or nested "d28"/"m3").
+
+    When window_key is given, that window is used. Otherwise, when an export holds several
+    windows, "d28" is preferred (legacy single-period behaviour); comparisons instead select
+    the baseline window via match_baseline_window().
+    """
+    if not isinstance(raw, dict):
+        raise ValueError("GSC export JSON must be a JSON object")
+
+    win = select_gsc_window(raw, window_key)
+    if win is None:
+        total_block = query_block = page_block = date_block = {}
+        win_label, win_key = None, None
+    else:
+        total_block, query_block, page_block, date_block = win["total"], win["query"], win["page"], win["date"]
+        win_label, win_key = win["label"], win["key"]
 
     first_incomplete = None
     for blk in (date_block, total_block, page_block, query_block):
@@ -137,6 +299,8 @@ def parse_gsc_export(raw: dict) -> dict:
         first_incomplete = str(raw["firstIncompleteDate"])
 
     return {
+        "window_key": win_key,
+        "window_label": win_label,
         "total_rows": list(total_block.get("rows") or []),
         "query_rows": list(query_block.get("rows") or []),
         "page_rows": list(page_block.get("rows") or []),
@@ -229,9 +393,9 @@ def parse_leads_csv(csv_path: Path) -> dict:
     }
 
 
-def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None) -> dict:
+def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None, gsc_window_key=None) -> dict:
     """Compute all structured metrics for a single reporting period (baseline or current)."""
-    gsc = parse_gsc_export(gsc_raw) if gsc_raw is not None else None
+    gsc = parse_gsc_export(gsc_raw, gsc_window_key) if gsc_raw is not None else None
     insp = parse_inspection_export(insp_raw) if insp_raw is not None else None
     leads = parse_leads_csv(leads_path)
 
@@ -295,6 +459,17 @@ def analyze_period(gsc_raw: dict, insp_raw, leads_path: Path = None) -> dict:
         d28["start"] = date_rows[0]["keys"][0] if date_rows else None
         d28["end"] = date_rows[-1]["keys"][0] if date_rows else None
         d28["days"] = len(date_rows)
+        if d28["start"] and d28["end"]:
+            try:
+                d28["span_days"] = (
+                    dt.date.fromisoformat(str(d28["end"])) - dt.date.fromisoformat(str(d28["start"]))
+                ).days + 1
+            except ValueError:
+                d28["span_days"] = len(date_rows)
+        else:
+            d28["span_days"] = 0
+        d28["window_key"] = gsc.get("window_key")
+        d28["window_label"] = gsc.get("window_label")
 
         # Weekly trend grouped by Monday PT date
         weeks_map = defaultdict(list)
@@ -401,6 +576,33 @@ def _fmt_pos(val) -> str:
     return f"{val:.1f}" if val is not None else "—"
 
 
+def format_window_label(traffic) -> str:
+    """Human label for a period's main GSC window, derived from its actual dates."""
+    if not traffic:
+        return "GSC window"
+    blk = traffic["d28"]
+    if blk.get("start") and blk.get("end"):
+        n = blk.get("span_days") or blk.get("days") or 0
+        return str(blk["start"]) + " → " + str(blk["end"]) + ", " + str(n) + (" day" if n == 1 else " days")
+    return "GSC window (dates unavailable)"
+
+
+def check_comparable_windows(baseline_data: dict, current_data: dict) -> None:
+    """Raise WindowMismatchError unless both periods' main GSC windows cover the same dates."""
+    b_tr = baseline_data.get("traffic")
+    c_tr = current_data.get("traffic")
+    if not b_tr or not c_tr:
+        return
+    b = (b_tr["d28"].get("start"), b_tr["d28"].get("end"))
+    c = (c_tr["d28"].get("start"), c_tr["d28"].get("end"))
+    if None in b or None in c or b != c:
+        raise WindowMismatchError(
+            "Baseline GSC window (" + format_window_label(b_tr) + ", key '" + str(b_tr["d28"].get("window_label"))
+            + "') does not match current GSC window (" + format_window_label(c_tr) + ", key '"
+            + str(c_tr["d28"].get("window_label")) + "'). Refusing to compare different date windows."
+        )
+
+
 def _render_period_sections(lines: list, data: dict) -> None:
     # 1. Indexed canonical URLs by section
     lines.append("### Indexed canonical URLs by section")
@@ -451,12 +653,15 @@ def _render_period_sections(lines: list, data: dict) -> None:
         else:
             lines.append("- `firstIncompleteDate`: not reported in export metadata.")
         lines.append("")
-        lines.append("| Window | Dates (PT) | Days | Clicks | Impressions | CTR | Impression-weighted position |")
+        lines.append("| Window | Dates (PT) | Days with data | Clicks | Impressions | CTR | Impression-weighted position |")
         lines.append("|---|---|---:|---:|---:|---:|---:|")
+        full_label = "Full window (" + format_window_label(tr) + ")"
+        if tr["d28"].get("window_label"):
+            full_label += " [key " + chr(96) + str(tr["d28"]["window_label"]) + chr(96) + "]"
         for label, blk in (
             ("Last 7 days", tr["last7"]),
             ("Previous 7 days", tr["prev7"]),
-            ("28 days", tr["d28"]),
+            (full_label, tr["d28"]),
         ):
             drange = f"{blk['start']} → {blk['end']}" if blk["start"] and blk["end"] else "—"
             lines.append(
@@ -482,7 +687,8 @@ def _render_period_sections(lines: list, data: dict) -> None:
             lines.append("")
 
     # 3. Non-branded vs branded queries
-    lines.append("### Non-branded vs branded queries (28 days)")
+    win_lbl = format_window_label(data["traffic"])
+    lines.append("### Non-branded vs branded queries (" + win_lbl + ")")
     lines.append("")
     qs = data["queries"]
     if qs is None:
@@ -490,7 +696,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
         lines.append("")
     elif not qs["has_query_rows"]:
         lines.append(
-            f"No disclosed query rows in this export. Total 28-day traffic: **{qs['total_clicks']} clicks**, **{qs['total_impressions']} impressions** (100% anonymized or query dimension omitted)."
+            f"No disclosed query rows in this export. Total traffic in this window: **{qs['total_clicks']} clicks**, **{qs['total_impressions']} impressions** (100% anonymized or query dimension omitted)."
         )
         lines.append("")
     else:
@@ -514,7 +720,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
             f"| Anonymized (not disclosed by Google) | — | {qs['anonymized_clicks']} | {qs['anonymized_impressions']} | — | — |"
         )
         lines.append(
-            f"| **Total (28 days)** | **{qs['nonbranded_count'] + qs['branded_count']} disclosed** | **{qs['total_clicks']}** | **{qs['total_impressions']}** | "
+            f"| **Total ({win_lbl})** | **{qs['nonbranded_count'] + qs['branded_count']} disclosed** | **{qs['total_clicks']}** | **{qs['total_impressions']}** | "
             f"**{_fmt_pct(qs['total_clicks'] / qs['total_impressions'] if qs['total_impressions'] else 0.0)}** | — |"
         )
         lines.append("")
@@ -531,7 +737,7 @@ def _render_period_sections(lines: list, data: dict) -> None:
         lines.append("")
 
     # 4. Commercial landing pages
-    lines.append("### Six priority commercial landing pages (28 days, apex/www & `/index.html` merged)")
+    lines.append("### Six priority commercial landing pages (" + format_window_label(data["traffic"]) + ", apex/www & `/index.html` merged)")
     lines.append("")
     cp = data["commercial_pages"]
     if cp is None:
@@ -612,7 +818,9 @@ def render_markdown_report(
         )
         _render_period_sections(lines, current_data)
 
-        # Comparison section
+        # Comparison section: only like-for-like windows may be compared.
+        check_comparable_windows(baseline_data, current_data)
+        cmp_lbl = format_window_label(current_data["traffic"] or baseline_data["traffic"])
         lines.extend(
             [
                 f"## Comparison (Baseline {baseline_date} vs Later results {cur_lbl})",
@@ -632,11 +840,11 @@ def render_markdown_report(
         b_tr = baseline_data["traffic"]
         c_tr = current_data["traffic"]
         if b_tr and c_tr:
-            for lbl, key in (("28d impressions", "d28"), ("Last 7d impressions", "last7")):
+            for lbl, key in (("Impressions (" + cmp_lbl + ")", "d28"), ("Last 7d impressions", "last7")):
                 bv = b_tr[key]["impressions"]
                 cv = c_tr[key]["impressions"]
                 lines.append(f"| {lbl} | {bv} | {cv} | {cv - bv:+d} |")
-            for lbl, key in (("28d clicks", "d28"), ("Last 7d clicks", "last7")):
+            for lbl, key in (("Clicks (" + cmp_lbl + ")", "d28"), ("Last 7d clicks", "last7")):
                 bv = b_tr[key]["clicks"]
                 cv = c_tr[key]["clicks"]
                 lines.append(f"| {lbl} | {bv} | {cv} | {cv - bv:+d} |")
@@ -645,7 +853,7 @@ def render_markdown_report(
         if b_q and c_q:
             bv = b_q["nonbranded"]["impressions"]
             cv = c_q["nonbranded"]["impressions"]
-            lines.append(f"| Non-branded disclosed impressions (28d) | {bv} | {cv} | {cv - bv:+d} |")
+            lines.append(f"| Non-branded disclosed impressions ({cmp_lbl}) | {bv} | {cv} | {cv - bv:+d} |")
         b_l = len(baseline_data["leads"]["rows"]) - baseline_data["leads"]["by_status"].get("spam_or_test", 0)
         c_l = len(current_data["leads"]["rows"]) - current_data["leads"]["by_status"].get("spam_or_test", 0)
         if baseline_data["leads"]["rows"]:
@@ -658,7 +866,7 @@ def render_markdown_report(
             c_map = {r["path"]: r for r in current_data["commercial_pages"]}
             lines.extend(
                 [
-                    "### Commercial landing pages delta (28 days)",
+                    "### Commercial landing pages delta (" + cmp_lbl + ")",
                     "",
                     "| Canonical Path | Baseline Impr | Current Impr | Delta Impr | Baseline Clicks | Current Clicks | Delta Clicks | Current Index State |",
                     "|---|---:|---:|---:|---:|---:|---:|---|",
@@ -693,11 +901,23 @@ def main(argv=None) -> int:
     base_gsc = json.loads(Path(args.baseline_gsc).read_text(encoding="utf-8"))
     base_insp = json.loads(Path(args.baseline_inspection).read_text(encoding="utf-8"))
     base_leads = Path(args.baseline_leads) if args.baseline_leads else None
-    baseline_data = analyze_period(base_gsc, base_insp, base_leads)
+    baseline_window_key = None
+    matched_note = None
 
     current_data = None
     if args.current_gsc or args.current_inspection:
         cur_gsc = json.loads(Path(args.current_gsc).read_text(encoding="utf-8")) if args.current_gsc else None
+        if cur_gsc is not None:
+            base_win, cur_win = match_baseline_window(base_gsc, cur_gsc)
+            baseline_window_key = base_win["key"]
+            matched_note = (
+                "[weekly-report] Comparing window " + str(cur_win["start"]) + " → " + str(cur_win["end"])
+                + " (" + str(cur_win["span_days"]) + " days): baseline key '" + base_win["label"]
+                + "', current key '" + cur_win["label"] + "'"
+            )
+    baseline_data = analyze_period(base_gsc, base_insp, base_leads, baseline_window_key)
+
+    if args.current_gsc or args.current_inspection:
         cur_insp = json.loads(Path(args.current_inspection).read_text(encoding="utf-8")) if args.current_inspection else None
         cur_leads = Path(args.leads) if args.leads else None
         current_data = analyze_period(cur_gsc, cur_insp, cur_leads)
@@ -705,6 +925,8 @@ def main(argv=None) -> int:
         # If --leads is passed in baseline-only mode, attach it to baseline_data
         baseline_data = analyze_period(base_gsc, base_insp, Path(args.leads))
 
+    if matched_note:
+        print(matched_note)
     md = render_markdown_report(
         baseline_data=baseline_data,
         baseline_date=args.baseline_date,
@@ -718,5 +940,13 @@ def main(argv=None) -> int:
     return 0
 
 
+def _cli(argv=None) -> int:
+    try:
+        return main(argv)
+    except WindowMismatchError as exc:
+        print("[weekly-report] ERROR: " + str(exc), file=sys.stderr)
+        return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(_cli())
