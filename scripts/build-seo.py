@@ -1676,6 +1676,13 @@ def main() -> None:
         f"series={c['series']}, published_products={c['products_published']} (0 draft pages generated)"
     )
 
+    from templates.hub_schema_links import apply_hub_schema_and_links
+    hub_res = apply_hub_schema_and_links(ROOT_DIR)
+    print(
+        f"[build-seo] Applied CollectionPage JSON-LD to {hub_res['collections']} hubs "
+        f"and related catalog links on {hub_res['link_sources']} pages"
+    )
+
     total_canonical_urls = 9 + len(multi_res["sitemap_urls"])
     generate_llms_txt(
         LLMS_TXT_PATH,
