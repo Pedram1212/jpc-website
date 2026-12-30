@@ -1,4 +1,200 @@
-[... earlier output omitted: 197 lines, 7227 characters dropped from the start ...]
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+JPC Iran (jpciran.com) - Weekly Organic Growth & Indexing Report Generator
+Zero-dependency Python 3 stdlib script. No credentials or network calls.
+
+Accepts both:
+  1. Raw baseline export format:
+     - GSC JSON: keys "d28:total", "d28:query", "d28:page", "d28:date" (and optional "m3:*"),
+       each containing a raw Search Analytics API response dict.
+     - Inspection JSON: list of {"u": url, "r": {"inspectionResult": {...}}}.
+  2. Clean documented bundle format:
+     - GSC JSON: {"property": "...", "collectedAt": "YYYY-MM-DD", "total": {...}, "query": {...}, "page": {...}, "date": {...}}
+       (or nested under "d28": {...}).
+     - Inspection JSON: {"property": "...", "collectedAt": "YYYY-MM-DD", "results": [{"url": "...", "inspectionResult": {...}}]}
+
+Privacy note:
+  Everything in the repository is publicly served by Vercel. Keep GSC exports and filled
+  RFQ lead logs OUTSIDE the repository and pass them via CLI arguments.
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import urlsplit
+
+BRANDED_TERMS = ("jpc", "jalali", "جلالی", "jpciran")
+
+COMMERCIAL_LANDING_PATHS = [
+    "/products/pneumatic-cylinders/",
+    "/pneumatic-cylinders.html",
+    "/products/solenoid-valves/",
+    "/solenoid-valves.html",
+    "/series/festo-dsbc/",
+    "/pneumatics-lalehzar-tehran.html",
+]
+
+SECTION_ORDER = [
+    ("home", "Home (`/`)"),
+    ("products/categories", "Products / Categories (`/products/`)"),
+    ("series", "Series (`/series/`)"),
+    ("product", "Product (`/product/`)"),
+    ("brands", "Brands (`/brands/`)"),
+    ("guides", "Guides (`/guides/`)"),
+    ("compare", "Compare (`/compare/`)"),
+    ("legacy .html", "Legacy `.html`"),
+]
+
+COVERAGE_STATES = [
+    "Submitted and indexed",
+    "Discovered - currently not indexed",
+    "Crawled - currently not indexed",
+    "URL is unknown to Google",
+]
+
+ALLOWED_LEAD_CHANNELS = ("whatsapp", "phone", "email", "telegram", "in_person", "other")
+ALLOWED_LEAD_STATUSES = ("new", "quoted", "won", "lost", "no_stock", "spam_or_test")
+EXPECTED_LEADS_HEADER = ["date", "channel", "codes", "qty", "source_page", "status"]
+
+
+def classify_section(url: str) -> str:
+    """Classify a canonical site URL into one of the 8 reporting sections."""
+    path = urlsplit(url).path or "/"
+    if path == "/" or path == "/index.html":
+        return "home"
+    if path.startswith("/products/"):
+        return "products/categories"
+    if path.startswith("/series/"):
+        return "series"
+    if path.startswith("/product/"):
+        return "product"
+    if path.startswith("/brands/"):
+        return "brands"
+    if path.startswith("/guides/"):
+        return "guides"
+    if path.startswith("/compare/"):
+        return "compare"
+    if path.endswith(".html"):
+        return "legacy .html"
+    return "legacy .html"
+
+
+def normalize_jpc_path(url: str):
+    """
+    Normalize apex/www jpciran.com URLs and strip trailing /index.html to canonical path.
+    Returns None for other hosts (e.g. ai.jpciran.com).
+    """
+    parsed = urlsplit(url.strip())
+    host = (parsed.hostname or "").lower()
+    if host not in ("jpciran.com", "www.jpciran.com", ""):
+        return None
+    path = parsed.path or "/"
+    if path == "/index.html":
+        return "/"
+    if path.endswith("/index.html"):
+        return path[: -len("index.html")]
+    return path
+
+
+def is_branded_query(query: str) -> bool:
+    q = (query or "").casefold()
+    return any(term in q for term in BRANDED_TERMS)
+
+
+GSC_WINDOW_PARTS = ("total", "query", "page", "date")
+
+
+class WindowMismatchError(ValueError):
+    """Raised when baseline and current GSC exports do not cover the same date window."""
+
+
+def _window_span(date_block) -> tuple:
+    """Return (start, end, inclusive_calendar_days, rows_with_data) from a GSC date-dimension block."""
+    rows = date_block.get("rows") if isinstance(date_block, dict) else None
+    dates = sorted(str(r["keys"][0]) for r in (rows or []) if isinstance(r, dict) and r.get("keys"))
+    if not dates:
+        return None, None, 0, 0
+    start, end = dates[0], dates[-1]
+    try:
+        span = (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+    except ValueError:
+        span = len(dates)
+    return start, end, span, len(dates)
+
+
+def list_gsc_windows(raw: dict) -> list:
+    """
+    Find every Search Analytics window stored in a GSC export.
+
+    Recognised layouts:
+      - prefixed raw export: "d28:total", "m3:query", ... (window key = prefix)
+      - nested bundle: {"d28": {"total": ...}, "m3": {...}} (window key = outer key)
+      - clean bundle: {"total": ..., "query": ..., "page": ..., "date": ...} (window key = None)
+    Each window dict has: key, label, total, query, page, date, start, end, span_days, date_row_count.
+    """
+    if not isinstance(raw, dict):
+        raise ValueError("GSC export JSON must be a JSON object")
+
+    windows = []
+    seen = set()
+
+    note = str(raw.get("note") or "")
+
+    def _add(key, blocks):
+        if key in seen:
+            return
+        seen.add(key)
+        start, end, span, n = _window_span(blocks.get("date"))
+        nominal = _nominal_days(key, note, start)
+        # A declared length only applies when the observed data nearly fills it (e.g. the last
+        # day has no data yet). Otherwise the observed inclusive span is the window length.
+        if nominal and not (nominal - 3 <= span <= nominal):
+            nominal = None
+        label = key if key is not None else "unprefixed"
+        cumulative = _is_cumulative(key, note, start, nominal if nominal else span)
+        windows.append(
+            {
+                "note": note,
+                "nominal_days": nominal,
+                "length": nominal if nominal else span,
+                "cumulative": cumulative,
+                "key": key,
+                "label": label,
+                "total": blocks.get("total") if isinstance(blocks.get("total"), dict) else {},
+                "query": blocks.get("query") if isinstance(blocks.get("query"), dict) else {},
+                "page": blocks.get("page") if isinstance(blocks.get("page"), dict) else {},
+                "date": blocks.get("date") if isinstance(blocks.get("date"), dict) else {},
+                "start": start,
+                "end": end,
+                "span_days": span,
+                "date_row_count": n,
+            }
+        )
+
+    # Prefixed raw export ("<prefix>:<part>")
+    prefixes = []
+    for k, v in raw.items():
+        if isinstance(k, str) and ":" in k and isinstance(v, dict):
+            prefix, _, part = k.partition(":")
+            if part in GSC_WINDOW_PARTS and prefix and prefix not in prefixes:
+                prefixes.append(prefix)
+    for prefix in prefixes:
+        _add(prefix, {part: raw.get(prefix + ":" + part) for part in GSC_WINDOW_PARTS})
+
+    # Clean unprefixed bundle
+    if any(isinstance(raw.get(part), dict) for part in GSC_WINDOW_PARTS):
+        _add(None, {part: raw.get(part) for part in GSC_WINDOW_PARTS})
+
+    # Nested bundle ({"m3": {"total": {...}}})
+    for k, v in raw.items():
+        if (
+            isinstance(k, str)
             and ":" not in k
             and k not in GSC_WINDOW_PARTS
             and isinstance(v, dict)
