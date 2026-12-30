@@ -236,58 +236,6 @@ class TestWeeklyReportWindows(unittest.TestCase):
         self.assertEqual((wins["d28"]["start"], wins["d28"]["end"]), ("2026-12-01", "2026-12-14"))
         self.assertEqual((wins["m3"]["start"], wins["m3"]["end"], wins["m3"]["span_days"]), ("2026-11-15", "2026-12-29", 45))
 
-    def test_baseline_with_d28_and_m3_uses_matching_m3_window(self):
-        base = _baseline_d28_and_m3()
-        current = _bundle("2026-11-15", 45, 17, 240)  # since-15-Nov bundle, unprefixed keys
-        base_win, cur_win = wr.match_baseline_window(base, current)
-        self.assertEqual(base_win["key"], "m3")
-        base_data = wr.analyze_period(base, _synthetic_inspection_raw(), gsc_window_key=base_win["key"])
-        cur_data = wr.analyze_period(current, _synthetic_inspection_raw())
-        self.assertEqual(base_data["traffic"]["d28"]["impressions"], 238)
-        self.assertEqual(base_data["traffic"]["d28"]["clicks"], 17)
-        md = wr.render_markdown_report(base_data, "2026-12-29", cur_data, "2026-12-30")
-        self.assertIn("| Impressions (2026-11-15 → 2026-12-29, 45 days) | 238 | 240 | +2 |", md)
-        self.assertIn("| Clicks (2026-11-15 → 2026-12-29, 45 days) | 17 | 17 | +0 |", md)
-        self.assertNotIn("+104", md)
-        # Commercial pages come from the m3 page block, not d28.
-        self.assertIn("| " + chr(96) + "/products/pneumatic-cylinders/" + chr(96) + " | 22 | 22 | +0 |", md)
-
-        with tempfile.TemporaryDirectory() as td:
-            proc, out = self._run_cli(base, current, td)
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            self.assertIn("baseline key 'm3'", proc.stdout)
-            text = out.read_text(encoding="utf-8")
-            self.assertIn("| Impressions (2026-11-15 → 2026-12-29, 45 days) | 238 | 240 | +2 |", text)
-
-    def test_baseline_with_d28_and_m3_uses_matching_d28_window(self):
-        base = _baseline_d28_and_m3()
-        current = _bundle("2026-12-01", 14, 21, 210)
-        base_win, _ = wr.match_baseline_window(base, current)
-        self.assertEqual(base_win["key"], "d28")
-
-    def test_mismatched_windows_raise_and_cli_fails_loudly(self):
-        base = _baseline_d28_and_m3()
-        # Rolling 28-day window shifted by one day: 2026-12-02..2026-12-15 matches neither baseline window.
-        current = _bundle("2026-12-02", 14, 8, 134)
-        with self.assertRaises(wr.WindowMismatchError) as ctx:
-            wr.match_baseline_window(base, current)
-        msg = str(ctx.exception)
-        self.assertIn("No baseline GSC window matches the current window 2026-12-02 → 2026-12-15", msg)
-        self.assertIn("d28: 2026-12-01 → 2026-12-14", msg)
-        self.assertIn("m3: 2026-11-15 → 2026-12-29", msg)
-
-        # Rendering a comparison of mismatched windows directly is refused too.
-        base_data = wr.analyze_period(base, _synthetic_inspection_raw())
-        cur_data = wr.analyze_period(current, _synthetic_inspection_raw())
-        with self.assertRaises(wr.WindowMismatchError):
-            wr.render_markdown_report(base_data, "2026-12-29", cur_data, "2026-12-30")
-
-        with tempfile.TemporaryDirectory() as td:
-            proc, out = self._run_cli(base, current, td)
-            self.assertEqual(proc.returncode, 2)
-            self.assertIn("[weekly-report] ERROR: No baseline GSC window matches", proc.stderr)
-            self.assertFalse(out.exists(), "no report must be written for mismatched windows")
-
     def test_window_labels_reflect_actual_dates(self):
         base = _baseline_d28_and_m3()
         m3_data = wr.analyze_period(base, _synthetic_inspection_raw(), gsc_window_key="m3")
@@ -310,6 +258,119 @@ class TestWeeklyReportWindows(unittest.TestCase):
         data = wr.analyze_period(base, _synthetic_inspection_raw())
         self.assertEqual(data["traffic"]["d28"]["impressions"], 238)
         self.assertEqual(data["traffic"]["d28"]["window_key"], "m3")
+
+
+class TestWeeklyReportEqualLengthRule(unittest.TestCase):
+    _run_cli = TestWeeklyReportWindows._run_cli
+
+    def test_equal_length_shifted_windows_compare_ok(self):
+        base = _baseline_d28_and_m3()  # d28 = 2026-12-01..2026-12-14 (14 days)
+        current = _bundle("2026-12-03", 14, 9, 150)  # same length, shifted by 2 days
+        base_win, cur_win, mode = wr.match_baseline_window(base, current)
+        self.assertEqual(mode, "compare")
+        self.assertEqual(base_win["key"], "d28")
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("Windows compared: baseline 2026-12-01→2026-12-14 (14d) vs current 2026-12-03→2026-12-16 (14d).", text)
+        self.assertIn("| Impressions (baseline 2026-12-01→2026-12-14 (14d) vs current 2026-12-03→2026-12-16 (14d)) | 210 | 150 | -60 |", text)
+
+    def test_unequal_lengths_exit_2(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-12-01", 10, 5, 90)  # 10 days vs baseline 14-day d28 / 45-day m3
+        with self.assertRaises(wr.WindowMismatchError) as ctx:
+            wr.match_baseline_window(base, current)
+        self.assertIn("Window length mismatch", str(ctx.exception))
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("[weekly-report] ERROR: Window length mismatch", proc.stderr)
+            self.assertFalse(out.exists())
+
+    def test_overlap_above_50_percent_warns(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-12-03", 14, 9, 150)  # overlap 2026-12-03..14 = 12/14 = 85.7%
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("overlapping windows, change not independent", text)
+        self.assertIn("overlap 12 days, 85.7%", text)
+
+    def test_overlap_at_or_below_50_percent_does_not_warn(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-12-08", 14, 9, 150)  # overlap 2026-12-08..14 = 7/14 = 50%
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("Windows compared: baseline 2026-12-01→2026-12-14 (14d) vs current 2026-12-08→2026-12-21 (14d).", text)
+        self.assertNotIn("overlapping windows, change not independent", text)
+        far = _bundle("2026-12-20", 14, 9, 150)  # no overlap
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, far, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertNotIn("overlapping windows", out.read_text(encoding="utf-8"))
+
+    def test_cumulative_window_goes_to_cumulative_section_without_deltas(self):
+        base = _baseline_d28_and_m3()
+        current = _bundle("2026-11-15", 45, 17, 240)
+        current["note"] = "since 2026-11-15 through 2026-12-30 query end, dataState=all"
+        _, _, mode = wr.match_baseline_window(base, current)
+        self.assertEqual(mode, "cumulative")
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("## Cumulative (since 2026-11-15) — totals only", text)
+        cum = text[text.index("## Cumulative"):]
+        self.assertIn("| Baseline (2026-12-29), key " + chr(96) + "m3" + chr(96) + " | 2026-11-15 → 2026-12-29 (45d) | 17 | 238 |", cum)
+        self.assertIn("| Later results (2026-12-30), key " + chr(96) + "unprefixed" + chr(96) + " | 2026-11-15 → 2026-12-29 (45d) | 17 | 240 |", cum)
+        self.assertNotIn("Delta", cum)
+        comparison = text[text.index("## Comparison"):text.index("## Cumulative")]
+        self.assertNotIn("Impressions (", comparison)
+        self.assertNotIn("Commercial landing pages delta", text)
+        self.assertIn("no baseline-vs-current traffic deltas", comparison)
+
+    def test_baseline_with_d28_and_m3_picks_by_length(self):
+        base = _baseline_d28_and_m3()
+        # 14-day current -> baseline d28 (14 days here), not the 45-day cumulative m3
+        base_win, _, mode = wr.match_baseline_window(base, _bundle("2026-12-02", 14, 9, 150))
+        self.assertEqual((base_win["key"], mode), ("d28", "compare"))
+        # since-15-Nov current -> cumulative mode, baseline cumulative window m3
+        base_win, _, mode = wr.match_baseline_window(base, _bundle("2026-11-15", 45, 17, 240))
+        self.assertEqual((base_win["key"], mode), ("m3", "cumulative"))
+        # 45-day current that is NOT cumulative by naming but same length as m3 is still not compared? m3 is cumulative -> excluded
+        plain45 = _bundle("2026-10-01", 45, 17, 240)
+        with self.assertRaises(wr.WindowMismatchError):
+            wr.match_baseline_window(base, plain45)
+
+    def test_declared_28_day_window_with_missing_last_day(self):
+        base = _baseline_d28_and_m3()
+        base["d28:date"]["rows"] = _daily_rows("2026-12-02", 28, 0, 5)  # 2026-12-02..2026-12-29
+        current = _bundle("2026-12-03", 27, 8, 134)  # observed 2026-12-03..2026-12-29
+        current["note"] = "28-day window 2026-12-03..2026-12-30, dataState=all"
+        base_win, cur_win, mode = wr.match_baseline_window(base, current)
+        self.assertEqual((base_win["key"], mode, cur_win["length"]), ("d28", "compare", 28))
+        with tempfile.TemporaryDirectory() as td:
+            proc, out = self._run_cli(base, current, td)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            text = out.read_text(encoding="utf-8")
+        self.assertIn("baseline 2026-12-02→2026-12-29 (28d) vs current 2026-12-03→2026-12-29 (27d/28d)", text)
+        # Without the declared 28-day range the observed 27 days do not match the 28-day baseline.
+        current_no_note = _bundle("2026-12-03", 27, 8, 134)
+        with self.assertRaises(wr.WindowMismatchError):
+            wr.match_baseline_window(base, current_no_note)
+
+    def test_labels_show_real_dates_side_by_side(self):
+        b = wr.analyze_period(_synthetic_baseline_gsc(), _synthetic_inspection_raw())
+        c = wr.analyze_period(_bundle("2026-12-03", 14, 9, 150), _synthetic_inspection_raw())
+        self.assertEqual(
+            wr.comparison_label(b["traffic"], c["traffic"]),
+            "baseline 2026-12-01→2026-12-14 (14d) vs current 2026-12-03→2026-12-16 (14d)",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
