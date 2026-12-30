@@ -3,100 +3,100 @@
   "normalization": "whitespace-collapsed-v1",
   "pages": {
     "https://jpciran.com/": {
-      "sha256": "0d3bebcd5132b4dc8ce779c9caa8db5896e178d7b2e24d97a08e1651dedf0c9b",
-      "lastmod": "2026-12-28"
+      "sha256": "56f00e7f2cf957b5782bec32b6d38276192cf66c338cc06776cd5805b2ba9126",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/brands/bosch-rexroth/": {
-      "sha256": "649be01293e5eec75eaef75e047a596d51e9179b5a4da645ffbf7fdd59b683f1",
-      "lastmod": "2026-12-28"
+      "sha256": "1e51ce86b3a5f7f0b4bdf00f0f489379169d3d0d878cbc70b15a395afc4791cb",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/brands/festo/": {
-      "sha256": "d67bcb153c559e9ecf079f52b45a53b02470ebde860bb81dbe07a8d387662541",
-      "lastmod": "2026-12-28"
+      "sha256": "a27103269e087ac160f6d03d5e3df5268a26dbab7b222592bcf0732c4026f1c8",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/brands/jpc/": {
-      "sha256": "9f800b2902d6f3cc6b19f1204f7352a1e7e5e874038b559276417ad8d03bd9a8",
-      "lastmod": "2026-12-28"
+      "sha256": "a43ec002bf38e00b9b4d6b8b5c7e4e3adcfb0d23de1a3115c39c1480aef1e7df",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/brands/norgren/": {
-      "sha256": "16ac386cdd70c816a144b9de41308c915d624180ea0bf45aec2e22aed7a5c094",
-      "lastmod": "2026-12-28"
+      "sha256": "947f338f9f996e26e1e36bdf8ec5aa2d3e78f72c97916cf5a9278529d7859ee1",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/": {
-      "sha256": "e24b4f2871e186a4bf66996a96ffec577ece2d1015e06add5d88ac93b1489d35",
-      "lastmod": "2026-12-28"
+      "sha256": "804f71781868822c58f5a387975a0eb638ed74d4861c969af08d615334089c0a",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/": {
-      "sha256": "5ec1e976646bbab641358263279ef00e8d29aa0dc354755691387e9257a9051c",
-      "lastmod": "2026-12-28"
+      "sha256": "e836935822acbe4ca9f354530ede7b24fe40e065837c853dbd7b1417a00cc334",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/festo-mfh-vs-jpc-4v-solenoid-valves/": {
-      "sha256": "c51dc05df695bb9ff6f07b0ce4834ab84fa24d4ae7c4bb656cc621215c6c35ea",
-      "lastmod": "2026-12-29"
+      "sha256": "82bb6c586f1f7cefc49bca381fb1a2e6b8aa7b38588da92dbf7f71a0791eaf1d",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/festo-ms-vs-jpc-frl-air-preparation/": {
-      "sha256": "de19a71e75dc31529e8e9ec73e951aec1c260f592c516efa5eecb4448dd029fe",
-      "lastmod": "2026-12-28"
+      "sha256": "3e0cad8be99c2764f3be9abd2134cb4a5af36b4ef557a463110dd0b85c6eb759",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/festo-vuvg-vs-compact-manifold-valves/": {
-      "sha256": "5116d013d26da269abdccdc9329727f2c0c79bf3ff6a4e99cc373a415a9930a1",
-      "lastmod": "2026-12-28"
+      "sha256": "496dfd52adc89b9f1b0516f42dbbf61068838b5d9382895010a1b4dae5d68c08",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/compare/rexroth-aventics-hf03-lg-0820055051-replacement/": {
-      "sha256": "e12900f89c921cda359c5ea4660deb52807c1076bfb257b03178d79b8de43073",
-      "lastmod": "2026-12-28"
+      "sha256": "bf6adb276be676bf7ec6398751348b8c00ee0b8210388d60fa132842ef97d925",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/festo-cross-reference.html": {
-      "sha256": "1d3030aa411c0af1412ab8fd0f928c1b20fd5cdf8967d8b0183263d82bf4477a",
-      "lastmod": "2026-12-28"
+      "sha256": "074b2367db2a817410e8cb5e01c1a1b7668f81f5b80e2f79d8246ef512146a1e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/frl-accessories.html": {
-      "sha256": "3a09f4c1bfb0c75b073717b840d6375105e66d2a6109e67a37aee3584e421496",
-      "lastmod": "2026-12-28"
+      "sha256": "7191c1507368c46ed00dbcc7cd0291aba420b688fa6ebdc3d5df6a6a48719460",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/": {
-      "sha256": "d1f5166956379accaae35bc5f9044b334ef8cf7e3b511ab10d6517ce9407dc4d",
-      "lastmod": "2026-12-29"
+      "sha256": "8c8fe175c811518b8421dbd60c7ae5e285843491f39f7ef5691e687114087b96",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/frl-air-preparation-guide/": {
-      "sha256": "ef262ded40078beaa521effab187529cd5a467ef595b7e4eb56829d836320978",
-      "lastmod": "2026-12-28"
+      "sha256": "c7426c1d4de493b21f112777c4a9f12a585d35800343e0381fec3616c805113d",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/iso-15552-pneumatic-cylinder-guide/": {
-      "sha256": "409cecd1c91ebb3da43ce42bcf00fff745623e8151febd9a81ff1405f6f63ddd",
-      "lastmod": "2026-12-28"
+      "sha256": "bbc4cd3c2c1c61dd9fda47764f92c73526203519375c4def3c39c84d233fd600",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/pneumatic-cross-reference-guide/": {
-      "sha256": "94208ef32f5714943caa163eb6e995b4a361bcb2fa4a771184abd6bcdccce798",
-      "lastmod": "2026-12-29"
+      "sha256": "2487ac06c10b75b2b974f35e4e9cad7f7c936ceece95328f2740ee3acacd53cd",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/pneumatic-troubleshooting-guide/": {
-      "sha256": "168aa197641c3d21ef26e69fd47cf0e7f65ef0e1d6411c24425517a9215484b4",
-      "lastmod": "2026-12-28"
+      "sha256": "abed37f342c29b7a65a69d9fecb54d588e8e0a6b0d02dcb42557fa84615a7700",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/pneumatic-tubing-fittings-guide/": {
-      "sha256": "e2ca328857fc9a10fe83e2ac83dfaceca9780fca678342fdb8335df460224ba8",
-      "lastmod": "2026-12-28"
+      "sha256": "99c4c04845ff8d97f42c8c418ba9dc4169ec0508d3e6ce6ea6faf4c6dd753d25",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/guides/solenoid-valve-selection-guide/": {
-      "sha256": "00dceff19d4022c681e7fb6b2ad1642f38c26dbdaf445d30b8920216755b4b42",
-      "lastmod": "2026-12-29"
+      "sha256": "a40a5921a472965bd93fd1e1795180dd15e0950f14b12cff930986209b625b87",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/pneumatic-cylinder-buying-guide.html": {
-      "sha256": "8dc162de243642e3bd7994ce2f59864b383256d25cfb442f07cff3de72d7cb2d",
-      "lastmod": "2026-12-28"
+      "sha256": "fc47918cdf618df84863d201f9a7f56308514833288416d01fb9d87dee0aa25f",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/pneumatic-cylinders.html": {
-      "sha256": "56f10431991b663c49a75b69e125dd1f714ea63d341c540642c13e3d372eafde",
-      "lastmod": "2026-12-29"
+      "sha256": "3947860afced3cbb788a2c1d90b16deaff87e1b8dd3ca4b4c3e531b40d1781fd",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/pneumatics-lalehzar-tehran.html": {
-      "sha256": "d32d278e4fc544dd35cc422105f5b5424929f0a0a8256077fb93afbd9672e430",
-      "lastmod": "2026-12-29"
+      "sha256": "5cec0b2ee6a6a6c5edf900e12748d1d89542746f7e74a160e231e309f8d0f516",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/bosch-rexroth-aventics-0820055051/": {
-      "sha256": "95f6ca9c24511a857e657b2823310da0c331a6a6f0224968cf9bf9d5b5b2e86e",
-      "lastmod": "2026-12-28"
+      "sha256": "1ac1775c8346d087897e52e29f1cda950638f35d7019b4fa79f3b55a9fa8d865",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/bosch-rexroth-aventics-0820055201/": {
       "sha256": "1b9b3551dc8663e3e509c03a858dc278924acd3b28642b002f059217a3191ca0",
@@ -119,8 +119,8 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/": {
-      "sha256": "12c09b5ba23e09d13c8a02f49ca1d8273891b2495e65d3970e9405c7a8137eb8",
-      "lastmod": "2026-12-28"
+      "sha256": "101ed3aeef348c2fbcca939362ed9ff69a82cb1548164c9d0ceb1e48c808e4bf",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-dsbc-32-100-ppsa-n3/": {
       "sha256": "48872d609c13bbd96615cba85845f209847d046e385890908eca07960c7a47b2",
@@ -131,8 +131,8 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-dsbc-32-20-ppva-n3/": {
-      "sha256": "5c3abf03c4c2999607e8551ebb836ef4572305d5e1a55c844418acad034be0a6",
-      "lastmod": "2026-12-28"
+      "sha256": "6f0128967baa90835b1a036d82ffdca41a26b773b8fbfd79be3afa4489ea39c8",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-dsbc-32-200-ppva-n3/": {
       "sha256": "e0aa061a0033523ecca05a0a15b608d0407e1715ad95dc7304f4355b324f78da",
@@ -163,8 +163,8 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/": {
-      "sha256": "05be36699b3f20e22ec1d923ead33b80bbff2a1191bf1d5336e75986a28d2973",
-      "lastmod": "2026-12-28"
+      "sha256": "f91e622bd5114c6151ebba2a93a71069220c21deb638e68972bab07e309a2e88",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/": {
       "sha256": "c6c3cdf03b9ad6ebe80039d500a139a05dac2d65229f5d6455bb3f398d003e6c",
@@ -175,92 +175,92 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-qs-4/": {
-      "sha256": "188c8aaa4a0855ab022079faf69af02a6a09b78ef9d3ad3fcf59254ea7f2bf2f",
-      "lastmod": "2026-12-28"
+      "sha256": "c05efca0f1758b9a553565204a5ac392abd8ed324bf1af1aebae742e2085ed7d",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-qs-6-100/": {
-      "sha256": "935b8b1693c89274be0ee8260505e0fa234a1a1b956901611f19a3e5072aa06b",
-      "lastmod": "2026-12-28"
+      "sha256": "e51058815ded03eafb2f57d8cc846b79ecfca1be0771533e21e89a14a65f8a8c",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-qs-8-4/": {
       "sha256": "6eddbd4f1d6e0f27cc9258093ca88d1628c1490db794ca045f0669ce71498a80",
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-qs-8/": {
-      "sha256": "f1a963cd71a4c4f287a887bf82e346d000f2819341a288ceadb01a9e11507338",
-      "lastmod": "2026-12-28"
+      "sha256": "e9ba118f244947e3391865b7575e9ce4a4c8e00f74e388495dafc14ff8c0764e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-qslv-g1-8-6-100/": {
-      "sha256": "c66ae81b06ab0a2c64b1ab94fbf5a551e88c8fca5b08fb5fea40586c3c087963",
-      "lastmod": "2026-12-28"
+      "sha256": "b9de4912c1eb52ed51e4c747d7c6f3438eed50014fae402c48c9753106def7a4",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-qss-6/": {
-      "sha256": "1b44bb19d7eb749e509a3387eed5ada60237262caa7953bdfb1980ad4d67154c",
-      "lastmod": "2026-12-28"
+      "sha256": "166aed21303d9123835108943e9ca27e3152558dd69f0238cc615a8eb27327c8",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/festo-qssf-1-4-8-b/": {
-      "sha256": "1970e76a579c3e0d8b76a4722c0f3f6f28fc33397873ad4afa2ce02cd2150cf1",
-      "lastmod": "2026-12-28"
+      "sha256": "8200cd55b2d55563655936953c0882d02f7471b2131e7ac940057d7b777a9494",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-3v210-06-24dc/": {
       "sha256": "09aa5af68833c286549e8424567beb1f06533ac46a5d3eb65f0fb31e96777ffd",
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/jpc-4v210-08-24dc/": {
-      "sha256": "7a4493cc1767e4003598fc322b10f5c46209d6bfec1961569542721d3b74cacc",
-      "lastmod": "2026-12-28"
+      "sha256": "57c08df60865faf875fcd45fe8920fc836aef614c07369ca020023b1d17bac4f",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-4v220-08-220ac/": {
-      "sha256": "7a38a6b392f29c4030b7e0ea85d84dc22a18e0d8b82bebfc1eb82fd7ad584b75",
-      "lastmod": "2026-12-28"
+      "sha256": "db4e53f77c772230fbbb409d1555c80ce04929039058d771f18b6ea4f3b1d0f6",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-4v330c-10-24dc/": {
       "sha256": "b374419ab580294a706e6f373eb0b22efae7b225b121b00e674c3815519a3ece",
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/jpc-ac4010-04-d/": {
-      "sha256": "cab9cff37472683d22d199dc52a98df496f581f8640e87dc26c6fb76342483c7",
-      "lastmod": "2026-12-28"
+      "sha256": "dd14a01e5173e8001ca0d0d70f2fdf9487fcb8383aaa8c3b8f8c854de446ff32",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-advu-40-50-pa/": {
-      "sha256": "091c28647a7b514870de9f8f30e3259d1c9fe47d4594f1cb3378d7b2e31267ec",
-      "lastmod": "2026-12-28"
+      "sha256": "e1d322785577c4cbcdadaa1613f896cc56cb09a60c2ad921b3d2513d32b895a8",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-dnc-63-200-ppv-a/": {
-      "sha256": "21ce32cbd75e9b65ead9ee32214c461ec5929160fdcde4699c91bdf4233f0a2c",
-      "lastmod": "2026-12-28"
+      "sha256": "55757b7f4fba0443f37e861a6df32b1d76f9763c067a664f490f2ead50a8ad85",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-hvff-asc-set/": {
-      "sha256": "7e45c53eb50f69f69a54ae3f875384a7468b8ce64c279c1f4c52b575c191dd44",
-      "lastmod": "2026-12-28"
+      "sha256": "a212b51a024fa3ee4bc34873668aa6422f7dcf44a7b379056300df9df91b6f16",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-mal-25x100-ca/": {
-      "sha256": "17a6275a85c4a09eb6d29fb4ec2bb013c49c4fea73b415de749732730aea8f8e",
-      "lastmod": "2026-12-28"
+      "sha256": "79c13c9a9ae20f28fd6f0a6d5ec880a37a5dc9b62bb83286f82102fdfa77ba96",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/jpc-sc-80x150-s/": {
       "sha256": "477962fda41adee17751195d32bd6114ad05104213ee80719d288bc5eb726aec",
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/norgren-bl72-201ga/": {
-      "sha256": "aac470edb4b2afb31c9bab1ffbf4b487de301fd4a210d26565b54bdace8e27b1",
-      "lastmod": "2026-12-28"
+      "sha256": "cee1e8e3a1080365c35afadba2f8071e69d68ec7fe8ce16307951e8c3210b422",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/norgren-bl74-401g/": {
-      "sha256": "29a0c54ccc9a9be4a1e86ec6a9307011fa4680a0a3545a7e48e1993eb298a0d2",
-      "lastmod": "2026-12-28"
+      "sha256": "78c2298c1d16f6f1ff1a563c7d30ceb896e86eec6fa4de912866ddf95337cc9e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/norgren-t40c2800/": {
-      "sha256": "3977723f06f3092c90723e333a0b6344e0d0cf5613597153ac955588935c717d",
-      "lastmod": "2026-12-28"
+      "sha256": "2fb25c14a9d6ae35ef25e8c20e9e9d4e0a7129e9a00bca75e2ae344e1d9c0920",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/norgren-v60a513a-a213jb/": {
       "sha256": "0ceb3ee20b8dde77defaf1945b88953e429ff141d282eb1daba7519d3785a31c",
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/norgren-v61b413a-a213jh/": {
-      "sha256": "441e632db0fec6753eda84c7cf944604f3769aac56002f087833bfee69f68c76",
-      "lastmod": "2026-12-28"
+      "sha256": "1f4f4f61f0cbd00cfc7639a2ec1c006608de1bfa7b636fe84f2e3518e4d02849",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/product/norgren-v61b513a-a213jb/": {
       "sha256": "e3d70e24b73fa2001fa71e153ba88faa850aeae700160896ea5c79bfb98af10a",
@@ -279,172 +279,172 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/products/": {
-      "sha256": "1888d6c3384b0e5346bc22703a671f7a39d48112022df2dd01e1240e3e77520f",
-      "lastmod": "2026-12-29"
+      "sha256": "98bbc64c3c8db20ab7e9bb47a6bcf8e60fbdb269dc1c3bb70f0cda6b638398f4",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/air-preparation/": {
-      "sha256": "ea124c9b54ea27b5f9bdb3413e235afc611b61239cacec61a2ac06cbbf61b0b3",
-      "lastmod": "2026-12-28"
+      "sha256": "885ef1570e75095b12c4d42f3513b19b9d3dee62e823d934c2f6c4757933b494",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/flow-control-valves/": {
-      "sha256": "b0c6e1d03a2d96b4ce11e8db471e01a92cb7c27c5ff586f1a1ecb5f25c0b38e7",
-      "lastmod": "2026-12-29"
+      "sha256": "cebba1ef02fcf11d8b7b66fc431c64bb4b9deb9241fe509ce41cccf251311165",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/pneumatic-cylinders/": {
-      "sha256": "c4718805b975e9e64a65ff0965e52caea99f4269ef085b285163886d737997f6",
-      "lastmod": "2026-12-29"
+      "sha256": "c6baf0e917fb1dc79cf4002a877cfcd3c2fc26f68a2fdd45b412c0ae6f5fb75e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/pneumatic-fittings/": {
-      "sha256": "b5301a309a406606a6256eff9f46a4f642b29b1b6a190c4ce133f032aa12b733",
-      "lastmod": "2026-12-28"
+      "sha256": "af9436c1cb404c6e1522d7b1e5a988ffcd870e2065b7e30cb1e86e9f809c1351",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/pneumatic-tubing/": {
-      "sha256": "c42552b6677b41460224912d87b6273058ce540989cd5871d79c1962fb0e37ca",
-      "lastmod": "2026-12-28"
+      "sha256": "27fdd7b114e48bd014740874aa04563f3a079910a96d932d011c8c8a84fd70aa",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/pressure-regulators/": {
-      "sha256": "c293355acbe33d4be4f5cdecfcfea31beb74538333b2f7d396d9262bdd8b2bb9",
-      "lastmod": "2026-12-29"
+      "sha256": "143047c9b9ba27fa2a0c6f6b19d0c635d4c5050d1206fb8d64ff8bc42bef5a92",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/silencers-exhaust/": {
-      "sha256": "613fe5d7296ca5246d143297a4545133a698f04ee7dbbdef9caf88c3163ecac7",
-      "lastmod": "2026-12-28"
+      "sha256": "8ec200b889225f39292d3969c79fea102c56c840bf69fb4d77b16957028873eb",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/products/solenoid-valves/": {
-      "sha256": "da9a79860c44fb3d76b8e2eaceac05334b99c90cfa02f99670a7a0ec6f1fe414",
-      "lastmod": "2026-12-29"
+      "sha256": "5c2d28ca8b78bbb66bf1c25bd663b7f18bbb746a07c26a9bee9ee0e427f54180",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-dsbc-d3/": {
-      "sha256": "7148a2fb98f9cdda9f5408ac39c1d8fea1601f87e8889818fc197adc67a68a5d",
-      "lastmod": "2026-12-28"
+      "sha256": "3fc305aa1555aaf5f2a3222c4b28a998d262799ed0529bb8d2e53cf1bedf4066",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-dsbc/": {
-      "sha256": "acc0d2af3e4b8d8fca40254661532640c12037880fefb44761dbc5e9616dce2a",
-      "lastmod": "2026-12-29"
+      "sha256": "ffd265e0e4595ab361dec6a016f60a003d81af37caca7211e3d9bf3298c13384",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qs-h/": {
-      "sha256": "ab86273c95f12ef7db83ed76e335eaeb5ae8083632aff5bb567776176d564569",
-      "lastmod": "2026-12-28"
+      "sha256": "07362161a3cf06858152fdfe615ba23a2c43c670517fbb69d924967947503586",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qs-reducing/": {
-      "sha256": "c85ab35bb47a9ede203e6c3ec27c63cf9eecaf3c27c9538eca1b29fe6879e935",
-      "lastmod": "2026-12-28"
+      "sha256": "53b424d9f141501e5aa410a3f802143e290434fecbc645f75cfc10e029b54817",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qs/": {
-      "sha256": "464665411d93e338331453d495cc994d36689f18112eb16a376a5c30136154b7",
-      "lastmod": "2026-12-28"
+      "sha256": "42a3fba1a8424480f1240e2293433afc38308a22b155856f63b10f9bb878be3d",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qsc/": {
-      "sha256": "fcc29bc93858ac5eaffbc593d036920986fdb5de77da069397ba479399081cf1",
-      "lastmod": "2026-12-28"
+      "sha256": "3b7c94b6939cc830bebb45e110c9d8e003dd120c1e6b7758b51956ec8fc70101",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qsh/": {
-      "sha256": "37a4128c9ccb6cb53429ab4289c58166093a5c9f6149b7bfa88ebebceb968897",
-      "lastmod": "2026-12-28"
+      "sha256": "8c8f70e065e17fc8bcf244a0222e8400c0214635063d6ac854d558cfa2a020a5",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qsl-h/": {
-      "sha256": "ee3f9ceda261519747f277c60cce48b2d3c3599e83984f9413f4a88a838c17ba",
-      "lastmod": "2026-12-28"
+      "sha256": "109066723dc8cf49dee0fba9a0d76b1852e228484a7ed517e523b95cf9ecbc86",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qslv/": {
-      "sha256": "636a30063a3c8979092f80eb6d3b3979365ab2bd2bd2be248f0a9b9e320b5a36",
-      "lastmod": "2026-12-28"
+      "sha256": "9d8c17fba5f344a7b6cc2198a3292ebe6e0ab95b4e77d3a71172e56d990db24f",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qss-f/": {
-      "sha256": "a2a6cb2114ce3bcfe899cd722f63190c6dcb8fa03eb87a47ebb07a76e239bf01",
-      "lastmod": "2026-12-28"
+      "sha256": "3a973e463d977f959c2b2c45117c5af64e9de2cfd100c62440a24625a5295631",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qss/": {
-      "sha256": "96486e5d42ebe15488e0ac6b386a1c4b3116ff1bde071d4faca5d1b88f20bc2d",
-      "lastmod": "2026-12-28"
+      "sha256": "a37a2af79196cfd95c01d6964b098c18d1ecee9725ccbe29cd5ad62087265cea",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/festo-qssf/": {
-      "sha256": "44beac70b1f7555e216a35bd65fb1cb9e59a73631eeb12f5941ebdf4d76acbd7",
-      "lastmod": "2026-12-28"
+      "sha256": "5de0627febc5bc1200bd080d9425a6be09c6cd616ec68e2d48e26497a667a250",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-3v210/": {
-      "sha256": "4666aca94002cff5cb5d4f4f3904f2cee35166f51de12cd03ffb21772b0025b8",
-      "lastmod": "2026-12-28"
+      "sha256": "e808dce707460bd40a487479b9559828bbecaff4cd9b590e71d092bbcf51d3c7",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-4v210/": {
-      "sha256": "9e22820167b70e90794c83bd79bbd51d0de18b2f7e47396f21ff90a6c4294a94",
-      "lastmod": "2026-12-28"
+      "sha256": "827c8eea62c6fd3e98a486feb68f0bd67fbd3523dda0cd25fa44e79b1f2440ab",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-4v220/": {
-      "sha256": "04b4c37e759c45be205a3ff4b64baaedeb2e344c16a492989380d94979fe35b9",
-      "lastmod": "2026-12-28"
+      "sha256": "a0ab9379dd06f4cca981939eade8f80b689f658d5bd6f926cee33416a8581aab",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-4v330c/": {
-      "sha256": "c0bc8bd47c3a27c78af4093ad3c5e5009cf2ebc4979c7aed810a451132957440",
-      "lastmod": "2026-12-28"
+      "sha256": "8bd6f1d89ed4b4a8e2cd1ba4155df49dbe3aea219082120cc3ade88f74522c2d",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-ac4010/": {
-      "sha256": "784909c27a3e360db580966a5cd1510a3bc55adebf8887f4ed53373f8b73ed58",
-      "lastmod": "2026-12-28"
+      "sha256": "6f1f943a633970f059ab6e35738e3a66abbcd4a2352f6133d17a0007f5529370",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-advu/": {
-      "sha256": "4bbbe6249ac332e06ff02bcb70920d9339f7cd866a3f2f8b94319cfd21a9b85d",
-      "lastmod": "2026-12-28"
+      "sha256": "0a42c4aee14148c5da703f2dc2b1640cc63a2d386ec6828221d4fd2685b6c4e4",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-dnc/": {
-      "sha256": "91399d81eafe2c86089054335554326f053ef314192bd4baf8dddc95948fceae",
-      "lastmod": "2026-12-28"
+      "sha256": "473070b0a83c146b65b88f194ed77eec68bc2540d27a9dcd704065a1362bdef7",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-hvff/": {
-      "sha256": "26d51c0566538ef027e39aa3c7e8367e5d9e6a16a24376d8f8c6b7f7cd46296f",
-      "lastmod": "2026-12-28"
+      "sha256": "8fc7ef61e85d04ad92f0aec21542b4f93a720667a28d7cd36af00415f7319118",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-mal/": {
-      "sha256": "ccbf7923d3f95d9c9fd336daede3c58a4d8bce94c908b627bc206031fe07f11c",
-      "lastmod": "2026-12-28"
+      "sha256": "0453990a6535c8a0c32da2ea5089e688ed3f4aeb1f7136017249f01fac3d3a4e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/jpc-sc/": {
-      "sha256": "7ba153062a19beed14e5844da80246d9805ea3417b5d60759ea22b609274ead2",
-      "lastmod": "2026-12-28"
+      "sha256": "00c40eeaf32b14cedcdccc1a4224f18cc1a56fc135f6d6121a8c01a8525d3303",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-bl72/": {
-      "sha256": "d9269b8f6943c965ca19c158d89c9ec235e6f6bf78293ae38ca50076cf20b2ad",
-      "lastmod": "2026-12-28"
+      "sha256": "8e1c3aca0a463e23de1dec2a5f228efe7169adead417e91d943224f3dbb11fa5",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-bl73/": {
-      "sha256": "5cc370b141e6ddccead0df01a35214e19cb8f49a0b1c3cd1ed01f84710099551",
-      "lastmod": "2026-12-28"
+      "sha256": "6c913d7cbadc4012ebfede96cab6e3d69a07ec0907b6844d8e34dc4014881341",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-bl74/": {
-      "sha256": "700e132a119f3e367393fd996fdd888fb9e7a987b4bac7fba24e8d22f6d8e3c8",
-      "lastmod": "2026-12-28"
+      "sha256": "1c19eb19a0aa8aca9992a627b9e7db6344f63d143c3fb1739dc342c54c514f70",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-t40/": {
-      "sha256": "590304c1f0e40d73529765c4aff75ee7af43c5bb1e79b3a24ace6f89ad8e6767",
-      "lastmod": "2026-12-28"
+      "sha256": "f171c8c4134f3d4dbaa5eafe4898ec5a2453f782c73fa31df5adf907a217ec6e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-v60/": {
-      "sha256": "c35d061e002898e5aa9ea52c97589dc27722a82ff32a7b6c9ae0e8143fd3ffe4",
-      "lastmod": "2026-12-28"
+      "sha256": "a8fbaba08d9c4ca067a8d9de7a9ce07f14dc9e2449c87be09720acb93d99e540",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-v61/": {
-      "sha256": "0cf9de2d0ff66afbc8b87797778a3701a7bb317cd3f8119705f4ad0f00a8f0ca",
-      "lastmod": "2026-12-28"
+      "sha256": "9146ed6cff6f70709c1519b515d19d7767fb044f1ba5a22ad92657e73763f12b",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/norgren-v63/": {
-      "sha256": "d27009fcd0867db510fd42af2b384601b6c29a7f9a76d8937700c7bd78140352",
-      "lastmod": "2026-12-28"
+      "sha256": "38655400df1816537e5d1515e3137441817f04ffd862ccb3589663c3cff89cf6",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/series/rexroth-hf03-lg/": {
-      "sha256": "a39a81aa7e60c01777453589e3cfe12b1a995e80b09676719a2d35edb343196f",
-      "lastmod": "2026-12-28"
+      "sha256": "5c49a2f676a7ecb0f747caffc20f748a786a8f60b003c3869eed4b22b38e9c1e",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/solenoid-valve-guide.html": {
-      "sha256": "16e59648b0f7bd05e8eba86f92396a24e145349de6277901df61f3726237651e",
-      "lastmod": "2026-12-28"
+      "sha256": "3e020f5e0824edaccf190a73d3897471fffd537debdc192e72090fc8bb8de3d5",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/solenoid-valves.html": {
-      "sha256": "2c9d1288e173dab08c541a2b72c21274bde4ac5826f07ad5b14067929a962500",
-      "lastmod": "2026-12-29"
+      "sha256": "642e9de84a8c43791859e0ddff74db6615d7583ca4c42f110e949a395d145aac",
+      "lastmod": "2026-12-30"
     },
     "https://jpciran.com/what-is-pneumatics-jpc.html": {
-      "sha256": "f490f57b006eaecc8a4e0d553b418118cb68fd8805ca2e0a8f37479b405d131c",
-      "lastmod": "2026-12-29"
+      "sha256": "398a6532e5c6bce1c3844768e783d2873dfb903fdf033cc4d69c1522171b09ed",
+      "lastmod": "2026-12-30"
     }
   }
 }
