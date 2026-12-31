@@ -215,9 +215,10 @@ const PRODUCTS_DATA = [
     "quotationState": "استعلام قیمت",
     "media": {
       "hasProductPhoto": false,
-      "imageUrl": null,
+      "imageUrl": "assets/images/products/jpc-4v210-08-24dc.svg",
+      "imageAlt": "کارت مشخصات فنی و شماتیک شیر برقی ۵/۲ تک بوبین جی پی سی مدل JPC-4V210-08-24DC — کد فنی JPC-4V210-08-24DC",
       "fallbackSchematicType": "valve-5-2",
-      "imageStatus": "svg_schematic_fallback"
+      "imageStatus": "technical_spec_svg"
     },
     "schematicType": "valve-5-2",
     "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
@@ -417,9 +418,10 @@ const PRODUCTS_DATA = [
     "quotationState": "استعلام قیمت",
     "media": {
       "hasProductPhoto": false,
-      "imageUrl": null,
+      "imageUrl": "assets/images/products/jpc-4v220-08-220ac.svg",
+      "imageAlt": "کارت مشخصات فنی و شماتیک شیر برقی ۵/۲ دو بوبین جی پی سی مدل JPC-4V220-08-220AC — کد فنی JPC-4V220-08-220AC",
       "fallbackSchematicType": "valve-5-2-double",
-      "imageStatus": "svg_schematic_fallback"
+      "imageStatus": "technical_spec_svg"
     },
     "schematicType": "valve-5-2-double",
     "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
@@ -615,9 +617,10 @@ const PRODUCTS_DATA = [
     "quotationState": "استعلام قیمت",
     "media": {
       "hasProductPhoto": false,
-      "imageUrl": null,
+      "imageUrl": "assets/images/products/jpc-4v330c-10-24dc.svg",
+      "imageAlt": "کارت مشخصات فنی و شماتیک شیر برقی ۵/۳ مرکز بسته جی پی سی مدل JPC-4V330C-10-24DC — کد فنی JPC-4V330C-10-24DC",
       "fallbackSchematicType": "valve-5-3",
-      "imageStatus": "svg_schematic_fallback"
+      "imageStatus": "technical_spec_svg"
     },
     "schematicType": "valve-5-3",
     "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
@@ -800,9 +803,10 @@ const PRODUCTS_DATA = [
     "quotationState": "استعلام قیمت",
     "media": {
       "hasProductPhoto": false,
-      "imageUrl": null,
+      "imageUrl": "assets/images/products/jpc-3v210-06-24dc.svg",
+      "imageAlt": "کارت مشخصات فنی و شماتیک شیر برقی ۳/۲ نرمال بسته جی پی سی مدل JPC-3V210-06-24DC — کد فنی JPC-3V210-06-24DC",
       "fallbackSchematicType": "valve-3-2",
-      "imageStatus": "svg_schematic_fallback"
+      "imageStatus": "technical_spec_svg"
     },
     "schematicType": "valve-3-2",
     "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
@@ -1015,9 +1019,10 @@ const PRODUCTS_DATA = [
     "quotationState": "استعلام قیمت",
     "media": {
       "hasProductPhoto": false,
-      "imageUrl": null,
+      "imageUrl": "assets/images/products/jpc-dnc-63-200-ppv-a.svg",
+      "imageAlt": "کارت مشخصات فنی و شماتیک جک استاندارد پنوماتیک جی پی سی مدل JPC-DNC-63-200-PPV-A — کد فنی JPC-DNC-63-200-PPV-A",
       "fallbackSchematicType": "cylinder-iso",
-      "imageStatus": "svg_schematic_fallback"
+      "imageStatus": "technical_spec_svg"
     },
     "schematicType": "cylinder-iso",
     "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -91133,7 +91138,8 @@ const PIM_CATALOG_META = {
       "draft": 454
     },
     "byImageResolution": {
-      "svg_schematic_fallback": 500
+      "svg_schematic_fallback": 495,
+      "technical_spec_svg": 5
     },
     "mergeStats": {
       "inserted": 0,

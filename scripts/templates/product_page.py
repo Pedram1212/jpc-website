@@ -430,16 +430,27 @@ def render_product_page(product: dict, all_products: list, families_by_id: dict)
     # Section C Gallery HTML
     media = product.get("media", {})
     svg_markup = get_schematic_svg(product.get("schematicType", "cylinder-iso"))
+    alt_text = media.get("imageAlt") or f"{product['titleFa']} - کد فنی {model_code}"
     if media.get("hasProductPhoto") and media.get("imageUrl"):
         gallery_visual_html = f"""
           <img
             src="{base_prefix}{esc(media['imageUrl'])}"
-            alt="{esc(product['titleFa'])} - کد فنی {esc(model_code)}"
-            style="max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 8px;"
+            alt="{esc(alt_text)}"
+            style="max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px;"
             loading="eager"
           />
         """
         gallery_badge_text = "تصویر محصول تأییدشده در مخزن JPC"
+    elif media.get("imageUrl"):
+        gallery_visual_html = f"""
+          <img
+            src="{base_prefix}{esc(media['imageUrl'])}"
+            alt="{esc(alt_text)}"
+            style="width: 100%; max-width: 560px; height: auto; object-fit: contain; border-radius: 8px;"
+            loading="eager"
+          />
+        """
+        gallery_badge_text = "کارت مشخصات فنی و شماتیک ISO 1219"
     else:
         gallery_visual_html = f"""
           <div style="width: 100%; max-width: 280px; color: #087F8C; padding: 1rem;">
