@@ -116,12 +116,12 @@
 | 17 | `DSBC-40-100-PPVA-N3` | `1376660` | جک پنوماتیک فستو DSBC قطر 40 کورس 100 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-ppva-n3/` |
 | 18 | `DSBC-40-160-PPVA-N3` | `1376662` | جک پنوماتیک فستو DSBC قطر 40 کورس 160 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-160-ppva-n3/` |
 | 19 | `DSBC-40-200-PPVA-N3` | `1376663` | جک پنوماتیک فستو DSBC قطر 40 mm کورس 200 mm (PPVA) | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-200-ppva-n3/` |
-| 20 | `DSBC-50-250-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/` |
-| 21 | `DSBC-63-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 63 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/` |
-| 22 | `DSBC-80-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 80 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-80-200-ppva-n3/` |
-| 23 | `DSBC-100-100-PPVA-N3` | `1384808` | جک پنوماتیک فستو DSBC قطر 100 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-100-100-ppva-n3/` |
-| 24 | `DSBC-125-100-PPVA-N3` | `1804960` | جک پنوماتیک فستو DSBC قطر 125 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-125-100-ppva-n3/` |
-| 25 | `DSBC-32-100-D3-PPVA-N3` | `3656519` | جک پنوماتیک فستو DSBC-D3 قطر 32 کورس 100 PPVA | **Festo** | `G1/8` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/` |
+| 20 | `DSBC-50-250-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA | **Festo** | `G1/4` | `0.4 – 12 bar` | `https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/` |
+| 21 | `DSBC-63-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 63 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.4 – 12 bar` | `https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/` |
+| 22 | `DSBC-80-200-PPVA-N3` | `—` | جک پنوماتیک فستو DSBC قطر 80 کورس 200 مدل PPVA | **Festo** | `G3/8` | `0.4 – 12 bar` | `https://jpciran.com/product/festo-dsbc-80-200-ppva-n3/` |
+| 23 | `DSBC-100-100-PPVA-N3` | `1384808` | جک پنوماتیک فستو DSBC قطر 100 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.4 – 12 bar` | `https://jpciran.com/product/festo-dsbc-100-100-ppva-n3/` |
+| 24 | `DSBC-125-100-PPVA-N3` | `1804960` | جک پنوماتیک فستو DSBC قطر 125 کورس 100 مدل PPVA | **Festo** | `G1/2` | `0.2 – 10 bar` | `https://jpciran.com/product/festo-dsbc-125-100-ppva-n3/` |
+| 25 | `DSBC-32-100-D3-PPVA-N3` | `3656519` | جک پنوماتیک فستو DSBC-D3 قطر 32 کورس 100 PPVA | **Festo** | `G1/8` | `0.8 – 12 bar` | `https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/` |
 | 26 | `DSBC-40-100-D3-PPVA-N3` | `3660623` | جک پنوماتیک فستو DSBC-D3 قطر 40 کورس 100 PPVA | **Festo** | `G1/4` | `0.6 – 12 bar` | `https://jpciran.com/product/festo-dsbc-40-100-d3-ppva-n3/` |
 | 27 | `QS-4` | `153031` | رابط مستقیم دوطرفه شیلنگ فستو QS-4 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-4/` |
 | 28 | `QS-6-100` | `130687` | رابط مستقیم دوطرفه شیلنگ فستو مدل QS-6-100 | **Festo** | `متریک / فشاری` | `-0.95 – 14 bar` | `https://jpciran.com/product/festo-qs-6-100/` |
@@ -172,7 +172,7 @@
 - **Category:** شیرهای کنترل جهت پنوماتیک / شیر برقی 5/2
 - **Port Size:** `G1/4 (1/4 اینچ)`
 - **Working Pressure:** `1.5 – 8 bar`
-- **Cross-Reference Candidates (Subject to Technical Check):** `Festo JMFH-5-1/4-B, Airtac 4V220-08, SMC SY5220-5LZD-02, Norgren V61B523A-A2`
+- **Cross-Reference Candidates (Subject to Technical Check):** `Festo JMFH-5-1/4-B, Airtac 4V220-08, SMC SY5220-5LZD-02`
 - **Technical Notes & Caveats:** این مدل از سری اختصاصی صنعتی JPC است که توسط شرکت جلالی پنوماتیک (JPC) تأمین می‌شود؛ ابعاد نهایی و مشخصات فنی پیش از ارسال و صدور پیش‌فاکتور با خریدار تأیید می‌گردد.
 - **Keywords:** جی پی سی، جلالی پنوماتیک، شیر برقی ۵/۲ دو بوبین، قطعات پنوماتیک، 4V220، شیر برقی ۵/۲ دو بوبین جی پی سی مدل JPC-4V220-08-220AC، JPC، JPC-4V220-08-220AC، شیرهای کنترل جهت پنوماتیک، شیر برقی 5/2
 
@@ -423,7 +423,7 @@
 - **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
 - **Port Size:** `G1/4`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.4 – 12 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `استعلام بررسی مهندسی از واحد فنی JPC`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 50، کورس 250، PPVA، جک پنوماتیک فستو DSBC قطر 50 کورس 250 مدل PPVA، Festo، DSBC-50-250-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
@@ -437,7 +437,7 @@
 - **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
 - **Port Size:** `G3/8`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.4 – 12 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `JPC-DNC-63-200-PPV-A`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 63، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 63 کورس 200 مدل PPVA، Festo، DSBC-63-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
@@ -451,7 +451,7 @@
 - **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
 - **Port Size:** `G3/8`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.4 – 12 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `استعلام بررسی مهندسی از واحد فنی JPC`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 80، کورس 200، PPVA، جک پنوماتیک فستو DSBC قطر 80 کورس 200 مدل PPVA، Festo، DSBC-80-200-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
@@ -465,7 +465,7 @@
 - **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
 - **Port Size:** `G1/2`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.4 – 12 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `استعلام بررسی مهندسی از واحد فنی JPC`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 100، کورس 100، PPVA، جک پنوماتیک فستو DSBC قطر 100 کورس 100 مدل PPVA، Festo، DSBC-100-100-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
@@ -479,7 +479,7 @@
 - **Series / Family:** `DSBC` (`https://jpciran.com/series/festo-dsbc/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد ISO 15552
 - **Port Size:** `G1/2`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.2 – 10 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `استعلام بررسی مهندسی از واحد فنی JPC`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک فستو، سیلندر فستو، جک دوطرفه، جک ISO15552، جک قطر 125، کورس 100، PPVA، جک پنوماتیک فستو DSBC قطر 125 کورس 100 مدل PPVA، Festo، DSBC-125-100-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد ISO 15552
@@ -493,7 +493,7 @@
 - **Series / Family:** `DSBC-D3` (`https://jpciran.com/series/festo-dsbc-d3/`)
 - **Category:** جک و سیلندر پنوماتیک / جک استاندارد سه‌شیار D3
 - **Port Size:** `G1/8`
-- **Working Pressure:** `0.6 – 12 bar`
+- **Working Pressure:** `0.8 – 12 bar`
 - **Cross-Reference Candidates (Subject to Technical Check):** `استعلام بررسی مهندسی از واحد فنی JPC`
 - **Technical Notes & Caveats:** مشخصات پایه این مدل بر اساس کاتالوگ فنی درج شده است؛ قیمت، موجودی، تصویر واقعی و دیتاشیت دقیق نسخه را پیش از سفارش با کارشناس JPC تطبیق دهید.
 - **Keywords:** جک D3 فستو، DSBC سه شیار، شیار سنسور، جک قطر 32، کورس 100، جک پنوماتیک فستو DSBC-D3 قطر 32 کورس 100 PPVA، Festo، DSBC-32-100-D3-PPVA-N3، جک و سیلندر پنوماتیک، جک استاندارد سه‌شیار D3

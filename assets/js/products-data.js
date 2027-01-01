@@ -360,14 +360,12 @@ const PRODUCTS_DATA = [
     "equivalentTo": [
       "Festo JMFH-5-1/4-B",
       "Airtac 4V220-08",
-      "SMC SY5220-5LZD-02",
-      "Norgren V61B523A-A2"
+      "SMC SY5220-5LZD-02"
     ],
     "equivalentCodes": [
       "Festo JMFH-5-1/4-B",
       "Airtac 4V220-08",
-      "SMC SY5220-5LZD-02",
-      "Norgren V61B523A-A2"
+      "SMC SY5220-5LZD-02"
     ],
     "jpcAlternativeId": null,
     "jpcAlternativeCode": null,
@@ -390,13 +388,6 @@ const PRODUCTS_DATA = [
         "targetSku": "SMC-SY5220-5LZD-02",
         "targetModel": "SMC SY5220-5LZD-02",
         "targetBrand": "SMC",
-        "tier": "unverified_candidate",
-        "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، عملکرد شیر، نوع تحریک (تک‌بوبین یا دوبوبین)، سایز و نوع رزوه پورت، ولتاژ نامی بوبین، دبی عبوری و ابعاد نصب را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
-      },
-      {
-        "targetSku": "NORGREN-V61B523A-A2",
-        "targetModel": "Norgren V61B523A-A2",
-        "targetBrand": "Norgren",
         "tier": "unverified_candidate",
         "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی؛ پیش از جایگزینی، عملکرد شیر، نوع تحریک (تک‌بوبین یا دوبوبین)، سایز و نوع رزوه پورت، ولتاژ نامی بوبین، دبی عبوری و ابعاد نصب را با دیتاشیت سازنده یا کارشناس JPC تطبیق دهید."
       }
@@ -2110,6 +2101,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -2299,6 +2294,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -2492,6 +2491,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -2681,6 +2684,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -2874,6 +2881,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -3063,6 +3074,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -3256,6 +3271,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -3445,6 +3464,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -3638,6 +3661,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -3756,7 +3783,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -3785,7 +3812,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -3823,6 +3850,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -3942,7 +3973,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -3971,7 +4002,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -4009,6 +4040,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -4141,7 +4176,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -4170,7 +4205,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -4208,6 +4243,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -4327,7 +4366,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -4356,7 +4395,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -4398,6 +4437,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -4518,7 +4561,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -4547,7 +4590,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -4589,6 +4632,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -4709,7 +4756,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -4738,7 +4785,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -8591,6 +8638,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -8780,6 +8831,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -8973,6 +9028,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -9162,6 +9221,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -9355,6 +9418,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -9544,6 +9611,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -9737,6 +9808,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -9926,6 +10001,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -10119,6 +10198,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -10308,6 +10391,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -10501,6 +10588,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -10690,6 +10781,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -10883,6 +10978,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -11072,6 +11171,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -11265,6 +11368,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -11454,6 +11561,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -11647,6 +11758,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -11836,6 +11951,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -12029,6 +12148,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -12218,6 +12341,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -12411,6 +12538,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -12600,6 +12731,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -12793,6 +12928,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -12982,6 +13121,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -13175,6 +13318,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -13364,6 +13511,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -13557,6 +13708,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -13746,6 +13901,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -13939,6 +14098,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -14128,6 +14291,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -14321,6 +14488,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -14510,6 +14681,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -14703,6 +14878,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -14892,6 +15071,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -15085,6 +15268,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -15274,6 +15461,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -15467,6 +15658,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -15656,6 +15851,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -15849,6 +16048,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -16038,6 +16241,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -16231,6 +16438,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -16420,6 +16631,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -16613,6 +16828,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -16802,6 +17021,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -16995,6 +17218,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -17184,6 +17411,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -17377,6 +17608,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -17566,6 +17801,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -17759,6 +17998,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -17948,6 +18191,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -18141,6 +18388,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -18330,6 +18581,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -18523,6 +18778,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -18712,6 +18971,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -18905,6 +19168,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -19094,6 +19361,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -19287,6 +19558,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -19476,6 +19751,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -19669,6 +19948,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -19858,6 +20141,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -20051,6 +20338,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -20240,6 +20531,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -20433,6 +20728,10 @@ const PRODUCTS_DATA = [
         "value": "دوطرفه / Double-acting"
       },
       {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
+      },
+      {
         "label": "استاندارد مرجع",
         "value": "ISO 15552"
       },
@@ -20551,7 +20850,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -20580,7 +20879,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -20618,6 +20917,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -20737,7 +21040,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -20766,7 +21069,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -20804,6 +21107,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -20923,7 +21230,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -20952,7 +21259,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -20990,6 +21297,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -21109,7 +21420,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -21138,7 +21449,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -21176,6 +21487,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -21295,7 +21610,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -21324,7 +21639,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -21362,6 +21677,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -21481,7 +21800,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -21510,7 +21829,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -21548,6 +21867,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -21667,7 +21990,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -21696,7 +22019,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -21734,6 +22057,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -21853,7 +22180,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -21882,7 +22209,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -21920,6 +22247,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22039,7 +22370,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22068,7 +22399,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -22106,6 +22437,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22225,7 +22560,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22254,7 +22589,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -22292,6 +22627,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22411,7 +22750,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22440,7 +22779,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -22478,6 +22817,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22597,7 +22940,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22626,7 +22969,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -22664,6 +23007,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22783,7 +23130,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22812,7 +23159,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -22850,6 +23197,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -22969,7 +23320,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -22998,7 +23349,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23036,6 +23387,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -23155,7 +23510,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -23184,7 +23539,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23222,6 +23577,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -23341,7 +23700,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -23370,7 +23729,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23408,6 +23767,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -23527,7 +23890,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -23556,7 +23919,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23594,6 +23957,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -23713,7 +24080,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -23742,7 +24109,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23780,6 +24147,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -23899,7 +24270,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -23928,7 +24299,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -23966,6 +24337,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -24085,7 +24460,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -24114,7 +24489,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -24152,6 +24527,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -24271,7 +24650,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -24300,7 +24679,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -24338,6 +24717,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -24457,7 +24840,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -24486,7 +24869,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -24524,6 +24907,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -24643,7 +25030,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -24672,7 +25059,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -24710,6 +25097,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -24829,7 +25220,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -24858,7 +25249,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -24896,6 +25287,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25015,7 +25410,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25044,7 +25439,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -25082,6 +25477,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25201,7 +25600,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25230,7 +25629,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -25268,6 +25667,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25387,7 +25790,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25416,7 +25819,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -25454,6 +25857,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25573,7 +25980,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25602,7 +26009,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -25640,6 +26047,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25759,7 +26170,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25788,7 +26199,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -25826,6 +26237,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -25945,7 +26360,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -25974,7 +26389,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26012,6 +26427,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -26131,7 +26550,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -26160,7 +26579,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26198,6 +26617,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -26317,7 +26740,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -26346,7 +26769,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26384,6 +26807,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -26503,7 +26930,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -26532,7 +26959,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26570,6 +26997,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -26689,7 +27120,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -26718,7 +27149,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26756,6 +27187,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -26875,7 +27310,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/4",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -26904,7 +27339,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -26942,6 +27377,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27061,7 +27500,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -27090,7 +27529,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -27128,6 +27567,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27247,7 +27690,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -27276,7 +27719,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -27314,6 +27757,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27433,7 +27880,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -27462,7 +27909,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -27500,6 +27947,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27619,7 +28070,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -27648,7 +28099,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -27686,6 +28137,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27805,7 +28260,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -27834,7 +28289,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -27872,6 +28327,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -27991,7 +28450,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28020,7 +28479,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28058,6 +28517,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -28177,7 +28640,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28206,7 +28669,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28244,6 +28707,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -28363,7 +28830,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28392,7 +28859,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28430,6 +28897,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -28549,7 +29020,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28578,7 +29049,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28616,6 +29087,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -28735,7 +29210,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28764,7 +29239,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28802,6 +29277,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -28921,7 +29400,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -28950,7 +29429,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -28988,6 +29467,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -29107,7 +29590,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -29136,7 +29619,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -29174,6 +29657,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -29293,7 +29780,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -29322,7 +29809,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -29360,6 +29847,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -29479,7 +29970,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -29508,7 +29999,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -29546,6 +30037,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -29665,7 +30160,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -29694,7 +30189,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -29732,6 +30227,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -29851,7 +30350,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -29880,7 +30379,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -29918,6 +30417,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30037,7 +30540,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30066,7 +30569,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -30104,6 +30607,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30223,7 +30730,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30252,7 +30759,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -30290,6 +30797,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30409,7 +30920,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30438,7 +30949,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -30476,6 +30987,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30595,7 +31110,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30624,7 +31139,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -30662,6 +31177,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30781,7 +31300,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30810,7 +31329,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -30848,6 +31367,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -30967,7 +31490,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -30996,7 +31519,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31034,6 +31557,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -31153,7 +31680,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -31182,7 +31709,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31220,6 +31747,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -31339,7 +31870,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -31368,7 +31899,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31406,6 +31937,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -31525,7 +32060,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -31554,7 +32089,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31592,6 +32127,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -31655,7 +32194,7 @@ const PRODUCTS_DATA = [
         "targetModel": "JPC-DNC-63-200-PPV-A",
         "targetBrand": "JPC",
         "tier": "unverified_candidate",
-        "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی با قطر اسمی 63mm، کورس 200mm و پورت G3/8 (سری ISO 15552)؛ نوع شیار سنسور، ضربه‌گیر (PPV در برابر PPS)، جنس آب‌بند و ابعاد نصب را پیش از سفارش با کارشناس JPC تطبیق دهید."
+        "engineeringNoteFa": "نیازمند بررسی مهندسی: ضربه‌گیر مدل مبدأ PPS (پنوماتیک خودتنظیم) است، اما JPC-DNC-63-200-PPV-A ضربه‌گیر PPV (پنوماتیک قابل تنظیم) دارد؛ نوع ضربه‌گیر، شیار سنسور، جنس آب‌بند و ابعاد نصب را پیش از هر جایگزینی واحد فنی JPC بررسی کند. گزینه پیشنهادی برای بررسی فنی با قطر اسمی 63mm، کورس 200mm و پورت G3/8 (سری ISO 15552)؛ نوع شیار سنسور، ضربه‌گیر (PPV در برابر PPS)، جنس آب‌بند و ابعاد نصب را پیش از سفارش با کارشناس JPC تطبیق دهید."
       }
     ],
     "seo": {
@@ -31724,7 +32263,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -31753,7 +32292,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31791,6 +32330,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -31910,7 +32453,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -31939,7 +32482,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -31977,6 +32520,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -32096,7 +32643,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -32125,7 +32672,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -32163,6 +32710,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -32282,7 +32833,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -32311,7 +32862,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -32349,6 +32900,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -32468,7 +33023,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -32497,7 +33052,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -32535,6 +33090,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -32654,7 +33213,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -32683,7 +33242,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -32721,6 +33280,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -32840,7 +33403,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -32869,7 +33432,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -32907,6 +33470,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33026,7 +33593,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33055,7 +33622,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -33093,6 +33660,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33212,7 +33783,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33241,7 +33812,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -33279,6 +33850,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33398,7 +33973,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33427,7 +34002,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -33465,6 +34040,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33584,7 +34163,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33613,7 +34192,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -33651,6 +34230,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33770,7 +34353,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33799,7 +34382,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -33837,6 +34420,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -33956,7 +34543,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -33985,7 +34572,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34023,6 +34610,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -34142,7 +34733,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -34171,7 +34762,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34209,6 +34800,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -34328,7 +34923,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -34357,7 +34952,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34395,6 +34990,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -34514,7 +35113,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -34543,7 +35142,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34581,6 +35180,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -34700,7 +35303,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -34729,7 +35332,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34767,6 +35370,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -34886,7 +35493,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -34915,7 +35522,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -34953,6 +35560,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -35072,7 +35683,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -35101,7 +35712,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -35139,6 +35750,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -35258,7 +35873,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -35287,7 +35902,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -35325,6 +35940,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -35444,7 +36063,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -35473,7 +36092,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -35511,6 +36130,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -35630,7 +36253,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -35659,7 +36282,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -35697,6 +36320,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -35816,7 +36443,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -35845,7 +36472,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -35883,6 +36510,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36002,7 +36633,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36031,7 +36662,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36069,6 +36700,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36188,7 +36823,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36217,7 +36852,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36255,6 +36890,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36374,7 +37013,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36403,7 +37042,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36441,6 +37080,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36560,7 +37203,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36589,7 +37232,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36627,6 +37270,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36746,7 +37393,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36775,7 +37422,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36813,6 +37460,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -36932,7 +37583,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -36961,7 +37612,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -36999,6 +37650,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -37118,7 +37773,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -37147,7 +37802,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -37185,6 +37840,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -37304,7 +37963,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -37333,7 +37992,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -37371,6 +38030,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -37490,7 +38153,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -37519,7 +38182,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -37557,6 +38220,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -37676,7 +38343,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -37705,7 +38372,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -37743,6 +38410,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -37862,7 +38533,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -37891,7 +38562,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -37929,6 +38600,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38048,7 +38723,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -38077,7 +38752,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -38115,6 +38790,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38234,7 +38913,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -38263,7 +38942,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -38301,6 +38980,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38420,7 +39103,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -38449,7 +39132,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -38487,6 +39170,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38606,7 +39293,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -38635,7 +39322,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -38673,6 +39360,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38792,7 +39483,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -38821,7 +39512,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -38859,6 +39550,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -38978,7 +39673,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39007,7 +39702,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39045,6 +39740,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -39164,7 +39863,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39193,7 +39892,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39231,6 +39930,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -39350,7 +40053,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39379,7 +40082,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39417,6 +40120,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -39536,7 +40243,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39565,7 +40272,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39603,6 +40310,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -39722,7 +40433,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39751,7 +40462,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39789,6 +40500,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -39908,7 +40623,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G3/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -39937,7 +40652,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -39975,6 +40690,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -40094,7 +40813,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -40123,7 +40842,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -40165,6 +40884,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -40285,7 +41008,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -40314,7 +41037,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -40356,6 +41079,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -40476,7 +41203,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -40505,7 +41232,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -40547,6 +41274,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -40667,7 +41398,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -40696,7 +41427,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -40738,6 +41469,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -40858,7 +41593,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -40887,7 +41622,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -40929,6 +41664,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -41049,7 +41788,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -41078,7 +41817,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -41120,6 +41859,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -41240,7 +41983,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -41269,7 +42012,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -41311,6 +42054,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -41431,7 +42178,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -41460,7 +42207,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -41502,6 +42249,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -41622,7 +42373,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -41651,7 +42402,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -41693,6 +42444,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -41813,7 +42568,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -41842,7 +42597,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -41884,6 +42639,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42004,7 +42763,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42033,7 +42792,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -42075,6 +42834,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42195,7 +42958,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42224,7 +42987,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -42266,6 +43029,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42386,7 +43153,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42415,7 +43182,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -42457,6 +43224,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42577,7 +43348,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42606,7 +43377,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -42648,6 +43419,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42768,7 +43543,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42797,7 +43572,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -42839,6 +43614,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -42959,7 +43738,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -42988,7 +43767,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43030,6 +43809,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -43150,7 +43933,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -43179,7 +43962,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43221,6 +44004,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -43341,7 +44128,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -43370,7 +44157,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43412,6 +44199,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -43532,7 +44323,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -43561,7 +44352,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43603,6 +44394,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -43723,7 +44518,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -43752,7 +44547,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43794,6 +44589,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -43914,7 +44713,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -43943,7 +44742,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -43985,6 +44784,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -44105,7 +44908,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -44134,7 +44937,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -44176,6 +44979,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -44296,7 +45103,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.4 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -44325,7 +45132,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.4 – 12 bar"
     },
     "specs": [
       {
@@ -44367,6 +45174,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -44487,7 +45298,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -44516,7 +45327,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -44558,6 +45369,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -44678,7 +45493,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -44707,7 +45522,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -44749,6 +45564,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -44869,7 +45688,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -44898,7 +45717,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -44940,6 +45759,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -45060,7 +45883,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -45089,7 +45912,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -45131,6 +45954,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -45251,7 +46078,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -45280,7 +46107,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -45322,6 +46149,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -45442,7 +46273,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -45471,7 +46302,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -45513,6 +46344,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -45633,7 +46468,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -45662,7 +46497,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -45704,6 +46539,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -45824,7 +46663,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -45853,7 +46692,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -45895,6 +46734,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46015,7 +46858,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46044,7 +46887,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -46086,6 +46929,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46206,7 +47053,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46235,7 +47082,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -46277,6 +47124,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46397,7 +47248,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46426,7 +47277,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -46468,6 +47319,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46588,7 +47443,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46617,7 +47472,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -46659,6 +47514,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46779,7 +47638,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46808,7 +47667,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -46850,6 +47709,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -46970,7 +47833,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -46999,7 +47862,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47041,6 +47904,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -47161,7 +48028,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -47190,7 +48057,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47232,6 +48099,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -47352,7 +48223,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -47381,7 +48252,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47423,6 +48294,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -47543,7 +48418,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -47572,7 +48447,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47614,6 +48489,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -47734,7 +48613,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -47763,7 +48642,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47805,6 +48684,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -47925,7 +48808,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -47954,7 +48837,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -47996,6 +48879,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -48116,7 +49003,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -48145,7 +49032,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -48187,6 +49074,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -48307,7 +49198,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -48336,7 +49227,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -48378,6 +49269,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -48498,7 +49393,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -48527,7 +49422,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -48569,6 +49464,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -48689,7 +49588,7 @@ const PRODUCTS_DATA = [
       "سری DSBC"
     ],
     "portSize": "G1/2",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.2 – 10 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد ISO 15552",
     "cylinderType": "جک استاندارد ISO 15552 (ISO 15552)",
@@ -48718,7 +49617,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.2 – 10 bar"
     },
     "specs": [
       {
@@ -48760,6 +49659,10 @@ const PRODUCTS_DATA = [
       {
         "label": "نوع عملکرد (Actuation)",
         "value": "دوطرفه / Double-acting"
+      },
+      {
+        "label": "محدوده دمای محیط (Ambient temperature)",
+        "value": "–20 … +80 °C"
       },
       {
         "label": "استاندارد مرجع",
@@ -48880,7 +49783,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -48909,7 +49812,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -49067,7 +49970,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -49096,7 +49999,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -49254,7 +50157,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -49283,7 +50186,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -49441,7 +50344,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -49470,7 +50373,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -49628,7 +50531,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -49657,7 +50560,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -49815,7 +50718,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -49844,7 +50747,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50002,7 +50905,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50031,7 +50934,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50189,7 +51092,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50218,7 +51121,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50376,7 +51279,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50405,7 +51308,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50563,7 +51466,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50592,7 +51495,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50750,7 +51653,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50779,7 +51682,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -50937,7 +51840,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -50966,7 +51869,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -51124,7 +52027,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -51153,7 +52056,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -51311,7 +52214,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -51340,7 +52243,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -51498,7 +52401,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -51527,7 +52430,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -51685,7 +52588,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -51714,7 +52617,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -51872,7 +52775,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -51901,7 +52804,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52059,7 +52962,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -52088,7 +52991,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52246,7 +53149,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -52275,7 +53178,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52433,7 +53336,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -52462,7 +53365,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52620,7 +53523,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -52649,7 +53552,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52807,7 +53710,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -52836,7 +53739,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -52994,7 +53897,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53023,7 +53926,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -53181,7 +54084,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53210,7 +54113,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -53368,7 +54271,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53397,7 +54300,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -53555,7 +54458,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53584,7 +54487,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -53742,7 +54645,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53771,7 +54674,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -53929,7 +54832,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -53958,7 +54861,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -54116,7 +55019,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -54145,7 +55048,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -54303,7 +55206,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -54332,7 +55235,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -54490,7 +55393,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -54519,7 +55422,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -54677,7 +55580,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -54706,7 +55609,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -54864,7 +55767,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -54893,7 +55796,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -55051,7 +55954,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -55080,7 +55983,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {
@@ -55238,7 +56141,7 @@ const PRODUCTS_DATA = [
       "سری DSBC-D3"
     ],
     "portSize": "G1/8",
-    "pressureRange": "0.6 – 12 bar",
+    "pressureRange": "0.8 – 12 bar",
     "voltage": "",
     "valveConfiguration": "جک استاندارد سه‌شیار D3",
     "cylinderType": "جک استاندارد سه‌شیار D3 (ISO 15552)",
@@ -55267,7 +56170,7 @@ const PRODUCTS_DATA = [
       "packQuantity": null,
       "packQuantityCaveatFa": null,
       "flowRateLMin": null,
-      "pressureRange": "0.6 – 12 bar"
+      "pressureRange": "0.8 – 12 bar"
     },
     "specs": [
       {

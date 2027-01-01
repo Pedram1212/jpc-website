@@ -633,6 +633,11 @@ def check_structured_data(report: GateReport, pages: dict):
                                     f"{rel} BreadcrumbList item #{li_idx}: missing name='{name}' or item='{item_str}'"
                                 )
 
+                if "inLanguage" in obj and obj["inLanguage"] != "fa-IR":
+                    failures.append(
+                        f"{rel}: JSON-LD block #{idx}: inLanguage must be 'fa-IR', got {obj['inLanguage']!r}"
+                    )
+
                 if "Organization" in types:
                     page_has_org = True
                     founder = obj.get("founder")
@@ -656,7 +661,7 @@ def check_structured_data(report: GateReport, pages: dict):
         "c",
         "Structured data (JSON-LD) checks",
         len(failures) == 0,
-        f"validated {total_blocks} JSON-LD blocks across {len(pages)} pages ({org_pages} pages with Organization.founder)",
+        f"validated {total_blocks} JSON-LD blocks across {len(pages)} pages ({org_pages} pages with Organization.founder; inLanguage fa-IR checked)",
         failures,
     )
 

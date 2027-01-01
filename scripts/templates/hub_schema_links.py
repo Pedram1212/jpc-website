@@ -228,7 +228,7 @@ def add_collection_page(content: str, path: str) -> str:
             "@id": f"{expected}#collection",
             "name": _h1(content),
             "url": expected,
-            "inLanguage": "fa",
+            "inLanguage": "fa-IR",
             "description": _meta_description(content),
             "isPartOf": {"@id": f"{SITE_DOMAIN}/#website"},
             "publisher": {"@id": f"{SITE_DOMAIN}/#organization"},

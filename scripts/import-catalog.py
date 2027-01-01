@@ -105,7 +105,7 @@ JPC_ENRICHMENTS = {
         "valveFunction": "5/2 دو بوبین (حافظه‌دار - Double Solenoid Bistable)",
         "flowRateLMin": 890,
         "standards": ["ISO 228-1 (G1/4)", "IP65 DIN 43650B"],
-        "equivalentTo": ["Festo JMFH-5-1/4-B", "Airtac 4V220-08", "SMC SY5220-5LZD-02", "Norgren V61B523A-A2"],
+        "equivalentTo": ["Festo JMFH-5-1/4-B", "Airtac 4V220-08", "SMC SY5220-5LZD-02"],  # Norgren V61B523A-A2 removed: single solenoid/air spring (external pilot) per Norgren datasheet en 5.3.100, not equivalent to 5/2 double-solenoid JPC-4V220
         "datasheetUrl": "assets/docs/jpc-solenoid-valves-datasheet.pdf",
         "schematicType": "valve-5-2-double",
         "specs": [
@@ -610,7 +610,7 @@ def build_cross_references(row_id: int, brand_id: str, family: str, model_code: 
                 "targetModel": "JPC-DNC-63-200-PPV-A",
                 "targetBrand": "JPC",
                 "tier": "unverified_candidate",
-                "engineeringNoteFa": "گزینه پیشنهادی برای بررسی فنی با قطر اسمی 63mm، کورس 200mm و پورت G3/8 (سری ISO 15552)؛ نوع شیار سنسور، ضربه‌گیر (PPV در برابر PPS)، جنس آب‌بند و ابعاد نصب را پیش از سفارش با کارشناس JPC تطبیق دهید.",
+                "engineeringNoteFa": ("نیازمند بررسی مهندسی: ضربه‌گیر مدل مبدأ PPS (پنوماتیک خودتنظیم) است، اما JPC-DNC-63-200-PPV-A ضربه‌گیر PPV (پنوماتیک قابل تنظیم) دارد؛ نوع ضربه‌گیر، شیار سنسور، جنس آب‌بند و ابعاد نصب را پیش از هر جایگزینی واحد فنی JPC بررسی کند. " if "-PPSA-" in model_code else "") + "گزینه پیشنهادی برای بررسی فنی با قطر اسمی 63mm، کورس 200mm و پورت G3/8 (سری ISO 15552)؛ نوع شیار سنسور، ضربه‌گیر (PPV در برابر PPS)، جنس آب‌بند و ابعاد نصب را پیش از سفارش با کارشناس JPC تطبیق دهید.",
             })
     elif brand_id == "norgren" and family in ("V60", "V61", "V63"):
         is_single_sol = "دو سلونوئید" not in str(actuation_type or "")
@@ -634,6 +634,28 @@ def build_cross_references(row_id: int, brand_id: str, family: str, model_code: 
         })
 
     return xrefs
+
+
+# Festo DSBC catalogue https://www.festo.com/media/catalog/204310_documentation.pdf (2026/09),
+# p. 10 "Operating and environmental conditions". Pressure in bar by piston diameter.
+DSBC_PRESSURE_BY_BORE = {
+    32: "0.6 – 12 bar", 40: "0.6 – 12 bar",
+    50: "0.4 – 12 bar", 63: "0.4 – 12 bar", 80: "0.4 – 12 bar", 100: "0.4 – 12 bar",
+    125: "0.2 – 10 bar",
+}
+DSBC_D3_PRESSURE_BY_BORE = {
+    32: "0.8 – 12 bar", 40: "0.6 – 12 bar",
+    50: "0.4 – 12 bar", 63: "0.4 – 12 bar", 80: "0.4 – 12 bar", 100: "0.4 – 12 bar",
+    125: "0.2 – 10 bar",
+}
+
+
+def dsbc_pressure_range(family_code: str, bore_mm):
+    table = DSBC_D3_PRESSURE_BY_BORE if family_code == "DSBC-D3" else DSBC_PRESSURE_BY_BORE
+    try:
+        return table.get(float(bore_mm)) if bore_mm is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
 def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
@@ -725,7 +747,12 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
     if "pressureRange" in enrich:
         pressure_range = enrich["pressureRange"]
     elif family_code in ("DSBC", "DSBC-D3"):
-        pressure_range = "0.6 – 12 bar"
+        pressure_range = dsbc_pressure_range(family_code, bore_mm)
+        if pressure_range is None:
+            # Not specified by Festo for this bore: keep the existing value, do not invent one.
+            pressure_range = (existing_by_sku.get(canonical_sku) or {}).get("pressureRange")
+            if not pressure_range:
+                raise ValueError(f"{canonical_sku}: no Festo DSBC operating pressure for bore {bore_mm!r}")
     elif family_code.startswith("QS"):
         pressure_range = "-0.95 – 14 bar"
     elif family_code in ("V60", "V61", "V63"):
@@ -848,6 +875,9 @@ def normalize_record(raw: dict, existing_by_sku: dict) -> dict:
             specs_list.append({"label": "نوع ضربه‌گیر (Cushioning)", "value": cushioning})
         if actuation_type:
             specs_list.append({"label": "نوع عملکرد (Actuation)", "value": actuation_type})
+        if manufacturer_id == "festo" and family_code == "DSBC":
+            # Standard DSBC ambient temperature, Festo DSBC catalogue p. 10. Not added for D3.
+            specs_list.append({"label": "محدوده دمای محیط (Ambient temperature)", "value": "–20 … +80 °C"})
         if flow_rate is not None:
             specs_list.append({"label": "دبی اسمی (Flow Rate)", "value": f"{flow_rate} L/min"})
         if standards:
