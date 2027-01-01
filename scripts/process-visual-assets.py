@@ -161,7 +161,7 @@ def _short_port(port_str: str) -> str:
     m = re.match(r"^([GR]\d/\d|M\d+)", s)
     if m and "(" in s:
         return m.group(1)
-    return s if len(s) <= 24 else s[:23].rstrip() + "…"
+    return s if len(s) <= 28 else s[:27].rstrip() + "…"
 
 
 def _short_voltage(volt_str: str) -> str:
@@ -400,9 +400,22 @@ def _render_schematic_panel(prod: dict) -> str:
     <line x1="268" y1="214" x2="306" y2="214" stroke="#087F8C" stroke-width="2.4"/>
     <path d="M140 198 Q188 218 236 198" fill="none" stroke="#F28C28" stroke-width="2.2"/>
     <path d="M140 230 Q188 210 236 230" fill="none" stroke="#10243A" stroke-width="2.2"/>
-    <rect x="88" y="320" width="200" height="30" rx="15" fill="#E6F4F6" stroke="#087F8C" stroke-width="1.2"/>
-    <text x="188" y="339" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="12" font-weight="700" fill="#10243A">PORT: {port_short}</text>
+    <rect x="70" y="320" width="236" height="30" rx="15" fill="#E6F4F6" stroke="#087F8C" stroke-width="1.2"/>
+    <text x="188" y="339" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#10243A">PORT: {port_short}</text>
 """
+
+
+def _format_standards(standards: list, fallback: str, max_len: int = 36) -> str:
+    if standards:
+        joined = " · ".join(str(s).strip() for s in standards[:2] if str(s).strip())
+        if len(joined) <= max_len:
+            return joined
+        first = str(standards[0]).strip()
+        if len(first) <= max_len:
+            return first
+        return first[: max_len - 1].rstrip() + "…"
+    fb = str(fallback).strip()
+    return fb if len(fb) <= max_len else fb[: max_len - 1].rstrip() + "…"
 
 
 def _build_spec_rows(prod: dict) -> list[tuple[str, str]]:
@@ -429,30 +442,27 @@ def _build_spec_rows(prod: dict) -> list[tuple[str, str]]:
         rows.append(("BORE × STROKE", f"Ø{bore} × {stroke} mm{rod_str}"))
         rows.append(("PORT THREAD", port))
         rows.append(("PRESSURE", press))
-        std_val = " · ".join(standards[:2]) if standards else (cush or "Double-Acting")
-        rows.append(("STANDARD", std_val[:30]))
+        rows.append(("STANDARD", _format_standards(standards, cush or "Double-Acting")))
     elif vfunc:
         func_short = vfunc.split("(")[0].strip() if "(" in vfunc else vfunc
-        rows.append(("VALVE TYPE", func_short[:28]))
+        rows.append(("VALVE TYPE", func_short[:34]))
         rows.append(("PORT THREAD", port))
         rows.append(("COIL VOLTAGE", _short_voltage(volt)))
         flow_str = f" · {flow} L/min" if flow else ""
-        rows.append(("PRESSURE / FLOW", f"{press}{flow_str}"[:30]))
+        rows.append(("PRESSURE / FLOW", f"{press}{flow_str}"[:36]))
     elif tube:
         rows.append(("TUBE OD", f"{tube} mm"))
         rows.append(("PORT THREAD", port))
         rows.append(("PRESSURE", press))
-        std_val = " · ".join(standards[:2]) if standards else prod.get("family", "")
-        rows.append(("SERIES / STD", std_val[:30]))
+        rows.append(("SERIES / STD", _format_standards(standards, prod.get("family", ""))))
     else:
-        rows.append(("SERIES", str(prod.get("family") or "JPC")[:28]))
+        rows.append(("SERIES", str(prod.get("family") or "JPC")[:34]))
         rows.append(("PORT THREAD", port))
         rows.append(("PRESSURE", press))
         if flow:
             rows.append(("FLOW / SPEC", f"{flow} L/min"))
         else:
-            std_val = " · ".join(standards[:2]) if standards else str(prod.get("subCategory") or "Industrial")
-            rows.append(("SPECIFICATION", std_val[:30]))
+            rows.append(("SPECIFICATION", _format_standards(standards, prod.get("subCategory") or "Industrial")))
     return rows[:4]
 
 
@@ -581,12 +591,14 @@ def main() -> int:
         inbox_files = [p.name for p in sorted(INBOX_DIR.iterdir()) if p.is_file() and p.suffix.lower() in SUPPORTED_PHOTO_EXTS]
         print(f"[visual-assets] Dry-run inbox photos: {inbox_files}")
         candidates = [
-            get_product_slug(p) for p in products
+            p for p in products
             if p.get("publicationStatus") == "published"
             and not (p.get("media") or {}).get("hasProductPhoto")
             and not ((p.get("media") or {}).get("imageUrl") and (ROOT_DIR / p["media"]["imageUrl"]).is_file())
         ]
-        print(f"[visual-assets] Dry-run photo-less published candidates ({len(candidates)} total), next {args.max_svgs}: {candidates[:args.max_svgs]}")
+        candidates.sort(key=lambda p: (0 if p.get("brand") == "JPC" else 1))
+        candidate_slugs = [get_product_slug(p) for p in candidates]
+        print(f"[visual-assets] Dry-run photo-less published candidates ({len(candidate_slugs)} total), next {args.max_svgs}: {candidate_slugs[:args.max_svgs]}")
         return 0
 
     photos_done = process_inbox_photos(products)
