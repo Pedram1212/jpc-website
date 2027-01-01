@@ -44,7 +44,7 @@ class TestHubSchemaAndLinks(unittest.TestCase):
             url = h.SITE_DOMAIN + path
             self.assertEqual(c["url"], url, path)
             self.assertTrue(c["name"] and c["description"], path)
-            self.assertEqual(c["inLanguage"], "fa", path)
+            self.assertEqual(c["inLanguage"], "fa-IR", path)
             self.assertEqual(c["isPartOf"], {"@id": h.SITE_DOMAIN + "/#website"}, path)
             items = {n.get("@id"): n for n in graph if n.get("@type") == "ItemList"}
             self.assertIn(c["mainEntity"]["@id"], items, path)
