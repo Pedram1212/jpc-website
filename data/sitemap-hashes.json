@@ -3,28 +3,28 @@
   "normalization": "whitespace-collapsed-v1",
   "pages": {
     "https://jpciran.com/": {
-      "sha256": "56f00e7f2cf957b5782bec32b6d38276192cf66c338cc06776cd5805b2ba9126",
-      "lastmod": "2026-12-30"
+      "sha256": "ea926c7a07678b36a021b15243c700fdfd8897bda7b727a3a80ad58914eddb55",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/brands/bosch-rexroth/": {
-      "sha256": "1e51ce86b3a5f7f0b4bdf00f0f489379169d3d0d878cbc70b15a395afc4791cb",
-      "lastmod": "2026-12-30"
+      "sha256": "e938d27272647ace01f7b4bebd5951925bbe49f4dc1e9f17052c9cd1b33d5a71",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/brands/festo/": {
-      "sha256": "a27103269e087ac160f6d03d5e3df5268a26dbab7b222592bcf0732c4026f1c8",
-      "lastmod": "2026-12-30"
+      "sha256": "d083aab7a2ecc3751b0132f77caa5af176759d55530dc895511feec512bb1d20",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/brands/jpc/": {
-      "sha256": "a43ec002bf38e00b9b4d6b8b5c7e4e3adcfb0d23de1a3115c39c1480aef1e7df",
-      "lastmod": "2026-12-30"
+      "sha256": "eac75e05c0626c6da05a4483406fdb9c6feb657a4138ada9f50087195c593550",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/brands/norgren/": {
-      "sha256": "947f338f9f996e26e1e36bdf8ec5aa2d3e78f72c97916cf5a9278529d7859ee1",
-      "lastmod": "2026-12-30"
+      "sha256": "9d6c038259a296473ba62fb24e0791037ea6e9cb7946901abe565db93624f80c",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/compare/": {
-      "sha256": "804f71781868822c58f5a387975a0eb638ed74d4861c969af08d615334089c0a",
-      "lastmod": "2026-12-30"
+      "sha256": "582a6e622842488d64ece404b1bec110eda5db0ccddbb08b8499bea68cc054c9",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/compare/festo-dsbc-vs-iso-15552-cylinders/": {
       "sha256": "e836935822acbe4ca9f354530ede7b24fe40e065837c853dbd7b1417a00cc334",
@@ -87,8 +87,8 @@
       "lastmod": "2026-12-30"
     },
     "https://jpciran.com/pneumatic-cylinders.html": {
-      "sha256": "3947860afced3cbb788a2c1d90b16deaff87e1b8dd3ca4b4c3e531b40d1781fd",
-      "lastmod": "2026-12-30"
+      "sha256": "dec8e6f4200cddf68e1d1afb89e28f9aa71f78ee4db25b8f0e4576e22fc15826",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/pneumatics-lalehzar-tehran.html": {
       "sha256": "5cec0b2ee6a6a6c5edf900e12748d1d89542746f7e74a160e231e309f8d0f516",
@@ -111,16 +111,16 @@
       "lastmod": "2026-12-29"
     },
     "https://jpciran.com/product/festo-dsbc-100-100-ppva-n3/": {
-      "sha256": "8f24fb64936fa43d555b28708fd31526f9a6fba9b8d1ad2c413bfa86893b3272",
-      "lastmod": "2026-12-28"
+      "sha256": "642fb070f4cfd38eef96116b9154fb35e6952fbc3038d39010221c1039915a17",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-dsbc-125-100-ppva-n3/": {
-      "sha256": "45e7ffdb4bd811d1bb5e4e33df78408ceab0d74f82d27d6c51ef44cd1fbe5f24",
-      "lastmod": "2026-12-28"
+      "sha256": "0c1357f69a77e1e5f284e1a186f5e0c94883353801bf1ba4bfc299477199b65b",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-dsbc-32-100-d3-ppva-n3/": {
-      "sha256": "101ed3aeef348c2fbcca939362ed9ff69a82cb1548164c9d0ceb1e48c808e4bf",
-      "lastmod": "2026-12-30"
+      "sha256": "879db4c1ca82c7a4f7288df180a3d339889aa2992041f059fb2e43a2ac1ebd14",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-dsbc-32-100-ppsa-n3/": {
       "sha256": "48872d609c13bbd96615cba85845f209847d046e385890908eca07960c7a47b2",
@@ -163,16 +163,16 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/product/festo-dsbc-50-250-ppva-n3/": {
-      "sha256": "f91e622bd5114c6151ebba2a93a71069220c21deb638e68972bab07e309a2e88",
-      "lastmod": "2026-12-30"
+      "sha256": "744a7be35ecd3299c4a0bef9dffef73ee460f0adda83c810fbcb856ca28b3d60",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-dsbc-63-200-ppva-n3/": {
-      "sha256": "c6c3cdf03b9ad6ebe80039d500a139a05dac2d65229f5d6455bb3f398d003e6c",
-      "lastmod": "2026-12-28"
+      "sha256": "93722aa62793e3a8019d0b188480011810e39d45f869ded73468d1ba023e3e92",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-dsbc-80-200-ppva-n3/": {
-      "sha256": "e12a6c987c3cc79444cea1fffb00de2d0661cf9fee686f51ad3aa761932bdf00",
-      "lastmod": "2026-12-28"
+      "sha256": "eb9921b1337d00dd3a03ffba27eaea984b09bd6fe530bdf9b358434fd9155eb8",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/festo-qs-4/": {
       "sha256": "c05efca0f1758b9a553565204a5ac392abd8ed324bf1af1aebae742e2085ed7d",
@@ -211,7 +211,7 @@
       "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/jpc-4v220-08-220ac/": {
-      "sha256": "f8ebaa498ed640ea132b47eac2b9032488947412e70d36f757b54040d28a6ef3",
+      "sha256": "cb518ecc6a5fdddee5265a3cee17d793e253cb41f48dd2aac7491f1fd0bb52ba",
       "lastmod": "2026-12-31"
     },
     "https://jpciran.com/product/jpc-4v330c-10-24dc/": {
@@ -279,48 +279,48 @@
       "lastmod": "2026-12-28"
     },
     "https://jpciran.com/products/": {
-      "sha256": "98bbc64c3c8db20ab7e9bb47a6bcf8e60fbdb269dc1c3bb70f0cda6b638398f4",
-      "lastmod": "2026-12-30"
+      "sha256": "6dd5c9e7a168210f76ee57a480bfc9e3fa472f3ad1e35c717f054e2d465907df",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/air-preparation/": {
-      "sha256": "885ef1570e75095b12c4d42f3513b19b9d3dee62e823d934c2f6c4757933b494",
-      "lastmod": "2026-12-30"
+      "sha256": "348ee22116c2b4e72e0233f50e640314e823ab6b55337b3cfa88acfcdf1002c3",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/flow-control-valves/": {
-      "sha256": "cebba1ef02fcf11d8b7b66fc431c64bb4b9deb9241fe509ce41cccf251311165",
-      "lastmod": "2026-12-30"
+      "sha256": "4f00ffd5aa36192d5bd4084596f2224aed73acb8d7fbf4b86d8ac05890935325",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/pneumatic-cylinders/": {
-      "sha256": "c6baf0e917fb1dc79cf4002a877cfcd3c2fc26f68a2fdd45b412c0ae6f5fb75e",
-      "lastmod": "2026-12-30"
+      "sha256": "e4428fdf0aacb9d4352a87ecce1445af5866eaf503ad8499bfb69c5a52547a18",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/pneumatic-fittings/": {
-      "sha256": "af9436c1cb404c6e1522d7b1e5a988ffcd870e2065b7e30cb1e86e9f809c1351",
-      "lastmod": "2026-12-30"
+      "sha256": "c4b58b98b869c7e08acea796cfa3e1c14be4cd3cdb4c903559d277b11601df70",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/pneumatic-tubing/": {
-      "sha256": "27fdd7b114e48bd014740874aa04563f3a079910a96d932d011c8c8a84fd70aa",
-      "lastmod": "2026-12-30"
+      "sha256": "a5804d89507a38673b4533a8b360844faebd085f134901eb25955455c3cc3c98",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/pressure-regulators/": {
-      "sha256": "143047c9b9ba27fa2a0c6f6b19d0c635d4c5050d1206fb8d64ff8bc42bef5a92",
-      "lastmod": "2026-12-30"
+      "sha256": "e8b0ddbd3206ae90061857e503c3d2273c5f0961d0de7cce6bb15e0886e50dab",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/silencers-exhaust/": {
-      "sha256": "8ec200b889225f39292d3969c79fea102c56c840bf69fb4d77b16957028873eb",
-      "lastmod": "2026-12-30"
+      "sha256": "713b7ecbb3c8fdf01992ae83204c776f364133826d756c58573122261b6b548f",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/products/solenoid-valves/": {
-      "sha256": "5c2d28ca8b78bbb66bf1c25bd663b7f18bbb746a07c26a9bee9ee0e427f54180",
-      "lastmod": "2026-12-30"
+      "sha256": "23f47c5aae3cfd099bcc79deed7c1d4e508f52bb8f0e9ae6726641f190eda758",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/series/festo-dsbc-d3/": {
-      "sha256": "3fc305aa1555aaf5f2a3222c4b28a998d262799ed0529bb8d2e53cf1bedf4066",
-      "lastmod": "2026-12-30"
+      "sha256": "102dc17f4d5f90e38009cc25c64b1024560d8a0c0b9bcd3e697ffcdaa43d84eb",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/series/festo-dsbc/": {
-      "sha256": "ffd265e0e4595ab361dec6a016f60a003d81af37caca7211e3d9bf3298c13384",
-      "lastmod": "2026-12-30"
+      "sha256": "fb5738a0062d58ee2ded4df4284cd1abbdf6aa0a4af97ff29b3d9afdda964315",
+      "lastmod": "2026-12-31"
     },
     "https://jpciran.com/series/festo-qs-h/": {
       "sha256": "07362161a3cf06858152fdfe615ba23a2c43c670517fbb69d924967947503586",

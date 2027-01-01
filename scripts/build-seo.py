@@ -1647,6 +1647,47 @@ Sitemap: https://jpciran.com/sitemap.xml
     out_path.write_text(content, encoding="utf-8")
 
 
+def normalize_jsonld_languages() -> int:
+    """Ensure every JSON-LD inLanguage value on generated and root pages is fa-IR."""
+    changed_pages = 0
+
+    def normalize(obj) -> bool:
+        changed = False
+        if isinstance(obj, dict):
+            if "inLanguage" in obj and obj["inLanguage"] != "fa-IR":
+                obj["inLanguage"] = "fa-IR"
+                changed = True
+            for value in obj.values():
+                changed = normalize(value) or changed
+        elif isinstance(obj, list):
+            for value in obj:
+                changed = normalize(value) or changed
+        return changed
+
+    def process(m: re.Match) -> str:
+        doc = json.loads(m.group(2))
+        if not normalize(doc):
+            return m.group(0)
+        body = "\n" + json.dumps(doc, ensure_ascii=False, indent=2).replace("</", "<\\/") + "\n  "
+        return m.group(1) + body + m.group(3)
+
+    for page in sorted(ROOT_DIR.rglob("*.html")):
+        rel = page.relative_to(ROOT_DIR)
+        if any(part in {".git", "node_modules", ".vercel", "__pycache__"} for part in rel.parts):
+            continue
+        content = page.read_text(encoding="utf-8")
+        updated = re.sub(
+            r'(<script\s+type="application/ld\+json"[^>]*>)(.*?)(<\/script>)',
+            process,
+            content,
+            flags=re.DOTALL,
+        )
+        if updated != content:
+            page.write_text(updated, encoding="utf-8")
+            changed_pages += 1
+    return changed_pages
+
+
 def main() -> None:
     existing_lastmods = read_existing_sitemap_lastmod(SITEMAP_PATH)
 
@@ -1682,6 +1723,9 @@ def main() -> None:
         f"[build-seo] Applied CollectionPage JSON-LD to {hub_res['collections']} hubs "
         f"and related catalog links on {hub_res['link_sources']} pages"
     )
+
+    normalized = normalize_jsonld_languages()
+    print(f"[build-seo] Normalized JSON-LD inLanguage to fa-IR on {normalized} pages")
 
     total_canonical_urls = 9 + len(multi_res["sitemap_urls"])
     generate_llms_txt(
