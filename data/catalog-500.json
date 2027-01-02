@@ -1015,8 +1015,8 @@
       "draft": 454
     },
     "byImageResolution": {
-      "svg_schematic_fallback": 495,
-      "technical_spec_svg": 5
+      "svg_schematic_fallback": 490,
+      "technical_spec_svg": 10
     },
     "mergeStats": {
       "inserted": 0,
@@ -91622,9 +91622,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-sc-80x150-s.svg",
+        "imageAlt": "کارت مشخصات فنی و شماتیک جک میله‌کش پنوماتیک جی پی سی مدل JPC-SC-80x150-S — کد فنی JPC-SC-80x150-S",
         "fallbackSchematicType": "cylinder-tierod",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_spec_svg"
       },
       "schematicType": "cylinder-tierod",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -91818,9 +91819,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-advu-40-50-pa.svg",
+        "imageAlt": "کارت مشخصات فنی و شماتیک جک کامپکت پنوماتیک جی پی سی مدل JPC-ADVU-40-50-PA — کد فنی JPC-ADVU-40-50-PA",
         "fallbackSchematicType": "cylinder-compact",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_spec_svg"
       },
       "schematicType": "cylinder-compact",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -92012,9 +92014,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-mal-25x100-ca.svg",
+        "imageAlt": "کارت مشخصات فنی و شماتیک جک قلمی پنوماتیک جی پی سی مدل JPC-MAL-25x100-CA — کد فنی JPC-MAL-25x100-CA",
         "fallbackSchematicType": "cylinder-mini",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_spec_svg"
       },
       "schematicType": "cylinder-mini",
       "datasheetUrl": "assets/docs/jpc-pneumatic-cylinders-datasheet.pdf",
@@ -92219,9 +92222,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-ac4010-04-d.svg",
+        "imageAlt": "کارت مشخصات فنی و شماتیک واحد مراقبت ترکیبی هوای فشرده جی پی سی مدل JPC-AC4010-04-D — کد فنی JPC-AC4010-04-D",
         "fallbackSchematicType": "frl-unit",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_spec_svg"
       },
       "schematicType": "frl-unit",
       "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",
@@ -92404,9 +92408,10 @@
       "quotationState": "استعلام قیمت",
       "media": {
         "hasProductPhoto": false,
-        "imageUrl": null,
+        "imageUrl": "assets/images/products/jpc-hvff-asc-set.svg",
+        "imageAlt": "کارت مشخصات فنی و شماتیک کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET — کد فنی JPC-HVFF-ASC-SET",
         "fallbackSchematicType": "fittings-flow",
-        "imageStatus": "svg_schematic_fallback"
+        "imageStatus": "technical_spec_svg"
       },
       "schematicType": "fittings-flow",
       "datasheetUrl": "assets/docs/jpc-frl-accessories-datasheet.pdf",

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" role="img" aria-label="کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET - JPC-HVFF-ASC-SET">
+  <defs>
+    <pattern id="techGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#E2E8F0" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+
+  <!-- Card Background & Engineering Grid -->
+  <rect x="1" y="1" width="798" height="478" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="12" y="76" width="776" height="390" rx="10" fill="url(#techGrid)" opacity="0.55"/>
+
+  <!-- Top Industrial Navy Header -->
+  <path d="M 1 17 Q 1 1 17 1 L 783 1 Q 799 1 799 17 L 799 70 L 1 70 Z" fill="#10243A"/>
+  <rect x="20" y="17" width="54" height="36" rx="8" fill="#F28C28"/>
+  <text x="47" y="41" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="900" fill="#10243A">JPC</text>
+  <text x="86" y="32" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="800" fill="#94A3B8" letter-spacing="0.8">TECHNICAL SPECIFICATION DIAGRAM</text>
+  <text x="86" y="51" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="800" fill="#FFFFFF">JPC · JPC-HVFF-ASC-SET</text>
+
+  <!-- Right Header Badge -->
+  <rect x="646" y="19" width="132" height="32" rx="16" fill="#19344F" stroke="#087F8C" stroke-width="1.4"/>
+  <text x="712" y="39" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38BDF8">SERIES HVFF</text>
+
+  <!-- Left Panel: ISO Schematic / Mechanical Diagram -->
+  <rect x="24" y="88" width="330" height="286" rx="12" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.6"/>
+  
+    <text x="188" y="122" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#087F8C">ISO 1219 · PNEUMATIC COMPONENT</text>
+    <rect x="108" y="178" width="160" height="72" rx="8" fill="#FFFFFF" stroke="#10243A" stroke-width="2.4"/>
+    <line x1="70" y1="214" x2="108" y2="214" stroke="#087F8C" stroke-width="2.4"/>
+    <line x1="268" y1="214" x2="306" y2="214" stroke="#087F8C" stroke-width="2.4"/>
+    <path d="M140 198 Q188 218 236 198" fill="none" stroke="#F28C28" stroke-width="2.2"/>
+    <path d="M140 230 Q188 210 236 230" fill="none" stroke="#10243A" stroke-width="2.2"/>
+    <rect x="48" y="320" width="280" height="30" rx="15" fill="#E6F4F6" stroke="#087F8C" stroke-width="1.2"/>
+    <text x="188" y="339" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#10243A">PORT: M5, G1/8, G1/4, G3/8, G1/2</text>
+
+
+  <!-- Right Panel: Verified Spec Sheet -->
+  <rect x="372" y="88" width="398" height="68" rx="10" fill="#10243A"/>
+  <text x="388" y="110" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700" fill="#F28C28">VERIFIED MPN · BRAND: JPC</text>
+  <text x="388" y="138" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="800" fill="#FFFFFF">JPC-HVFF-ASC-SET</text>
+
+    <rect x="372" y="170" width="398" height="44" rx="8" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.4"/>
+    <rect x="372" y="170" width="5" height="44" rx="2" fill="#087F8C"/>
+    <text x="388" y="186" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748B">TUBE OD</text>
+    <text x="388" y="204" font-family="Tahoma, Arial, sans-serif" font-size="13" font-weight="800" fill="#10243A">4, 6, 8, 10, 12, 16 mm</text>
+    <rect x="372" y="222" width="398" height="44" rx="8" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.4"/>
+    <rect x="372" y="222" width="5" height="44" rx="2" fill="#087F8C"/>
+    <text x="388" y="238" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748B">PORT THREAD</text>
+    <text x="388" y="256" font-family="Tahoma, Arial, sans-serif" font-size="13" font-weight="800" fill="#10243A">M5, G1/8, G1/4, G3/8, G1/2</text>
+    <rect x="372" y="274" width="398" height="44" rx="8" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.4"/>
+    <rect x="372" y="274" width="5" height="44" rx="2" fill="#087F8C"/>
+    <text x="388" y="290" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748B">PRESSURE</text>
+    <text x="388" y="308" font-family="Tahoma, Arial, sans-serif" font-size="13" font-weight="800" fill="#10243A">0 – 10 bar</text>
+    <rect x="372" y="326" width="398" height="44" rx="8" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.4"/>
+    <rect x="372" y="326" width="5" height="44" rx="2" fill="#087F8C"/>
+    <text x="388" y="342" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="#64748B">SERIES / STD</text>
+    <text x="388" y="360" font-family="Tahoma, Arial, sans-serif" font-size="13" font-weight="800" fill="#10243A">ISO 228-1 / Metric Tube OD 4–16mm</text>
+
+  <!-- Bottom Persian Title & Engineering Footer -->
+  <rect x="24" y="388" width="746" height="72" rx="10" fill="#FFFFFF" stroke="#E1E7EE" stroke-width="1.5"/>
+  <text x="752" y="416" text-anchor="start" direction="rtl" unicode-bidi="plaintext" font-family="Tahoma, Arial, sans-serif" font-size="15" font-weight="700" fill="#10243A">کیت اتصالات و کنترل جریان جی پی سی مدل JPC-HVFF-ASC-SET</text>
+  <text x="42" y="444" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#64748B">JPC pneumatic flow-control and fitting kit</text>
+  <text x="752" y="444" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" fill="#087F8C">jpciran.com · 021-33110796</text>
+</svg>
